@@ -1968,6 +1968,7 @@ val SDL_PenProximityEvent = struct(Module.SDL, "SDL_PenProximityEvent") {
     Uint64("timestamp")
     SDL_WindowID("windowID")
     SDL_PenID("which")
+    SDL_PenInputFlags("pen_state")
 }
 
 val SDL_PenMotionEvent = struct(Module.SDL, "SDL_PenMotionEvent") {
