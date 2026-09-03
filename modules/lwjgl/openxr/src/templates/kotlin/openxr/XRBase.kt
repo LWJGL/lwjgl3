@@ -43,6 +43,10 @@ val AIBinder = "AIBinder".opaque
 // XR_ANDROID_trackables
 val XrTrackableANDROID = XR_DEFINE_ATOM("XrTrackableANDROID")
 
+// XR_BD_camera_image
+val XrCameraIdBD = XR_DEFINE_ATOM("XrCameraIdBD")
+val XrCameraImageIdBD = XR_DEFINE_ATOM("XrCameraImageIdBD")
+
 // XR_BD_spatial_sensing
 val XrSpatialEntityIdBD = XR_DEFINE_ATOM("XrSpatialEntityIdBD")
 

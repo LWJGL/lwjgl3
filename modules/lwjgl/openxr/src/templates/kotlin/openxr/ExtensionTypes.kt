@@ -68,8 +68,12 @@ val XrSceneMeshSnapshotANDROID = XR_DEFINE_HANDLE("XrSceneMeshSnapshotANDROID")
 val XrSpatialEntityEXT = XR_DEFINE_HANDLE("XrSpatialEntityEXT")
 val XrSpatialContextEXT = XR_DEFINE_HANDLE("XrSpatialContextEXT")
 val XrSpatialSnapshotEXT = XR_DEFINE_HANDLE("XrSpatialSnapshotEXT")
+val XrCameraDeviceBD = XR_DEFINE_HANDLE("XrCameraDeviceBD")
+val XrCameraCaptureSessionBD = XR_DEFINE_HANDLE("XrCameraCaptureSessionBD")
 val XrSpatialPersistenceContextEXT = XR_DEFINE_HANDLE("XrSpatialPersistenceContextEXT")
+val XrSpatialImageTrackingDatabaseEXT = XR_DEFINE_HANDLE("XrSpatialImageTrackingDatabaseEXT")
 val XrGeospatialTrackerANDROID = XR_DEFINE_HANDLE("XrGeospatialTrackerANDROID")
+val XrSpatialContainerEXT = XR_DEFINE_HANDLE("XrSpatialContainerEXT")
 
 // Enum types
 val XrPerfSettingsDomainEXT = "XrPerfSettingsDomainEXT".enumType
@@ -83,13 +87,13 @@ val XrOverlayMainSessionFlagBitsEXTX = "XrOverlayMainSessionFlagBitsEXTX".enumTy
 val XrOverlaySessionCreateFlagBitsEXTX = "XrOverlaySessionCreateFlagBitsEXTX".enumType
 val XrCompositionLayerImageLayoutFlagBitsFB = "XrCompositionLayerImageLayoutFlagBitsFB".enumType
 val XrBlendFactorFB = "XrBlendFactorFB".enumType
-val XrCompositionLayerSecureContentFlagBitsFB = "XrCompositionLayerSecureContentFlagBitsFB".enumType
 val XrSpatialGraphNodeTypeMSFT = "XrSpatialGraphNodeTypeMSFT".enumType
 val XrHandEXT = "XrHandEXT".enumType
 val XrHandJointEXT = "XrHandJointEXT".enumType
 val XrHandJointSetEXT = "XrHandJointSetEXT".enumType
 val XrHandPoseTypeMSFT = "XrHandPoseTypeMSFT".enumType
 val XrReprojectionModeMSFT = "XrReprojectionModeMSFT".enumType
+val XrCompositionLayerSecureContentFlagBitsFB = "XrCompositionLayerSecureContentFlagBitsFB".enumType
 val XrBodyJointFB = "XrBodyJointFB".enumType
 val XrBodyJointSetFB = "XrBodyJointSetFB".enumType
 val XrHandJointsMotionRangeEXT = "XrHandJointsMotionRangeEXT".enumType
@@ -205,6 +209,11 @@ val XrSpaceAccelerationFlagBitsBD = "XrSpaceAccelerationFlagBitsBD".enumType
 val XrBodyTrackingStatusBD = "XrBodyTrackingStatusBD".enumType
 val XrBodyTrackingMessageBD = "XrBodyTrackingMessageBD".enumType
 val XrPlaneOrientationBD = "XrPlaneOrientationBD".enumType
+val XrLightEstimationCreateFlagBitsBD = "XrLightEstimationCreateFlagBitsBD".enumType
+val XrEnvironmentTexturePixelFormatBD = "XrEnvironmentTexturePixelFormatBD".enumType
+val XrEnvironmentTextureResolutionBD = "XrEnvironmentTextureResolutionBD".enumType
+val XrEnvironmentTextureTransferTypeBD = "XrEnvironmentTextureTransferTypeBD".enumType
+val XrSphericalHarmonicsKindBD = "XrSphericalHarmonicsKindBD".enumType
 val XrAudioSampleRateBD = "XrAudioSampleRateBD".enumType
 val XrAudioBufferChannelLayoutBD = "XrAudioBufferChannelLayoutBD".enumType
 val XrSoundObjectDistanceAttenuationTypeBD = "XrSoundObjectDistanceAttenuationTypeBD".enumType
@@ -269,17 +278,29 @@ val XrSpatialPlaneSemanticLabelEXT = "XrSpatialPlaneSemanticLabelEXT".enumType
 val XrSpatialMarkerArucoDictEXT = "XrSpatialMarkerArucoDictEXT".enumType
 val XrSpatialMarkerAprilTagDictEXT = "XrSpatialMarkerAprilTagDictEXT".enumType
 val XrDynamicObjectTypeBD = "XrDynamicObjectTypeBD".enumType
+val XrCameraPropertyTypeBD = "XrCameraPropertyTypeBD".enumType
+val XrCameraFacingBD = "XrCameraFacingBD".enumType
+val XrCameraPositionBD = "XrCameraPositionBD".enumType
+val XrCameraTypeBD = "XrCameraTypeBD".enumType
+val XrCameraCapabilityTypeBD = "XrCameraCapabilityTypeBD".enumType
+val XrCameraDataTransferTypeBD = "XrCameraDataTransferTypeBD".enumType
+val XrCameraImageFormatBD = "XrCameraImageFormatBD".enumType
+val XrCameraModelBD = "XrCameraModelBD".enumType
 val XrSpatialPersistenceScopeEXT = "XrSpatialPersistenceScopeEXT".enumType
 val XrSpatialPersistenceContextResultEXT = "XrSpatialPersistenceContextResultEXT".enumType
 val XrSpatialPersistenceStateEXT = "XrSpatialPersistenceStateEXT".enumType
 val XrHapticParametricStreamFrameTypeEXT = "XrHapticParametricStreamFrameTypeEXT".enumType
 val XrColorSpaceSONY = "XrColorSpaceSONY".enumType
+val XrSpatialReferenceImageFormatEXT = "XrSpatialReferenceImageFormatEXT".enumType
 val XrSpatialObjectSemanticLabelANDROID = "XrSpatialObjectSemanticLabelANDROID".enumType
 val XrGoogleCloudAuthErrorANDROID = "XrGoogleCloudAuthErrorANDROID".enumType
 val XrGeospatialTrackerStateANDROID = "XrGeospatialTrackerStateANDROID".enumType
 val XrGeospatialPoseFlagBitsANDROID = "XrGeospatialPoseFlagBitsANDROID".enumType
 val XrVPSAvailabilityANDROID = "XrVPSAvailabilityANDROID".enumType
 val XrSurfaceAnchorTypeANDROID = "XrSurfaceAnchorTypeANDROID".enumType
+val XrSpatialContainerGraphicsPresentationEXT = "XrSpatialContainerGraphicsPresentationEXT".enumType
+val XrSpatialContainerBoundsModeEXT = "XrSpatialContainerBoundsModeEXT".enumType
+val XrSpatialContainerVolumeClippingEXT = "XrSpatialContainerVolumeClippingEXT".enumType
 val XrBatteryStateDisplayStateFlagBitsEXT = "XrBatteryStateDisplayStateFlagBitsEXT".enumType
 
 // Bitmask types
@@ -320,6 +341,7 @@ val XrEnvironmentDepthSwapchainCreateFlagsMETA = typedef(XrFlags64, "XrEnvironme
 val XrFoveationDynamicFlagsHTC = typedef(XrFlags64, "XrFoveationDynamicFlagsHTC")
 val XrSpatialMeshConfigFlagsBD = typedef(XrFlags64, "XrSpatialMeshConfigFlagsBD")
 val XrSpaceAccelerationFlagsBD = typedef(XrFlags64, "XrSpaceAccelerationFlagsBD")
+val XrLightEstimationCreateFlagsBD = typedef(XrFlags64, "XrLightEstimationCreateFlagsBD")
 val XrSoundObstacleFlagsBD = typedef(XrFlags64, "XrSoundObstacleFlagsBD")
 val XrSoundObjectFlagsBD = typedef(XrFlags64, "XrSoundObjectFlagsBD")
 val XrSoundFieldFlagsBD = typedef(XrFlags64, "XrSoundFieldFlagsBD")
@@ -3345,7 +3367,7 @@ val XrSpatialEntityComponentGetInfoBD = struct(Module.OPENXR, "XrSpatialEntityCo
 val XrSpatialEntityComponentDataBaseHeaderBD = struct(Module.OPENXR, "XrSpatialEntityComponentDataBaseHeaderBD") {
     XrStructureType("type")
     PointerSetter(
-        "XrSpatialEntityComponentDataBoundingBox2DBD", "XrSpatialEntityComponentDataBoundingBox3DBD", "XrSpatialEntityComponentDataDynamicObjectBD", "XrSpatialEntityComponentDataLocationBD", "XrSpatialEntityComponentDataPlaneOrientationBD", "XrSpatialEntityComponentDataPolygonBD", "XrSpatialEntityComponentDataSemanticBD", "XrSpatialEntityComponentDataSphereBD", "XrSpatialEntityComponentDataTriangleMeshBD",
+        "XrSpatialEntityComponentDataBoundingBox2DBD", "XrSpatialEntityComponentDataBoundingBox3DBD", "XrSpatialEntityComponentDataDynamicObjectBD", "XrSpatialEntityComponentDataLightEstimationBD", "XrSpatialEntityComponentDataLocationBD", "XrSpatialEntityComponentDataPlaneOrientationBD", "XrSpatialEntityComponentDataPolygonBD", "XrSpatialEntityComponentDataSemanticBD", "XrSpatialEntityComponentDataSphereBD", "XrSpatialEntityComponentDataTriangleMeshBD",
         prepend = true
     )..nullable..opaque_p("next")
 }
@@ -3410,7 +3432,7 @@ val XrSpatialEntityComponentDataSphereBD = struct(Module.OPENXR, "XrSpatialEntit
 val XrSenseDataProviderCreateInfoBD = struct(Module.OPENXR, "XrSenseDataProviderCreateInfoBD") {
     Expression("#TYPE_SENSE_DATA_PROVIDER_CREATE_INFO_BD")..XrStructureType("type")
     PointerSetter(
-        "XrSenseDataProviderCreateInfoDynamicObjectBD", "XrSenseDataProviderCreateInfoSpatialMeshBD",
+        "XrEnvironmentTextureCreateConfigInfoBD", "XrSenseDataProviderCreateInfoDynamicObjectBD", "XrSenseDataProviderCreateInfoLightEstimationBD", "XrSenseDataProviderCreateInfoSpatialMeshBD",
         prepend = true
     )..nullable..opaque_const_p("next")
     XrSenseDataProviderTypeBD("providerType")
@@ -3646,6 +3668,59 @@ val XrSenseDataFilterPlaneOrientationBD = struct(Module.OPENXR, "XrSenseDataFilt
     nullable..opaque_const_p("next")
     AutoSize("orientations")..uint32_t("orientationCount")
     XrPlaneOrientationBD.p("orientations")
+}
+
+val XrSystemLightEstimationPropertiesBD = struct(Module.OPENXR, "XrSystemLightEstimationPropertiesBD", mutable = false) {
+    Expression("#TYPE_SYSTEM_LIGHT_ESTIMATION_PROPERTIES_BD")..XrStructureType("type").mutable()
+    nullable..opaque_p("next").mutable()
+    XrBool32("supportsLightEstimation")
+    XrBool32("supportsEnvironmentTexture")
+    XrBool32("supportsSphericalHarmonics")
+}
+
+val XrSenseDataProviderCreateInfoLightEstimationBD = struct(Module.OPENXR, "XrSenseDataProviderCreateInfoLightEstimationBD") {
+    Expression("#TYPE_SENSE_DATA_PROVIDER_CREATE_INFO_LIGHT_ESTIMATION_BD")..XrStructureType("type")
+    nullable..opaque_const_p("next")
+    XrLightEstimationCreateFlagsBD("createFlags")
+}
+
+val XrEnvironmentTextureCreateConfigInfoBD = struct(Module.OPENXR, "XrEnvironmentTextureCreateConfigInfoBD") {
+    Expression("#TYPE_ENVIRONMENT_TEXTURE_CREATE_CONFIG_INFO_BD")..XrStructureType("type")
+    nullable..opaque_const_p("next")
+    XrEnvironmentTexturePixelFormatBD("pixelFormat")
+    XrEnvironmentTextureResolutionBD("resolution")
+    XrEnvironmentTextureTransferTypeBD("transferType")
+}
+
+val XrLightEstimationDataEnvironmentTextureRawBD = struct(Module.OPENXR, "XrLightEstimationDataEnvironmentTextureRawBD") {
+    Expression("#TYPE_LIGHT_ESTIMATION_DATA_ENVIRONMENT_TEXTURE_RAW_BD")..XrStructureType("type")
+    nullable..opaque_const_p("next")
+    XrEnvironmentTexturePixelFormatBD("pixelFormat")
+    AutoSize("rightCubemapFaceBuffer", "leftCubemapFaceBuffer", "topCubemapFaceBuffer", "bottomCubemapFaceBuffer", "frontCubemapFaceBuffer", "backCubemapFaceBuffer")..uint32_t("cubemapFaceBufferSize")
+    uint8_t.p("rightCubemapFaceBuffer")
+    uint8_t.p("leftCubemapFaceBuffer")
+    uint8_t.p("topCubemapFaceBuffer")
+    uint8_t.p("bottomCubemapFaceBuffer")
+    uint8_t.p("frontCubemapFaceBuffer")
+    uint8_t.p("backCubemapFaceBuffer")
+}
+
+val XrLightEstimationDataSphericalHarmonicsBD = struct(Module.OPENXR, "XrLightEstimationDataSphericalHarmonicsBD") {
+    Expression("#TYPE_LIGHT_ESTIMATION_DATA_SPHERICAL_HARMONICS_BD")..XrStructureType("type")
+    nullable..opaque_const_p("next")
+    XrSphericalHarmonicsKindBD("kind")
+    AutoSize("coefficients", optional = true)..uint32_t("coefficientCapacityInput")
+    uint32_t("coefficientCountOutput")
+    nullable..float.p("coefficients")
+}
+
+val XrSpatialEntityComponentDataLightEstimationBD = struct(Module.OPENXR, "XrSpatialEntityComponentDataLightEstimationBD") {
+    Expression("#TYPE_SPATIAL_ENTITY_COMPONENT_DATA_LIGHT_ESTIMATION_BD")..XrStructureType("type")
+    PointerSetter(
+        "XrLightEstimationDataEnvironmentTextureRawBD", "XrLightEstimationDataSphericalHarmonicsBD",
+        prepend = true
+    )..nullable..opaque_p("next")
+    XrBool32("isValid")
 }
 
 val XrSpatialAudioRendererCreateInfoBD = struct(Module.OPENXR, "XrSpatialAudioRendererCreateInfoBD") {
@@ -4912,7 +4987,7 @@ val XrSpatialComponentDataQueryConditionEXT = struct(Module.OPENXR, "XrSpatialCo
 val XrSpatialComponentDataQueryResultEXT = struct(Module.OPENXR, "XrSpatialComponentDataQueryResultEXT") {
     Expression("#TYPE_SPATIAL_COMPONENT_DATA_QUERY_RESULT_EXT")..XrStructureType("type")
     PointerSetter(
-        "XrSpatialComponentAnchorListEXT", "XrSpatialComponentBounded2DListEXT", "XrSpatialComponentBounded3DListEXT", "XrSpatialComponentMarkerListEXT", "XrSpatialComponentMesh2DListEXT", "XrSpatialComponentMesh3DListEXT", "XrSpatialComponentObjectSemanticLabelListANDROID", "XrSpatialComponentParentListEXT", "XrSpatialComponentPersistenceListEXT", "XrSpatialComponentPlaneAlignmentListEXT", "XrSpatialComponentPlaneSemanticLabelListEXT", "XrSpatialComponentPolygon2DListEXT", "XrSpatialComponentRaycastResultListANDROID", "XrSpatialComponentSubsumedByListANDROID",
+        "XrSpatialComponentAnchorListEXT", "XrSpatialComponentBounded2DListEXT", "XrSpatialComponentBounded3DListEXT", "XrSpatialComponentImage2DListEXT", "XrSpatialComponentMarkerListEXT", "XrSpatialComponentMesh2DListEXT", "XrSpatialComponentMesh3DListEXT", "XrSpatialComponentObjectSemanticLabelListANDROID", "XrSpatialComponentParentListEXT", "XrSpatialComponentPersistenceListEXT", "XrSpatialComponentPlaneAlignmentListEXT", "XrSpatialComponentPlaneSemanticLabelListEXT", "XrSpatialComponentPolygon2DListEXT", "XrSpatialComponentRaycastResultListANDROID", "XrSpatialComponentSubsumedByListANDROID",
         prepend = true
     )..nullable..opaque_p("next")
     AutoSize("entityIds", optional = true)..uint32_t("entityIdCapacityInput")
@@ -5169,6 +5244,256 @@ val XrSystemDynamicObjectMousePropertiesBD = struct(Module.OPENXR, "XrSystemDyna
     XrBool32("supportsDynamicObjectMouse")
 }
 
+val XrCameraPropertyBaseHeaderBD = struct(Module.OPENXR, "XrCameraPropertyBaseHeaderBD") {
+    XrStructureType("type")
+    nullable..opaque_const_p("next")
+}
+
+val XrCameraPropertiesBD = struct(Module.OPENXR, "XrCameraPropertiesBD") {
+    Expression("#TYPE_CAMERA_PROPERTIES_BD")..XrStructureType("type")
+    nullable..opaque_p("next")
+    AutoSize("properties")..uint32_t("propertyCount")
+    XrCameraPropertyBaseHeaderBD.p.p("properties")
+}
+
+val XrCameraCapabilityBaseHeaderBD = struct(Module.OPENXR, "XrCameraCapabilityBaseHeaderBD") {
+    XrStructureType("type")
+    nullable..opaque_const_p("next")
+}
+
+val XrCameraCapabilitiesBD = struct(Module.OPENXR, "XrCameraCapabilitiesBD") {
+    Expression("#TYPE_CAMERA_CAPABILITIES_BD")..XrStructureType("type")
+    nullable..opaque_const_p("next")
+    AutoSize("capabilities")..uint32_t("capabilityCount")
+    XrCameraCapabilityBaseHeaderBD.p.p("capabilities")
+}
+
+val XrAvailableCamerasEnumerateInfoBD = struct(Module.OPENXR, "XrAvailableCamerasEnumerateInfoBD") {
+    Expression("#TYPE_AVAILABLE_CAMERAS_ENUMERATE_INFO_BD")..XrStructureType("type")
+    nullable..opaque_const_p("next")
+    nullable..XrCameraPropertiesBD.const.p("properties")
+    nullable..XrCameraCapabilitiesBD.const.p("capabilities")
+}
+
+val XrAvailableCameraBD = struct(Module.OPENXR, "XrAvailableCameraBD", mutable = false) {
+    Expression("#TYPE_AVAILABLE_CAMERA_BD")..XrStructureType("type").mutable()
+    nullable..opaque_p("next").mutable()
+    XrCameraIdBD("cameraId")
+}
+
+val XrCameraPropertyTypesEnumerateInfoBD = struct(Module.OPENXR, "XrCameraPropertyTypesEnumerateInfoBD") {
+    Expression("#TYPE_CAMERA_PROPERTY_TYPES_ENUMERATE_INFO_BD")..XrStructureType("type")
+    nullable..opaque_const_p("next")
+    XrCameraIdBD("cameraId")
+}
+
+val XrCameraPropertyTypesBD = struct(Module.OPENXR, "XrCameraPropertyTypesBD") {
+    Expression("#TYPE_CAMERA_PROPERTY_TYPES_BD")..XrStructureType("type")
+    nullable..opaque_p("next")
+    AutoSize("propertyTypes", optional = true)..uint32_t("propertyTypeCapacityInput")
+    uint32_t("propertyTypeCountOutput")
+    nullable..XrCameraPropertyTypeBD.p("propertyTypes")
+}
+
+val XrCameraPropertiesGetInfoBD = struct(Module.OPENXR, "XrCameraPropertiesGetInfoBD") {
+    Expression("#TYPE_CAMERA_PROPERTIES_GET_INFO_BD")..XrStructureType("type")
+    nullable..opaque_const_p("next")
+    XrCameraIdBD("cameraId")
+}
+
+val XrCameraPropertyFacingBD = struct(Module.OPENXR, "XrCameraPropertyFacingBD", parentStruct = XrCameraPropertyBaseHeaderBD) {
+    Expression("#TYPE_CAMERA_PROPERTY_FACING_BD")..XrStructureType("type")
+    nullable..opaque_const_p("next")
+    XrCameraFacingBD("facing")
+}
+
+val XrCameraPropertyPositionBD = struct(Module.OPENXR, "XrCameraPropertyPositionBD", parentStruct = XrCameraPropertyBaseHeaderBD) {
+    Expression("#TYPE_CAMERA_PROPERTY_POSITION_BD")..XrStructureType("type")
+    nullable..opaque_const_p("next")
+    XrCameraPositionBD("position")
+}
+
+val XrCameraPropertyCameraTypeBD = struct(Module.OPENXR, "XrCameraPropertyCameraTypeBD", parentStruct = XrCameraPropertyBaseHeaderBD) {
+    Expression("#TYPE_CAMERA_PROPERTY_CAMERA_TYPE_BD")..XrStructureType("type")
+    nullable..opaque_const_p("next")
+    XrCameraTypeBD("cameraType")
+}
+
+val XrCameraCapabilityTypesEnumerateInfoBD = struct(Module.OPENXR, "XrCameraCapabilityTypesEnumerateInfoBD") {
+    Expression("#TYPE_CAMERA_CAPABILITY_TYPES_ENUMERATE_INFO_BD")..XrStructureType("type")
+    nullable..opaque_const_p("next")
+    XrCameraIdBD("cameraId")
+}
+
+val XrCameraCapabilityTypesBD = struct(Module.OPENXR, "XrCameraCapabilityTypesBD") {
+    Expression("#TYPE_CAMERA_CAPABILITY_TYPES_BD")..XrStructureType("type")
+    nullable..opaque_p("next")
+    AutoSize("capabilityTypes", optional = true)..uint32_t("capabilityTypeCapacityInput")
+    uint32_t("capabilityTypeCountOutput")
+    nullable..XrCameraCapabilityTypeBD.p("capabilityTypes")
+}
+
+val XrCameraSupportedCapabilitiesGetInfoBD = struct(Module.OPENXR, "XrCameraSupportedCapabilitiesGetInfoBD") {
+    Expression("#TYPE_CAMERA_SUPPORTED_CAPABILITIES_GET_INFO_BD")..XrStructureType("type")
+    nullable..opaque_const_p("next")
+    XrCameraIdBD("id")
+}
+
+val XrCameraSupportedCapabilityBaseHeaderBD = struct(Module.OPENXR, "XrCameraSupportedCapabilityBaseHeaderBD", mutable = false) {
+    XrStructureType("type").mutable()
+    nullable..opaque_p("next").mutable()
+}
+
+val XrCameraSupportedCapabilitiesBD = struct(Module.OPENXR, "XrCameraSupportedCapabilitiesBD") {
+    Expression("#TYPE_CAMERA_SUPPORTED_CAPABILITIES_BD")..XrStructureType("type")
+    nullable..opaque_p("next")
+    AutoSize("capabilities")..uint32_t("capabilityCount")
+    XrCameraSupportedCapabilityBaseHeaderBD.p.p("capabilities")
+}
+
+val XrCameraImageResolutionAndFrameRateBD = struct(Module.OPENXR, "XrCameraImageResolutionAndFrameRateBD") {
+    XrExtent2Di("resolution")
+    uint32_t("frameRate")
+}
+
+val XrCameraSupportedCapabilityImageResolutionAndFrameRateBD = struct(Module.OPENXR, "XrCameraSupportedCapabilityImageResolutionAndFrameRateBD", mutable = false, parentStruct = XrCameraSupportedCapabilityBaseHeaderBD) {
+    Expression("#TYPE_CAMERA_SUPPORTED_CAPABILITY_IMAGE_RESOLUTION_AND_FRAME_RATE_BD")..XrStructureType("type").mutable()
+    nullable..opaque_p("next").mutable()
+    AutoSize("resolutionAndFrameRates", optional = true)..uint32_t("resolutionAndFrameRateCapacityInput")
+    uint32_t("resolutionAndFrameRateCountOutput")
+    nullable..XrCameraImageResolutionAndFrameRateBD.p("resolutionAndFrameRates")
+}
+
+val XrCameraCapabilityImageResolutionAndFrameRateBD = struct(Module.OPENXR, "XrCameraCapabilityImageResolutionAndFrameRateBD", parentStruct = XrCameraCapabilityBaseHeaderBD) {
+    Expression("#TYPE_CAMERA_CAPABILITY_IMAGE_RESOLUTION_AND_FRAME_RATE_BD")..XrStructureType("type")
+    nullable..opaque_const_p("next")
+    XrExtent2Di("resolution")
+    uint32_t("frameRate")
+}
+
+val XrCameraSupportedCapabilityDataTransferTypeBD = struct(Module.OPENXR, "XrCameraSupportedCapabilityDataTransferTypeBD", mutable = false, parentStruct = XrCameraSupportedCapabilityBaseHeaderBD) {
+    Expression("#TYPE_CAMERA_SUPPORTED_CAPABILITY_DATA_TRANSFER_TYPE_BD")..XrStructureType("type").mutable()
+    nullable..opaque_p("next").mutable()
+    AutoSize("transferTypes", optional = true)..uint32_t("transferTypeCapacityInput")
+    uint32_t("transferTypeCountOutput")
+    nullable..XrCameraDataTransferTypeBD.p("transferTypes")
+}
+
+val XrCameraCapabilityDataTransferTypeBD = struct(Module.OPENXR, "XrCameraCapabilityDataTransferTypeBD", parentStruct = XrCameraCapabilityBaseHeaderBD) {
+    Expression("#TYPE_CAMERA_CAPABILITY_DATA_TRANSFER_TYPE_BD")..XrStructureType("type")
+    nullable..opaque_const_p("next")
+    XrCameraDataTransferTypeBD("transferType")
+}
+
+val XrCameraSupportedCapabilityImageFormatBD = struct(Module.OPENXR, "XrCameraSupportedCapabilityImageFormatBD", mutable = false, parentStruct = XrCameraSupportedCapabilityBaseHeaderBD) {
+    Expression("#TYPE_CAMERA_SUPPORTED_CAPABILITY_IMAGE_FORMAT_BD")..XrStructureType("type").mutable()
+    nullable..opaque_p("next").mutable()
+    AutoSize("formats", optional = true)..uint32_t("formatCapacityInput")
+    uint32_t("formatCountOutput")
+    nullable..XrCameraImageFormatBD.p("formats")
+}
+
+val XrCameraCapabilityImageFormatBD = struct(Module.OPENXR, "XrCameraCapabilityImageFormatBD", parentStruct = XrCameraCapabilityBaseHeaderBD) {
+    Expression("#TYPE_CAMERA_CAPABILITY_IMAGE_FORMAT_BD")..XrStructureType("type")
+    nullable..opaque_const_p("next")
+    XrCameraImageFormatBD("format")
+}
+
+val XrCameraSupportedCapabilityCameraModelBD = struct(Module.OPENXR, "XrCameraSupportedCapabilityCameraModelBD", mutable = false, parentStruct = XrCameraSupportedCapabilityBaseHeaderBD) {
+    Expression("#TYPE_CAMERA_SUPPORTED_CAPABILITY_CAMERA_MODEL_BD")..XrStructureType("type").mutable()
+    nullable..opaque_p("next").mutable()
+    AutoSize("models", optional = true)..uint32_t("modelCapacityInput")
+    uint32_t("modelCountOutput")
+    nullable..XrCameraModelBD.p("models")
+}
+
+val XrCameraCapabilityCameraModelBD = struct(Module.OPENXR, "XrCameraCapabilityCameraModelBD", parentStruct = XrCameraCapabilityBaseHeaderBD) {
+    Expression("#TYPE_CAMERA_CAPABILITY_CAMERA_MODEL_BD")..XrStructureType("type")
+    nullable..opaque_const_p("next")
+    XrCameraModelBD("model")
+}
+
+val XrCameraDeviceCreateInfoBD = struct(Module.OPENXR, "XrCameraDeviceCreateInfoBD") {
+    Expression("#TYPE_CAMERA_DEVICE_CREATE_INFO_BD")..XrStructureType("type")
+    nullable..opaque_const_p("next")
+    XrCameraIdBD("cameraId")
+}
+
+val XrCreateCameraDeviceCompletionBD = struct(Module.OPENXR, "XrCreateCameraDeviceCompletionBD", parentStruct = XrFutureCompletionBaseHeaderEXT) {
+    Expression("#TYPE_CREATE_CAMERA_DEVICE_COMPLETION_BD")..XrStructureType("type")
+    nullable..opaque_p("next")
+    XrResult("futureResult")
+    XrCameraDeviceBD("device")
+}
+
+val XrCameraCaptureSessionCreateInfoBD = struct(Module.OPENXR, "XrCameraCaptureSessionCreateInfoBD") {
+    Expression("#TYPE_CAMERA_CAPTURE_SESSION_CREATE_INFO_BD")..XrStructureType("type")
+    nullable..opaque_const_p("next")
+    XrCameraDeviceBD("camera")
+    AutoSize("configs")..uint32_t("configCount")
+    XrCameraCapabilityBaseHeaderBD.const.p.const.p("configs")
+}
+
+val XrCreateCameraCaptureSessionCompletionBD = struct(Module.OPENXR, "XrCreateCameraCaptureSessionCompletionBD", parentStruct = XrFutureCompletionBaseHeaderEXT) {
+    Expression("#TYPE_CREATE_CAMERA_CAPTURE_SESSION_COMPLETION_BD")..XrStructureType("type")
+    nullable..opaque_p("next")
+    XrResult("futureResult")
+    XrCameraCaptureSessionBD("captureSession")
+}
+
+val XrCameraIntrinsicsBD = struct(Module.OPENXR, "XrCameraIntrinsicsBD") {
+    Expression("#TYPE_CAMERA_INTRINSICS_BD")..XrStructureType("type")
+    nullable..opaque_p("next")
+    XrVector2f("focalLength")
+    XrVector2f("principalPoint")
+    XrVector2f("fov")
+}
+
+val XrCameraExtrinsicsBD = struct(Module.OPENXR, "XrCameraExtrinsicsBD") {
+    Expression("#TYPE_CAMERA_EXTRINSICS_BD")..XrStructureType("type")
+    nullable..opaque_p("next")
+    XrPosef("pose")
+}
+
+val XrCameraCaptureBeginInfoBD = struct(Module.OPENXR, "XrCameraCaptureBeginInfoBD") {
+    Expression("#TYPE_CAMERA_CAPTURE_BEGIN_INFO_BD")..XrStructureType("type")
+    nullable..opaque_const_p("next")
+}
+
+val XrCameraImageAcquireInfoBD = struct(Module.OPENXR, "XrCameraImageAcquireInfoBD") {
+    Expression("#TYPE_CAMERA_IMAGE_ACQUIRE_INFO_BD")..XrStructureType("type")
+    nullable..opaque_const_p("next")
+    XrTime("lastCaptureTime")
+}
+
+val XrCameraImageBD = struct(Module.OPENXR, "XrCameraImageBD") {
+    Expression("#TYPE_CAMERA_IMAGE_BD")..XrStructureType("type")
+    nullable..opaque_const_p("next")
+    XrBool32("available")
+    XrTime("captureTime")
+    XrCameraImageIdBD("imageId")
+}
+
+val XrCameraImageDataBaseHeaderBD = struct(Module.OPENXR, "XrCameraImageDataBaseHeaderBD") {
+    XrStructureType("type")
+    PointerSetter(
+        "XrCameraExtrinsicsBD", "XrCameraIntrinsicsBD",
+        prepend = true
+    )..nullable..opaque_p("next")
+}
+
+val XrCameraImageDataRawBufferBD = struct(Module.OPENXR, "XrCameraImageDataRawBufferBD", parentStruct = XrCameraImageDataBaseHeaderBD) {
+    Expression("#TYPE_CAMERA_IMAGE_DATA_RAW_BUFFER_BD")..XrStructureType("type")
+    nullable..opaque_p("next")
+    uint32_t("width")
+    uint32_t("height")
+    uint32_t("stride")
+    uint32_t("bytesPerPixel")
+    uint32_t("pixelStride")
+    AutoSize("buffer")..uint32_t("bufferSize")
+    uint8_t.p("buffer")
+}
+
 val XrSpatialBoundsSpherefANDROID = struct(Module.OPENXR, "XrSpatialBoundsSpherefANDROID") {
     Expression("#TYPE_SPATIAL_BOUNDS_SPHEREF_ANDROID")..XrStructureType("type")
     nullable..opaque_const_p("next")
@@ -5311,6 +5636,24 @@ val XrSwapchainCreateInfoColorSpaceSONY = struct(Module.OPENXR, "XrSwapchainCrea
     XrColorSpaceSONY("colorSpace")
 }
 
+val XrXYColorSONY = struct(Module.OPENXR, "XrXYColorSONY") {
+    float("x")
+    float("y")
+}
+
+val XrHdrMetadataSONY = struct(Module.OPENXR, "XrHdrMetadataSONY") {
+    Expression("#TYPE_HDR_METADATA_SONY")..XrStructureType("type")
+    nullable..opaque_const_p("next")
+    XrXYColorSONY("displayPrimaryRed")
+    XrXYColorSONY("displayPrimaryGreen")
+    XrXYColorSONY("displayPrimaryBlue")
+    XrXYColorSONY("whitePoint")
+    float("maxLuminance")
+    float("minLuminance")
+    float("maxContentLightLevel")
+    float("maxFrameAverageLightLevel")
+}
+
 val XrSpatialEntityPersistInfoEXT = struct(Module.OPENXR, "XrSpatialEntityPersistInfoEXT") {
     Expression("#TYPE_SPATIAL_ENTITY_PERSIST_INFO_EXT")..XrStructureType("type")
     nullable..opaque_const_p("next")
@@ -5337,6 +5680,77 @@ val XrUnpersistSpatialEntityCompletionEXT = struct(Module.OPENXR, "XrUnpersistSp
     nullable..opaque_p("next")
     XrResult("futureResult")
     XrSpatialPersistenceContextResultEXT("unpersistResult")
+}
+
+val XrSpatialReferenceImagePlaneEXT = struct(Module.OPENXR, "XrSpatialReferenceImagePlaneEXT") {
+    AutoSize("buffer")..uint32_t("bufferSize")
+    uint8_t.const.p("buffer")
+    uint32_t("rowStride")
+    uint32_t("pixelStride")
+}
+
+val XrSpatialReferenceImageEXT = struct(Module.OPENXR, "XrSpatialReferenceImageEXT") {
+    Expression("#TYPE_SPATIAL_REFERENCE_IMAGE_EXT")..XrStructureType("type")
+    PointerSetter(
+        "XrSpatialImageSizeEXT", "XrSpatialImageStaticOptimizationEXT",
+        prepend = true
+    )..nullable..opaque_const_p("next")
+    uint32_t("width")
+    uint32_t("height")
+    XrSpatialReferenceImageFormatEXT("format")
+    AutoSize("planes")..uint32_t("planeCount")
+    XrSpatialReferenceImagePlaneEXT.const.p("planes")
+}
+
+val XrSpatialImageStaticOptimizationEXT = struct(Module.OPENXR, "XrSpatialImageStaticOptimizationEXT") {
+    Expression("#TYPE_SPATIAL_IMAGE_STATIC_OPTIMIZATION_EXT")..XrStructureType("type")
+    nullable..opaque_const_p("next")
+    XrBool32("optimizeForStaticImage")
+}
+
+val XrSpatialImageSizeEXT = struct(Module.OPENXR, "XrSpatialImageSizeEXT") {
+    Expression("#TYPE_SPATIAL_IMAGE_SIZE_EXT")..XrStructureType("type")
+    nullable..opaque_const_p("next")
+    float("physicalWidth")
+}
+
+val XrSpatialCapabilityConfigurationImageTrackingEXT = struct(Module.OPENXR, "XrSpatialCapabilityConfigurationImageTrackingEXT", parentStruct = XrSpatialCapabilityConfigurationBaseHeaderEXT) {
+    Expression("#TYPE_SPATIAL_CAPABILITY_CONFIGURATION_IMAGE_TRACKING_EXT")..XrStructureType("type")
+    nullable..opaque_const_p("next")
+    XrSpatialCapabilityEXT("capability")
+    AutoSize("enabledComponents")..uint32_t("enabledComponentCount")
+    XrSpatialComponentTypeEXT.const.p("enabledComponents")
+    AutoSize("imageTrackingDatabases")..uint32_t("imageTrackingDatabaseCount")
+    XrSpatialImageTrackingDatabaseEXT.const.p("imageTrackingDatabases")
+}
+
+val XrSpatialImageTrackingDatabaseCreateInfoEXT = struct(Module.OPENXR, "XrSpatialImageTrackingDatabaseCreateInfoEXT") {
+    Expression("#TYPE_SPATIAL_IMAGE_TRACKING_DATABASE_CREATE_INFO_EXT")..XrStructureType("type")
+    PointerSetter(
+        "XrSpatialImageSizeEXT", "XrSpatialImageStaticOptimizationEXT",
+        prepend = true
+    )..nullable..opaque_const_p("next")
+    AutoSize("spatialReferenceImages")..uint32_t("spatialReferenceImageCount")
+    XrSpatialReferenceImageEXT.const.p("spatialReferenceImages")
+}
+
+val XrSpatialImage2DDataEXT = struct(Module.OPENXR, "XrSpatialImage2DDataEXT") {
+    XrSpatialImageTrackingDatabaseEXT("imageTrackingDatabase")
+    uint32_t("referenceImageIndex")
+}
+
+val XrSpatialComponentImage2DListEXT = struct(Module.OPENXR, "XrSpatialComponentImage2DListEXT") {
+    Expression("#TYPE_SPATIAL_COMPONENT_IMAGE_2D_LIST_EXT")..XrStructureType("type")
+    nullable..opaque_const_p("next")
+    AutoSize("images")..uint32_t("imageCount")
+    XrSpatialImage2DDataEXT.p("images")
+}
+
+val XrCreateSpatialImageTrackingDatabaseCompletionEXT = struct(Module.OPENXR, "XrCreateSpatialImageTrackingDatabaseCompletionEXT", parentStruct = XrFutureCompletionBaseHeaderEXT) {
+    Expression("#TYPE_CREATE_SPATIAL_IMAGE_TRACKING_DATABASE_COMPLETION_EXT")..XrStructureType("type")
+    nullable..opaque_p("next")
+    XrResult("futureResult")
+    XrSpatialImageTrackingDatabaseEXT("database")
 }
 
 val XrSpatialCapabilityConfigurationObjectTrackingANDROID = struct(Module.OPENXR, "XrSpatialCapabilityConfigurationObjectTrackingANDROID", parentStruct = XrSpatialCapabilityConfigurationBaseHeaderEXT) {
@@ -5547,6 +5961,179 @@ val XrSurfaceAnchorCreateCompletionANDROID = struct(Module.OPENXR, "XrSurfaceAnc
     nullable..opaque_p("next")
     XrResult("futureResult")
     XrSpatialEntityIdEXT("anchorEntityId")
+}
+
+val XrSessionCreateInfoSpatialContainersEXT = struct(Module.OPENXR, "XrSessionCreateInfoSpatialContainersEXT") {
+    Expression("#TYPE_SESSION_CREATE_INFO_SPATIAL_CONTAINERS_EXT")..XrStructureType("type")
+    nullable..opaque_const_p("next")
+}
+
+val XrSpatialContainerCreateInfoEXT = struct(Module.OPENXR, "XrSpatialContainerCreateInfoEXT") {
+    Expression("#TYPE_SPATIAL_CONTAINER_CREATE_INFO_EXT")..XrStructureType("type")
+    nullable..opaque_const_p("next")
+    XrSpatialContainerGraphicsPresentationEXT("graphicsPresentation")
+    XrExtent3Df("suggestedBounds")
+}
+
+val XrSpatialContainerSpaceCreateInfoEXT = struct(Module.OPENXR, "XrSpatialContainerSpaceCreateInfoEXT") {
+    Expression("#TYPE_SPATIAL_CONTAINER_SPACE_CREATE_INFO_EXT")..XrStructureType("type")
+    nullable..opaque_const_p("next")
+    XrSpatialContainerEXT("spatialContainer")
+}
+
+val XrEventDataSpatialContainerClosedEXT = struct(Module.OPENXR, "XrEventDataSpatialContainerClosedEXT", mutable = false, parentStruct = XrEventDataBaseHeader) {
+    Expression("#TYPE_EVENT_DATA_SPATIAL_CONTAINER_CLOSED_EXT")..XrStructureType("type").mutable()
+    nullable..opaque_const_p("next").mutable()
+    XrSpatialContainerEXT("spatialContainer")
+}
+
+val XrSystemSpatialContainerPropertiesEXT = struct(Module.OPENXR, "XrSystemSpatialContainerPropertiesEXT", mutable = false) {
+    Expression("#TYPE_SYSTEM_SPATIAL_CONTAINER_PROPERTIES_EXT")..XrStructureType("type").mutable()
+    nullable..opaque_p("next").mutable()
+    uint32_t("maxSpatialContainerCount")
+    XrBool32("supportsBounded")
+    XrBool32("supportsImmersive")
+}
+
+val XrSpatialContainerBoundsEXT = struct(Module.OPENXR, "XrSpatialContainerBoundsEXT", mutable = false) {
+    Expression("#TYPE_SPATIAL_CONTAINER_BOUNDS_EXT")..XrStructureType("type").mutable()
+    nullable..opaque_p("next").mutable()
+    XrExtent3Df("bounds")
+    XrBool32("infiniteBounds")
+}
+
+val XrEventDataSpatialContainerBoundsChangedEXT = struct(Module.OPENXR, "XrEventDataSpatialContainerBoundsChangedEXT", mutable = false, parentStruct = XrEventDataBaseHeader) {
+    Expression("#TYPE_EVENT_DATA_SPATIAL_CONTAINER_BOUNDS_CHANGED_EXT")..XrStructureType("type").mutable()
+    nullable..opaque_const_p("next").mutable()
+    XrSpatialContainerEXT("spatialContainer")
+    XrExtent3Df("bounds")
+    XrBool32("infiniteBounds")
+    XrSpatialContainerBoundsModeEXT("boundsMode")
+}
+
+val XrSpatialContainerBoundsGetInfoEXT = struct(Module.OPENXR, "XrSpatialContainerBoundsGetInfoEXT") {
+    Expression("#TYPE_SPATIAL_CONTAINER_BOUNDS_GET_INFO_EXT")..XrStructureType("type")
+    nullable..opaque_const_p("next")
+}
+
+val XrSpatialContainerStateGetInfoEXT = struct(Module.OPENXR, "XrSpatialContainerStateGetInfoEXT") {
+    Expression("#TYPE_SPATIAL_CONTAINER_STATE_GET_INFO_EXT")..XrStructureType("type")
+    nullable..opaque_const_p("next")
+}
+
+val XrSpatialContainerVisibleRequestInfoEXT = struct(Module.OPENXR, "XrSpatialContainerVisibleRequestInfoEXT") {
+    Expression("#TYPE_SPATIAL_CONTAINER_VISIBLE_REQUEST_INFO_EXT")..XrStructureType("type")
+    nullable..opaque_const_p("next")
+    XrBool32("visible")
+}
+
+val XrEventDataSpatialContainerVisibleChangedEXT = struct(Module.OPENXR, "XrEventDataSpatialContainerVisibleChangedEXT", mutable = false, parentStruct = XrEventDataBaseHeader) {
+    Expression("#TYPE_EVENT_DATA_SPATIAL_CONTAINER_VISIBLE_CHANGED_EXT")..XrStructureType("type").mutable()
+    nullable..opaque_const_p("next").mutable()
+    XrSpatialContainerEXT("spatialContainer")
+    XrBool32("visible")
+}
+
+val XrEventDataSpatialContainerVisibleRequestDeniedEXT = struct(Module.OPENXR, "XrEventDataSpatialContainerVisibleRequestDeniedEXT", mutable = false, parentStruct = XrEventDataBaseHeader) {
+    Expression("#TYPE_EVENT_DATA_SPATIAL_CONTAINER_VISIBLE_REQUEST_DENIED_EXT")..XrStructureType("type").mutable()
+    nullable..opaque_const_p("next").mutable()
+    XrSpatialContainerEXT("spatialContainer")
+}
+
+val XrEventDataSpatialContainerInteractableChangedEXT = struct(Module.OPENXR, "XrEventDataSpatialContainerInteractableChangedEXT", mutable = false, parentStruct = XrEventDataBaseHeader) {
+    Expression("#TYPE_EVENT_DATA_SPATIAL_CONTAINER_INTERACTABLE_CHANGED_EXT")..XrStructureType("type").mutable()
+    nullable..opaque_const_p("next").mutable()
+    XrSpatialContainerEXT("spatialContainer")
+    XrBool32("interactable")
+}
+
+val XrSpatialContainerBoundsModeRequestInfoEXT = struct(Module.OPENXR, "XrSpatialContainerBoundsModeRequestInfoEXT") {
+    Expression("#TYPE_SPATIAL_CONTAINER_BOUNDS_MODE_REQUEST_INFO_EXT")..XrStructureType("type")
+    nullable..opaque_const_p("next")
+    XrSpatialContainerBoundsModeEXT("boundsMode")
+}
+
+val XrEventDataSpatialContainerBoundsModeRequestDeniedEXT = struct(Module.OPENXR, "XrEventDataSpatialContainerBoundsModeRequestDeniedEXT", mutable = false, parentStruct = XrEventDataBaseHeader) {
+    Expression("#TYPE_EVENT_DATA_SPATIAL_CONTAINER_BOUNDS_MODE_REQUEST_DENIED_EXT")..XrStructureType("type").mutable()
+    nullable..opaque_const_p("next").mutable()
+    XrSpatialContainerEXT("spatialContainer")
+}
+
+val XrSpatialContainerStateEXT = struct(Module.OPENXR, "XrSpatialContainerStateEXT", mutable = false) {
+    Expression("#TYPE_SPATIAL_CONTAINER_STATE_EXT")..XrStructureType("type").mutable()
+    nullable..opaque_p("next").mutable()
+    XrBool32("visible")
+    XrBool32("interactable")
+    XrSpatialContainerBoundsModeEXT("boundsMode")
+}
+
+val XrSpatialContainerViewLocateInfoEXT = struct(Module.OPENXR, "XrSpatialContainerViewLocateInfoEXT") {
+    Expression("#TYPE_SPATIAL_CONTAINER_VIEW_LOCATE_INFO_EXT")..XrStructureType("type")
+    nullable..opaque_const_p("next")
+    XrViewConfigurationType("viewConfigurationType")
+    XrSpace("space")
+    XrSpatialContainerEXT("spatialContainer")
+}
+
+val XrSpatialContainerViewsLocateInfoEXT = struct(Module.OPENXR, "XrSpatialContainerViewsLocateInfoEXT") {
+    Expression("#TYPE_SPATIAL_CONTAINER_VIEWS_LOCATE_INFO_EXT")..XrStructureType("type")
+    nullable..opaque_const_p("next")
+    XrTime("displayTime")
+    AutoSize("viewLocateInfos")..uint32_t("viewLocateInfoCount")
+    XrSpatialContainerViewLocateInfoEXT.const.p("viewLocateInfos")
+}
+
+val XrSpatialContainerViewStateEXT = struct(Module.OPENXR, "XrSpatialContainerViewStateEXT") {
+    Expression("#TYPE_SPATIAL_CONTAINER_VIEW_STATE_EXT")..XrStructureType("type")
+    nullable..opaque_p("next")
+    XrViewStateFlags("viewStateFlags")
+    XrViewConfigurationType("viewConfigurationType")
+    XrBool32("shouldSubmitLayers")
+    XrExtent2Di("recommendedImageExtent")
+}
+
+val XrSpatialContainerLayerEXT = struct(Module.OPENXR, "XrSpatialContainerLayerEXT") {
+    Expression("#TYPE_SPATIAL_CONTAINER_LAYER_EXT")..XrStructureType("type")
+    PointerSetter(
+        "XrSpatialContainerLayerVolumeClippingEXT",
+        prepend = true
+    )..nullable..opaque_const_p("next")
+    XrSpatialContainerEXT("spatialContainer")
+    XrBool32("retainPreviousSubmission")
+    AutoSize("layers", optional = true)..uint32_t("layerCount")
+    nullable..XrCompositionLayerBaseHeader.const.p.const.p("layers")
+}
+
+val XrSpatialContainerLayerFrameEndInfoEXT = struct(Module.OPENXR, "XrSpatialContainerLayerFrameEndInfoEXT") {
+    Expression("#TYPE_SPATIAL_CONTAINER_LAYER_FRAME_END_INFO_EXT")..XrStructureType("type")
+    nullable..opaque_const_p("next")
+    AutoSize("containerLayers")..uint32_t("containerLayerCount")
+    XrSpatialContainerLayerEXT.const.p("containerLayers")
+}
+
+val XrSpatialContainerBeginInfoEXT = struct(Module.OPENXR, "XrSpatialContainerBeginInfoEXT") {
+    Expression("#TYPE_SPATIAL_CONTAINER_BEGIN_INFO_EXT")..XrStructureType("type")
+    nullable..opaque_const_p("next")
+    XrSpatialContainerEXT("spatialContainer")
+    XrViewConfigurationType("primaryViewConfigurationType")
+}
+
+val XrSpatialContainerEndInfoEXT = struct(Module.OPENXR, "XrSpatialContainerEndInfoEXT") {
+    Expression("#TYPE_SPATIAL_CONTAINER_END_INFO_EXT")..XrStructureType("type")
+    nullable..opaque_const_p("next")
+    XrSpatialContainerEXT("spatialContainer")
+}
+
+val XrSpatialContainerCompositionLayerViewConfigurationEXT = struct(Module.OPENXR, "XrSpatialContainerCompositionLayerViewConfigurationEXT") {
+    Expression("#TYPE_SPATIAL_CONTAINER_COMPOSITION_LAYER_VIEW_CONFIGURATION_EXT")..XrStructureType("type")
+    nullable..opaque_const_p("next")
+    XrViewConfigurationType("viewConfigurationType")
+}
+
+val XrSpatialContainerLayerVolumeClippingEXT = struct(Module.OPENXR, "XrSpatialContainerLayerVolumeClippingEXT") {
+    Expression("#TYPE_SPATIAL_CONTAINER_LAYER_VOLUME_CLIPPING_EXT")..XrStructureType("type")
+    nullable..opaque_const_p("next")
+    XrSpatialContainerVolumeClippingEXT("volumeClipping")
 }
 
 val XrBatteryStateDisplayEXT = struct(Module.OPENXR, "XrBatteryStateDisplayEXT") {

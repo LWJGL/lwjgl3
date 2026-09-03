@@ -118,6 +118,8 @@ public class XrCompositionLayerProjection extends Struct<XrCompositionLayerProje
     public XrCompositionLayerProjection next(XrCompositionLayerReprojectionInfoMSFT value) { return this.next(value.next(this.next()).address()); }
     /** Prepends the specified {@link XrCompositionLayerReprojectionPlaneOverrideMSFT} value to the {@code next} chain. */
     public XrCompositionLayerProjection next(XrCompositionLayerReprojectionPlaneOverrideMSFT value) { return this.next(value.next(this.next()).address()); }
+    /** Prepends the specified {@link XrSpatialContainerCompositionLayerViewConfigurationEXT} value to the {@code next} chain. */
+    public XrCompositionLayerProjection next(XrSpatialContainerCompositionLayerViewConfigurationEXT value) { return this.next(value.next(this.next()).address()); }
     /** Sets the specified value to the {@code layerFlags} field. */
     public XrCompositionLayerProjection layerFlags(@NativeType("XrCompositionLayerFlags") long value) { nlayerFlags(address(), value); return this; }
     /** Sets the specified value to the {@code space} field. */
@@ -388,6 +390,8 @@ public class XrCompositionLayerProjection extends Struct<XrCompositionLayerProje
         public XrCompositionLayerProjection.Buffer next(XrCompositionLayerReprojectionInfoMSFT value) { return this.next(value.next(this.next()).address()); }
         /** Prepends the specified {@link XrCompositionLayerReprojectionPlaneOverrideMSFT} value to the {@code next} chain. */
         public XrCompositionLayerProjection.Buffer next(XrCompositionLayerReprojectionPlaneOverrideMSFT value) { return this.next(value.next(this.next()).address()); }
+        /** Prepends the specified {@link XrSpatialContainerCompositionLayerViewConfigurationEXT} value to the {@code next} chain. */
+        public XrCompositionLayerProjection.Buffer next(XrSpatialContainerCompositionLayerViewConfigurationEXT value) { return this.next(value.next(this.next()).address()); }
         /** Sets the specified value to the {@code layerFlags} field. */
         public XrCompositionLayerProjection.Buffer layerFlags(@NativeType("XrCompositionLayerFlags") long value) { XrCompositionLayerProjection.nlayerFlags(address(), value); return this; }
         /** Sets the specified value to the {@code space} field. */

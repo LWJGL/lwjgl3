@@ -218,6 +218,25 @@ public class XRCapabilities {
         xrStartBodyTrackingCalibrationAppBD,
         xrGetBodyTrackingStateBD;
 
+    // BD_camera_image
+    public final long
+        xrEnumerateAvailableCamerasBD,
+        xrEnumerateCameraPropertyTypesBD,
+        xrGetCameraPropertiesBD,
+        xrEnumerateCameraCapabilityTypesBD,
+        xrGetCameraSupportedCapabilitiesBD,
+        xrCreateCameraDeviceAsyncBD,
+        xrCreateCameraDeviceCompleteBD,
+        xrDestroyCameraDeviceBD,
+        xrCreateCameraCaptureSessionAsyncBD,
+        xrCreateCameraCaptureSessionCompleteBD,
+        xrDestroyCameraCaptureSessionBD,
+        xrBeginCameraCaptureBD,
+        xrEndCameraCaptureBD,
+        xrAcquireCameraImageBD,
+        xrGetCameraImageDataBD,
+        xrReleaseCameraImageBD;
+
     // BD_facial_simulation
     public final long
         xrEnumerateFacialSimulationModesBD,
@@ -265,6 +284,12 @@ public class XRCapabilities {
         xrDestroySoundFieldBD,
         xrWaitAudioPeriodBD,
         xrEndAudioPeriodBD;
+
+    // BD_spatial_light_estimation
+    public final long
+        xrEnumerateEnvironmentTextureResolutionsBD,
+        xrEnumerateEnvironmentTexturePixelFormatsBD,
+        xrEnumerateEnvironmentTextureTransferTypesBD;
 
     // BD_spatial_scene
     public final long
@@ -359,6 +384,23 @@ public class XRCapabilities {
     public final long
         xrCreateSpatialAnchorEXT;
 
+    // EXT_spatial_container
+    public final long
+        xrCreateSpatialContainerEXT,
+        xrDestroySpatialContainerEXT,
+        xrCreateSpatialContainerSpaceEXT,
+        xrRequestSpatialContainerVisibleEXT,
+        xrRequestSpatialContainerBoundsModeEXT,
+        xrGetSpatialContainerBoundsEXT,
+        xrGetSpatialContainerStateEXT,
+        xrEnumerateSupportedSpatialContainerGraphicsPresentationsEXT;
+
+    // EXT_spatial_container_self_rendering
+    public final long
+        xrBeginSpatialContainerRenderingEXT,
+        xrEndSpatialContainerRenderingEXT,
+        xrLocateSpatialContainerViewsEXT;
+
     // EXT_spatial_entity
     public final long
         xrEnumerateSpatialCapabilitiesEXT,
@@ -381,6 +423,13 @@ public class XRCapabilities {
         xrGetSpatialBufferFloatEXT,
         xrGetSpatialBufferVector2fEXT,
         xrGetSpatialBufferVector3fEXT;
+
+    // EXT_spatial_image_tracking
+    public final long
+        xrEnumerateSpatialReferenceImageFormatsEXT,
+        xrCreateSpatialImageTrackingDatabaseAsyncEXT,
+        xrCreateSpatialImageTrackingDatabaseCompleteEXT,
+        xrDestroySpatialImageTrackingDatabaseEXT;
 
     // EXT_spatial_persistence
     public final long
@@ -582,6 +631,10 @@ public class XRCapabilities {
     public final long
         xrConvertTimespecTimeToTimeKHR,
         xrConvertTimeToTimespecTimeKHR;
+
+    // KHR_extended_result_name_lengths
+    public final long
+        xrResultToString2KHR;
 
     // KHR_extended_struct_name_lengths
     public final long
@@ -893,6 +946,10 @@ public class XRCapabilities {
     public final long
         xrSetTrackingOptimizationSettingsHintQCOM;
 
+    // SONY_hdr_metadata
+    public final long
+        xrSetHdrMetadataSONY;
+
     // SONY_swapchain_color_space
     public final long
         xrEnumerateColorSpacesSONY;
@@ -980,6 +1037,8 @@ public class XRCapabilities {
     public final boolean XR_BD_body_tracking;
     /** When true, {@code BD_body_tracking_auxiliary_metrics} is supported. */
     public final boolean XR_BD_body_tracking_auxiliary_metrics;
+    /** When true, {@code BD_camera_image} is supported. */
+    public final boolean XR_BD_camera_image;
     /** When true, {@code BD_controller_interaction} is supported. */
     public final boolean XR_BD_controller_interaction;
     /** When true, {@code BD_dynamic_object_keyboard} is supported. */
@@ -998,6 +1057,8 @@ public class XRCapabilities {
     public final boolean XR_BD_spatial_anchor_sharing;
     /** When true, {@code BD_spatial_audio_rendering} is supported. */
     public final boolean XR_BD_spatial_audio_rendering;
+    /** When true, {@code BD_spatial_light_estimation} is supported. */
+    public final boolean XR_BD_spatial_light_estimation;
     /** When true, {@code BD_spatial_mesh} is supported. */
     public final boolean XR_BD_spatial_mesh;
     /** When true, {@code BD_spatial_plane} is supported. */
@@ -1058,8 +1119,14 @@ public class XRCapabilities {
     public final boolean XR_EXT_samsung_odyssey_controller;
     /** When true, {@code EXT_spatial_anchor} is supported. */
     public final boolean XR_EXT_spatial_anchor;
+    /** When true, {@code EXT_spatial_container} is supported. */
+    public final boolean XR_EXT_spatial_container;
+    /** When true, {@code EXT_spatial_container_self_rendering} is supported. */
+    public final boolean XR_EXT_spatial_container_self_rendering;
     /** When true, {@code EXT_spatial_entity} is supported. */
     public final boolean XR_EXT_spatial_entity;
+    /** When true, {@code EXT_spatial_image_tracking} is supported. */
+    public final boolean XR_EXT_spatial_image_tracking;
     /** When true, {@code EXT_spatial_marker_tracking} is supported. */
     public final boolean XR_EXT_spatial_marker_tracking;
     /** When true, {@code EXT_spatial_persistence} is supported. */
@@ -1200,6 +1267,8 @@ public class XRCapabilities {
     public final boolean XR_KHR_composition_layer_equirect2;
     /** When true, {@code KHR_convert_timespec_time} is supported. */
     public final boolean XR_KHR_convert_timespec_time;
+    /** When true, {@code KHR_extended_result_name_lengths} is supported. */
+    public final boolean XR_KHR_extended_result_name_lengths;
     /** When true, {@code KHR_extended_struct_name_lengths} is supported. */
     public final boolean XR_KHR_extended_struct_name_lengths;
     /** When true, {@code KHR_generic_controller} is supported. */
@@ -1368,6 +1437,8 @@ public class XRCapabilities {
     public final boolean XR_QCOM_hand_tracking_gesture;
     /** When true, {@code QCOM_tracking_optimization_settings} is supported. */
     public final boolean XR_QCOM_tracking_optimization_settings;
+    /** When true, {@code SONY_hdr_metadata} is supported. */
+    public final boolean XR_SONY_hdr_metadata;
     /** When true, {@code SONY_swapchain_color_space} is supported. */
     public final boolean XR_SONY_swapchain_color_space;
     /** When true, {@code ULTRALEAP_hand_tracking_forearm} is supported. */
@@ -1394,7 +1465,7 @@ public class XRCapabilities {
     XRCapabilities(FunctionProvider provider, long apiVersion, Set<String> ext) {
         this.apiVersion = apiVersion;
 
-        long[] caps = new long[501];
+        long[] caps = new long[537];
 
         OpenXR10 = check_XR10(provider, caps, ext);
         OpenXR11 = check_XR11(provider, caps, ext);
@@ -1428,6 +1499,7 @@ public class XRCapabilities {
         XR_ANDROID_unbounded_reference_space = ext.contains("XR_ANDROID_unbounded_reference_space");
         XR_BD_body_tracking = check_BD_body_tracking(provider, caps, ext);
         XR_BD_body_tracking_auxiliary_metrics = check_BD_body_tracking_auxiliary_metrics(provider, caps, ext);
+        XR_BD_camera_image = check_BD_camera_image(provider, caps, ext);
         XR_BD_controller_interaction = ext.contains("XR_BD_controller_interaction");
         XR_BD_dynamic_object_keyboard = ext.contains("XR_BD_dynamic_object_keyboard");
         XR_BD_dynamic_object_mouse = ext.contains("XR_BD_dynamic_object_mouse");
@@ -1437,6 +1509,7 @@ public class XRCapabilities {
         XR_BD_spatial_anchor = check_BD_spatial_anchor(provider, caps, ext);
         XR_BD_spatial_anchor_sharing = check_BD_spatial_anchor_sharing(provider, caps, ext);
         XR_BD_spatial_audio_rendering = check_BD_spatial_audio_rendering(provider, caps, ext);
+        XR_BD_spatial_light_estimation = check_BD_spatial_light_estimation(provider, caps, ext);
         XR_BD_spatial_mesh = ext.contains("XR_BD_spatial_mesh");
         XR_BD_spatial_plane = ext.contains("XR_BD_spatial_plane");
         XR_BD_spatial_scene = check_BD_spatial_scene(provider, caps, ext);
@@ -1467,7 +1540,10 @@ public class XRCapabilities {
         XR_EXT_render_model = check_EXT_render_model(provider, caps, ext);
         XR_EXT_samsung_odyssey_controller = ext.contains("XR_EXT_samsung_odyssey_controller");
         XR_EXT_spatial_anchor = check_EXT_spatial_anchor(provider, caps, ext);
+        XR_EXT_spatial_container = check_EXT_spatial_container(provider, caps, ext);
+        XR_EXT_spatial_container_self_rendering = check_EXT_spatial_container_self_rendering(provider, caps, ext);
         XR_EXT_spatial_entity = check_EXT_spatial_entity(provider, caps, ext);
+        XR_EXT_spatial_image_tracking = check_EXT_spatial_image_tracking(provider, caps, ext);
         XR_EXT_spatial_marker_tracking = ext.contains("XR_EXT_spatial_marker_tracking");
         XR_EXT_spatial_persistence = check_EXT_spatial_persistence(provider, caps, ext);
         XR_EXT_spatial_persistence_operations = check_EXT_spatial_persistence_operations(provider, caps, ext);
@@ -1538,6 +1614,7 @@ public class XRCapabilities {
         XR_KHR_composition_layer_equirect = ext.contains("XR_KHR_composition_layer_equirect");
         XR_KHR_composition_layer_equirect2 = ext.contains("XR_KHR_composition_layer_equirect2");
         XR_KHR_convert_timespec_time = check_KHR_convert_timespec_time(provider, caps, ext);
+        XR_KHR_extended_result_name_lengths = check_KHR_extended_result_name_lengths(provider, caps, ext);
         XR_KHR_extended_struct_name_lengths = check_KHR_extended_struct_name_lengths(provider, caps, ext);
         XR_KHR_generic_controller = ext.contains("XR_KHR_generic_controller");
         XR_KHR_loader_init = ext.contains("XR_KHR_loader_init");
@@ -1622,6 +1699,7 @@ public class XRCapabilities {
         XR_OPPO_controller_interaction = ext.contains("XR_OPPO_controller_interaction");
         XR_QCOM_hand_tracking_gesture = check_QCOM_hand_tracking_gesture(provider, caps, ext);
         XR_QCOM_tracking_optimization_settings = check_QCOM_tracking_optimization_settings(provider, caps, ext);
+        XR_SONY_hdr_metadata = check_SONY_hdr_metadata(provider, caps, ext);
         XR_SONY_swapchain_color_space = check_SONY_swapchain_color_space(provider, caps, ext);
         XR_ULTRALEAP_hand_tracking_forearm = ext.contains("XR_ULTRALEAP_hand_tracking_forearm");
         XR_VALVE_analog_threshold = ext.contains("XR_VALVE_analog_threshold");
@@ -1761,380 +1839,416 @@ public class XRCapabilities {
         xrLocateBodyJointsBD = caps[124];
         xrStartBodyTrackingCalibrationAppBD = caps[125];
         xrGetBodyTrackingStateBD = caps[126];
-        xrEnumerateFacialSimulationModesBD = caps[127];
-        xrCreateFaceTrackerBD = caps[128];
-        xrDestroyFaceTrackerBD = caps[129];
-        xrGetFacialSimulationDataBD = caps[130];
-        xrSetFacialSimulationModeBD = caps[131];
-        xrGetFacialSimulationModeBD = caps[132];
-        xrCreateSpatialAnchorAsyncBD = caps[133];
-        xrCreateSpatialAnchorCompleteBD = caps[134];
-        xrPersistSpatialAnchorAsyncBD = caps[135];
-        xrPersistSpatialAnchorCompleteBD = caps[136];
-        xrUnpersistSpatialAnchorAsyncBD = caps[137];
-        xrUnpersistSpatialAnchorCompleteBD = caps[138];
-        xrShareSpatialAnchorAsyncBD = caps[139];
-        xrShareSpatialAnchorCompleteBD = caps[140];
-        xrDownloadSharedSpatialAnchorAsyncBD = caps[141];
-        xrDownloadSharedSpatialAnchorCompleteBD = caps[142];
-        xrEnumerateSupportedAudioSampleRateBD = caps[143];
-        xrQueryFramesPerBufferRangeBD = caps[144];
-        xrCreateSpatialAudioRendererBD = caps[145];
-        xrDestroySpatialAudioRendererBD = caps[146];
-        xrCreateSoundObstacleMaterialBD = caps[147];
-        xrUpdateSoundObstacleMaterialConfigBD = caps[148];
-        xrDestroySoundObstacleMaterialBD = caps[149];
-        xrCreateSoundObstacleBD = caps[150];
-        xrUpdateSoundObstacleConfigBD = caps[151];
-        xrDestroySoundObstacleBD = caps[152];
-        xrCreateSoundObjectBD = caps[153];
-        xrUpdateSoundObjectConfigBD = caps[154];
-        xrSubmitSoundObjectBufferBD = caps[155];
-        xrDestroySoundObjectBD = caps[156];
-        xrCreateSoundFieldBD = caps[157];
-        xrUpdateSoundFieldConfigBD = caps[158];
-        xrSubmitSoundFieldBufferBD = caps[159];
-        xrDestroySoundFieldBD = caps[160];
-        xrWaitAudioPeriodBD = caps[161];
-        xrEndAudioPeriodBD = caps[162];
-        xrCaptureSceneAsyncBD = caps[163];
-        xrCaptureSceneCompleteBD = caps[164];
-        xrEnumerateSpatialEntityComponentTypesBD = caps[165];
-        xrGetSpatialEntityUuidBD = caps[166];
-        xrGetSpatialEntityComponentDataBD = caps[167];
-        xrCreateSenseDataProviderBD = caps[168];
-        xrStartSenseDataProviderAsyncBD = caps[169];
-        xrStartSenseDataProviderCompleteBD = caps[170];
-        xrGetSenseDataProviderStateBD = caps[171];
-        xrQuerySenseDataAsyncBD = caps[172];
-        xrQuerySenseDataCompleteBD = caps[173];
-        xrDestroySenseDataSnapshotBD = caps[174];
-        xrGetQueriedSenseDataBD = caps[175];
-        xrStopSenseDataProviderBD = caps[176];
-        xrDestroySenseDataProviderBD = caps[177];
-        xrCreateSpatialEntityAnchorBD = caps[178];
-        xrDestroyAnchorBD = caps[179];
-        xrGetAnchorUuidBD = caps[180];
-        xrCreateAnchorSpaceBD = caps[181];
-        xrSetInputDeviceActiveEXT = caps[182];
-        xrSetInputDeviceStateBoolEXT = caps[183];
-        xrSetInputDeviceStateFloatEXT = caps[184];
-        xrSetInputDeviceStateVector2fEXT = caps[185];
-        xrSetInputDeviceLocationEXT = caps[186];
-        xrSetDebugUtilsObjectNameEXT = caps[187];
-        xrCreateDebugUtilsMessengerEXT = caps[188];
-        xrDestroyDebugUtilsMessengerEXT = caps[189];
-        xrSubmitDebugUtilsMessageEXT = caps[190];
-        xrSessionBeginDebugUtilsLabelRegionEXT = caps[191];
-        xrSessionEndDebugUtilsLabelRegionEXT = caps[192];
-        xrSessionInsertDebugUtilsLabelEXT = caps[193];
-        xrPollFutureEXT = caps[194];
-        xrCancelFutureEXT = caps[195];
-        xrCreateHandTrackerEXT = caps[196];
-        xrDestroyHandTrackerEXT = caps[197];
-        xrLocateHandJointsEXT = caps[198];
-        xrHapticParametricGetPropertiesEXT = caps[199];
-        xrEnumerateInteractionRenderModelIdsEXT = caps[200];
-        xrEnumerateRenderModelSubactionPathsEXT = caps[201];
-        xrGetRenderModelPoseTopLevelUserPathEXT = caps[202];
-        xrPerfSettingsSetPerformanceLevelEXT = caps[203];
-        xrCreatePlaneDetectorEXT = caps[204];
-        xrDestroyPlaneDetectorEXT = caps[205];
-        xrBeginPlaneDetectionEXT = caps[206];
-        xrGetPlaneDetectionStateEXT = caps[207];
-        xrGetPlaneDetectionsEXT = caps[208];
-        xrGetPlanePolygonBufferEXT = caps[209];
-        xrCreateRenderModelEXT = caps[210];
-        xrDestroyRenderModelEXT = caps[211];
-        xrGetRenderModelPropertiesEXT = caps[212];
-        xrCreateRenderModelSpaceEXT = caps[213];
-        xrCreateRenderModelAssetEXT = caps[214];
-        xrDestroyRenderModelAssetEXT = caps[215];
-        xrGetRenderModelAssetDataEXT = caps[216];
-        xrGetRenderModelAssetPropertiesEXT = caps[217];
-        xrGetRenderModelStateEXT = caps[218];
-        xrCreateSpatialAnchorEXT = caps[219];
-        xrEnumerateSpatialCapabilitiesEXT = caps[220];
-        xrEnumerateSpatialCapabilityComponentTypesEXT = caps[221];
-        xrEnumerateSpatialCapabilityFeaturesEXT = caps[222];
-        xrCreateSpatialContextAsyncEXT = caps[223];
-        xrCreateSpatialContextCompleteEXT = caps[224];
-        xrDestroySpatialContextEXT = caps[225];
-        xrCreateSpatialDiscoverySnapshotAsyncEXT = caps[226];
-        xrCreateSpatialDiscoverySnapshotCompleteEXT = caps[227];
-        xrQuerySpatialComponentDataEXT = caps[228];
-        xrDestroySpatialSnapshotEXT = caps[229];
-        xrCreateSpatialEntityFromIdEXT = caps[230];
-        xrDestroySpatialEntityEXT = caps[231];
-        xrCreateSpatialUpdateSnapshotEXT = caps[232];
-        xrGetSpatialBufferStringEXT = caps[233];
-        xrGetSpatialBufferUint8EXT = caps[234];
-        xrGetSpatialBufferUint16EXT = caps[235];
-        xrGetSpatialBufferUint32EXT = caps[236];
-        xrGetSpatialBufferFloatEXT = caps[237];
-        xrGetSpatialBufferVector2fEXT = caps[238];
-        xrGetSpatialBufferVector3fEXT = caps[239];
-        xrEnumerateSpatialPersistenceScopesEXT = caps[240];
-        xrCreateSpatialPersistenceContextAsyncEXT = caps[241];
-        xrCreateSpatialPersistenceContextCompleteEXT = caps[242];
-        xrDestroySpatialPersistenceContextEXT = caps[243];
-        xrPersistSpatialEntityAsyncEXT = caps[244];
-        xrPersistSpatialEntityCompleteEXT = caps[245];
-        xrUnpersistSpatialEntityAsyncEXT = caps[246];
-        xrUnpersistSpatialEntityCompleteEXT = caps[247];
-        xrGetStationaryReferenceSpaceGenerationIdEXT = caps[248];
-        xrThermalGetTemperatureTrendEXT = caps[249];
-        xrCreateBodyTrackerFB = caps[250];
-        xrDestroyBodyTrackerFB = caps[251];
-        xrLocateBodyJointsFB = caps[252];
-        xrGetBodySkeletonFB = caps[253];
-        xrEnumerateColorSpacesFB = caps[254];
-        xrSetColorSpaceFB = caps[255];
-        xrEnumerateDisplayRefreshRatesFB = caps[256];
-        xrGetDisplayRefreshRateFB = caps[257];
-        xrRequestDisplayRefreshRateFB = caps[258];
-        xrCreateEyeTrackerFB = caps[259];
-        xrDestroyEyeTrackerFB = caps[260];
-        xrGetEyeGazesFB = caps[261];
-        xrCreateFaceTrackerFB = caps[262];
-        xrDestroyFaceTrackerFB = caps[263];
-        xrGetFaceExpressionWeightsFB = caps[264];
-        xrCreateFaceTracker2FB = caps[265];
-        xrDestroyFaceTracker2FB = caps[266];
-        xrGetFaceExpressionWeights2FB = caps[267];
-        xrCreateFoveationProfileFB = caps[268];
-        xrDestroyFoveationProfileFB = caps[269];
-        xrGetHandMeshFB = caps[270];
-        xrGetDeviceSampleRateFB = caps[271];
-        xrQuerySystemTrackedKeyboardFB = caps[272];
-        xrCreateKeyboardSpaceFB = caps[273];
-        xrCreatePassthroughFB = caps[274];
-        xrDestroyPassthroughFB = caps[275];
-        xrPassthroughStartFB = caps[276];
-        xrPassthroughPauseFB = caps[277];
-        xrCreatePassthroughLayerFB = caps[278];
-        xrDestroyPassthroughLayerFB = caps[279];
-        xrPassthroughLayerPauseFB = caps[280];
-        xrPassthroughLayerResumeFB = caps[281];
-        xrPassthroughLayerSetStyleFB = caps[282];
-        xrCreateGeometryInstanceFB = caps[283];
-        xrDestroyGeometryInstanceFB = caps[284];
-        xrGeometryInstanceSetTransformFB = caps[285];
-        xrPassthroughLayerSetKeyboardHandsIntensityFB = caps[286];
-        xrEnumerateRenderModelPathsFB = caps[287];
-        xrGetRenderModelPropertiesFB = caps[288];
-        xrLoadRenderModelFB = caps[289];
-        xrGetSpaceBoundingBox2DFB = caps[290];
-        xrGetSpaceBoundingBox3DFB = caps[291];
-        xrGetSpaceSemanticLabelsFB = caps[292];
-        xrGetSpaceBoundary2DFB = caps[293];
-        xrGetSpaceRoomLayoutFB = caps[294];
-        xrRequestSceneCaptureFB = caps[295];
-        xrCreateSpatialAnchorFB = caps[296];
-        xrGetSpaceUuidFB = caps[297];
-        xrEnumerateSpaceSupportedComponentsFB = caps[298];
-        xrSetSpaceComponentStatusFB = caps[299];
-        xrGetSpaceComponentStatusFB = caps[300];
-        xrGetSpaceContainerFB = caps[301];
-        xrQuerySpacesFB = caps[302];
-        xrRetrieveSpaceQueryResultsFB = caps[303];
-        xrShareSpacesFB = caps[304];
-        xrSaveSpaceFB = caps[305];
-        xrEraseSpaceFB = caps[306];
-        xrSaveSpaceListFB = caps[307];
-        xrCreateSpaceUserFB = caps[308];
-        xrGetSpaceUserIdFB = caps[309];
-        xrDestroySpaceUserFB = caps[310];
-        xrUpdateSwapchainFB = caps[311];
-        xrGetSwapchainStateFB = caps[312];
-        xrCreateTriangleMeshFB = caps[313];
-        xrDestroyTriangleMeshFB = caps[314];
-        xrTriangleMeshGetVertexBufferFB = caps[315];
-        xrTriangleMeshGetIndexBufferFB = caps[316];
-        xrTriangleMeshBeginUpdateFB = caps[317];
-        xrTriangleMeshEndUpdateFB = caps[318];
-        xrTriangleMeshBeginVertexBufferUpdateFB = caps[319];
-        xrTriangleMeshEndVertexBufferUpdateFB = caps[320];
-        xrCreateSpatialAnchorHTC = caps[321];
-        xrGetSpatialAnchorNameHTC = caps[322];
-        xrCreateBodyTrackerHTC = caps[323];
-        xrDestroyBodyTrackerHTC = caps[324];
-        xrLocateBodyJointsHTC = caps[325];
-        xrGetBodySkeletonHTC = caps[326];
-        xrCreateFacialTrackerHTC = caps[327];
-        xrDestroyFacialTrackerHTC = caps[328];
-        xrGetFacialExpressionsHTC = caps[329];
-        xrApplyFoveationHTC = caps[330];
-        xrCreatePassthroughHTC = caps[331];
-        xrDestroyPassthroughHTC = caps[332];
-        xrEnumerateViveTrackerPathsHTCX = caps[333];
-        xrConvertTimespecTimeToTimeKHR = caps[334];
-        xrConvertTimeToTimespecTimeKHR = caps[335];
-        xrStructureTypeToString2KHR = caps[336];
-        xrLocateSpacesKHR = caps[337];
-        xrGetOpenGLGraphicsRequirementsKHR = caps[338];
-        xrGetVisibilityMaskKHR = caps[339];
-        xrGetVulkanInstanceExtensionsKHR = caps[340];
-        xrGetVulkanDeviceExtensionsKHR = caps[341];
-        xrGetVulkanGraphicsDeviceKHR = caps[342];
-        xrGetVulkanGraphicsRequirementsKHR = caps[343];
-        xrCreateVulkanInstanceKHR = caps[344];
-        xrCreateVulkanDeviceKHR = caps[345];
-        xrGetVulkanGraphicsDevice2KHR = caps[346];
-        xrGetVulkanGraphicsRequirements2KHR = caps[347];
-        xrConvertWin32PerformanceCounterToTimeKHR = caps[348];
-        xrConvertTimeToWin32PerformanceCounterKHR = caps[349];
-        xrSuggestBodyTrackingCalibrationOverrideMETA = caps[350];
-        xrResetBodyTrackingCalibrationMETA = caps[351];
-        xrRequestBodyTrackingFidelityMETA = caps[352];
-        xrRequestBoundaryVisibilityMETA = caps[353];
-        xrStartColocationDiscoveryMETA = caps[354];
-        xrStopColocationDiscoveryMETA = caps[355];
-        xrStartColocationAdvertisementMETA = caps[356];
-        xrStopColocationAdvertisementMETA = caps[357];
-        xrCreateEnvironmentDepthProviderMETA = caps[358];
-        xrDestroyEnvironmentDepthProviderMETA = caps[359];
-        xrStartEnvironmentDepthProviderMETA = caps[360];
-        xrStopEnvironmentDepthProviderMETA = caps[361];
-        xrCreateEnvironmentDepthSwapchainMETA = caps[362];
-        xrDestroyEnvironmentDepthSwapchainMETA = caps[363];
-        xrEnumerateEnvironmentDepthSwapchainImagesMETA = caps[364];
-        xrGetEnvironmentDepthSwapchainStateMETA = caps[365];
-        xrAcquireEnvironmentDepthImageMETA = caps[366];
-        xrSetEnvironmentDepthHandRemovalMETA = caps[367];
-        xrCreateEnvironmentRaycasterAsyncMETA = caps[368];
-        xrCreateEnvironmentRaycasterCompleteMETA = caps[369];
-        xrDestroyEnvironmentRaycasterMETA = caps[370];
-        xrPerformEnvironmentRaycastMETA = caps[371];
-        xrGetFoveationEyeTrackedStateMETA = caps[372];
-        xrSetHandTrackingFrequencyHintMETA = caps[373];
-        xrCreatePassthroughColorLutMETA = caps[374];
-        xrDestroyPassthroughColorLutMETA = caps[375];
-        xrUpdatePassthroughColorLutMETA = caps[376];
-        xrGetPassthroughPreferencesMETA = caps[377];
-        xrEnumeratePerformanceMetricsCounterPathsMETA = caps[378];
-        xrSetPerformanceMetricsStateMETA = caps[379];
-        xrGetPerformanceMetricsStateMETA = caps[380];
-        xrQueryPerformanceMetricsCounterMETA = caps[381];
-        xrGetRecommendedLayerResolutionMETA = caps[382];
-        xrResumeSimultaneousHandsAndControllersTrackingMETA = caps[383];
-        xrPauseSimultaneousHandsAndControllersTrackingMETA = caps[384];
-        xrDiscoverSpacesMETA = caps[385];
-        xrRetrieveSpaceDiscoveryResultsMETA = caps[386];
-        xrGetSpaceTriangleMeshMETA = caps[387];
-        xrSaveSpacesMETA = caps[388];
-        xrEraseSpacesMETA = caps[389];
-        xrGetSpaceRoomMeshMETA = caps[390];
-        xrGetSpaceRoomMeshFaceIndicesMETA = caps[391];
-        xrShareSpacesMETA = caps[392];
-        xrSetTilePropertiesHintMETA = caps[393];
-        xrCreateVirtualKeyboardMETA = caps[394];
-        xrDestroyVirtualKeyboardMETA = caps[395];
-        xrCreateVirtualKeyboardSpaceMETA = caps[396];
-        xrSuggestVirtualKeyboardLocationMETA = caps[397];
-        xrGetVirtualKeyboardScaleMETA = caps[398];
-        xrSetVirtualKeyboardModelVisibilityMETA = caps[399];
-        xrGetVirtualKeyboardModelAnimationStatesMETA = caps[400];
-        xrGetVirtualKeyboardDirtyTexturesMETA = caps[401];
-        xrGetVirtualKeyboardTextureDataMETA = caps[402];
-        xrSendVirtualKeyboardInputMETA = caps[403];
-        xrChangeVirtualKeyboardTextContextMETA = caps[404];
-        xrCreateSpaceFromCoordinateFrameUIDML = caps[405];
-        xrCreateFacialExpressionClientML = caps[406];
-        xrDestroyFacialExpressionClientML = caps[407];
-        xrGetFacialExpressionBlendShapePropertiesML = caps[408];
-        xrEnableLocalizationEventsML = caps[409];
-        xrQueryLocalizationMapsML = caps[410];
-        xrRequestMapLocalizationML = caps[411];
-        xrImportLocalizationMapML = caps[412];
-        xrCreateExportedLocalizationMapML = caps[413];
-        xrDestroyExportedLocalizationMapML = caps[414];
-        xrGetExportedLocalizationMapDataML = caps[415];
-        xrCreateMarkerDetectorML = caps[416];
-        xrDestroyMarkerDetectorML = caps[417];
-        xrSnapshotMarkerDetectorML = caps[418];
-        xrGetMarkerDetectorStateML = caps[419];
-        xrGetMarkersML = caps[420];
-        xrGetMarkerReprojectionErrorML = caps[421];
-        xrGetMarkerLengthML = caps[422];
-        xrGetMarkerNumberML = caps[423];
-        xrGetMarkerStringML = caps[424];
-        xrCreateMarkerSpaceML = caps[425];
-        xrCreateSpatialAnchorsAsyncML = caps[426];
-        xrCreateSpatialAnchorsCompleteML = caps[427];
-        xrGetSpatialAnchorStateML = caps[428];
-        xrCreateSpatialAnchorsStorageML = caps[429];
-        xrDestroySpatialAnchorsStorageML = caps[430];
-        xrQuerySpatialAnchorsAsyncML = caps[431];
-        xrQuerySpatialAnchorsCompleteML = caps[432];
-        xrPublishSpatialAnchorsAsyncML = caps[433];
-        xrPublishSpatialAnchorsCompleteML = caps[434];
-        xrDeleteSpatialAnchorsAsyncML = caps[435];
-        xrDeleteSpatialAnchorsCompleteML = caps[436];
-        xrUpdateSpatialAnchorsExpirationAsyncML = caps[437];
-        xrUpdateSpatialAnchorsExpirationCompleteML = caps[438];
-        xrSetSystemNotificationsML = caps[439];
-        xrEnableUserCalibrationEventsML = caps[440];
-        xrCreateWorldMeshDetectorML = caps[441];
-        xrDestroyWorldMeshDetectorML = caps[442];
-        xrRequestWorldMeshStateAsyncML = caps[443];
-        xrRequestWorldMeshStateCompleteML = caps[444];
-        xrGetWorldMeshBufferRecommendSizeML = caps[445];
-        xrAllocateWorldMeshBufferML = caps[446];
-        xrFreeWorldMeshBufferML = caps[447];
-        xrRequestWorldMeshAsyncML = caps[448];
-        xrRequestWorldMeshCompleteML = caps[449];
-        xrApplyForceFeedbackCurlMNDX = caps[450];
-        xrEnumerateReprojectionModesMSFT = caps[451];
-        xrGetControllerModelKeyMSFT = caps[452];
-        xrLoadControllerModelMSFT = caps[453];
-        xrGetControllerModelPropertiesMSFT = caps[454];
-        xrGetControllerModelStateMSFT = caps[455];
-        xrCreateHandMeshSpaceMSFT = caps[456];
-        xrUpdateHandMeshMSFT = caps[457];
-        xrCreateSpatialAnchorFromPerceptionAnchorMSFT = caps[458];
-        xrTryGetPerceptionAnchorFromSpatialAnchorMSFT = caps[459];
-        xrGetSceneMarkerRawDataMSFT = caps[460];
-        xrGetSceneMarkerDecodedStringMSFT = caps[461];
-        xrEnumerateSceneComputeFeaturesMSFT = caps[462];
-        xrCreateSceneObserverMSFT = caps[463];
-        xrDestroySceneObserverMSFT = caps[464];
-        xrCreateSceneMSFT = caps[465];
-        xrDestroySceneMSFT = caps[466];
-        xrComputeNewSceneMSFT = caps[467];
-        xrGetSceneComputeStateMSFT = caps[468];
-        xrGetSceneComponentsMSFT = caps[469];
-        xrLocateSceneComponentsMSFT = caps[470];
-        xrGetSceneMeshBuffersMSFT = caps[471];
-        xrDeserializeSceneMSFT = caps[472];
-        xrGetSerializedSceneFragmentDataMSFT = caps[473];
-        xrCreateSpatialAnchorMSFT = caps[474];
-        xrCreateSpatialAnchorSpaceMSFT = caps[475];
-        xrDestroySpatialAnchorMSFT = caps[476];
-        xrCreateSpatialAnchorStoreConnectionMSFT = caps[477];
-        xrDestroySpatialAnchorStoreConnectionMSFT = caps[478];
-        xrPersistSpatialAnchorMSFT = caps[479];
-        xrEnumeratePersistedSpatialAnchorNamesMSFT = caps[480];
-        xrCreateSpatialAnchorFromPersistedNameMSFT = caps[481];
-        xrUnpersistSpatialAnchorMSFT = caps[482];
-        xrClearSpatialAnchorStoreMSFT = caps[483];
-        xrCreateSpatialGraphNodeSpaceMSFT = caps[484];
-        xrTryCreateSpatialGraphStaticNodeBindingMSFT = caps[485];
-        xrDestroySpatialGraphNodeBindingMSFT = caps[486];
-        xrGetSpatialGraphNodeBindingPropertiesMSFT = caps[487];
-        xrGetAudioOutputDeviceGuidOculus = caps[488];
-        xrGetAudioInputDeviceGuidOculus = caps[489];
-        xrEnumerateExternalCamerasOCULUS = caps[490];
-        xrGetHandGestureQCOM = caps[491];
-        xrSetTrackingOptimizationSettingsHintQCOM = caps[492];
-        xrEnumerateColorSpacesSONY = caps[493];
-        xrSetEnvironmentDepthEstimationVARJO = caps[494];
-        xrSetMarkerTrackingVARJO = caps[495];
-        xrSetMarkerTrackingTimeoutVARJO = caps[496];
-        xrSetMarkerTrackingPredictionVARJO = caps[497];
-        xrGetMarkerSizeVARJO = caps[498];
-        xrCreateMarkerSpaceVARJO = caps[499];
-        xrSetViewOffsetVARJO = caps[500];
+        xrEnumerateAvailableCamerasBD = caps[127];
+        xrEnumerateCameraPropertyTypesBD = caps[128];
+        xrGetCameraPropertiesBD = caps[129];
+        xrEnumerateCameraCapabilityTypesBD = caps[130];
+        xrGetCameraSupportedCapabilitiesBD = caps[131];
+        xrCreateCameraDeviceAsyncBD = caps[132];
+        xrCreateCameraDeviceCompleteBD = caps[133];
+        xrDestroyCameraDeviceBD = caps[134];
+        xrCreateCameraCaptureSessionAsyncBD = caps[135];
+        xrCreateCameraCaptureSessionCompleteBD = caps[136];
+        xrDestroyCameraCaptureSessionBD = caps[137];
+        xrBeginCameraCaptureBD = caps[138];
+        xrEndCameraCaptureBD = caps[139];
+        xrAcquireCameraImageBD = caps[140];
+        xrGetCameraImageDataBD = caps[141];
+        xrReleaseCameraImageBD = caps[142];
+        xrEnumerateFacialSimulationModesBD = caps[143];
+        xrCreateFaceTrackerBD = caps[144];
+        xrDestroyFaceTrackerBD = caps[145];
+        xrGetFacialSimulationDataBD = caps[146];
+        xrSetFacialSimulationModeBD = caps[147];
+        xrGetFacialSimulationModeBD = caps[148];
+        xrCreateSpatialAnchorAsyncBD = caps[149];
+        xrCreateSpatialAnchorCompleteBD = caps[150];
+        xrPersistSpatialAnchorAsyncBD = caps[151];
+        xrPersistSpatialAnchorCompleteBD = caps[152];
+        xrUnpersistSpatialAnchorAsyncBD = caps[153];
+        xrUnpersistSpatialAnchorCompleteBD = caps[154];
+        xrShareSpatialAnchorAsyncBD = caps[155];
+        xrShareSpatialAnchorCompleteBD = caps[156];
+        xrDownloadSharedSpatialAnchorAsyncBD = caps[157];
+        xrDownloadSharedSpatialAnchorCompleteBD = caps[158];
+        xrEnumerateSupportedAudioSampleRateBD = caps[159];
+        xrQueryFramesPerBufferRangeBD = caps[160];
+        xrCreateSpatialAudioRendererBD = caps[161];
+        xrDestroySpatialAudioRendererBD = caps[162];
+        xrCreateSoundObstacleMaterialBD = caps[163];
+        xrUpdateSoundObstacleMaterialConfigBD = caps[164];
+        xrDestroySoundObstacleMaterialBD = caps[165];
+        xrCreateSoundObstacleBD = caps[166];
+        xrUpdateSoundObstacleConfigBD = caps[167];
+        xrDestroySoundObstacleBD = caps[168];
+        xrCreateSoundObjectBD = caps[169];
+        xrUpdateSoundObjectConfigBD = caps[170];
+        xrSubmitSoundObjectBufferBD = caps[171];
+        xrDestroySoundObjectBD = caps[172];
+        xrCreateSoundFieldBD = caps[173];
+        xrUpdateSoundFieldConfigBD = caps[174];
+        xrSubmitSoundFieldBufferBD = caps[175];
+        xrDestroySoundFieldBD = caps[176];
+        xrWaitAudioPeriodBD = caps[177];
+        xrEndAudioPeriodBD = caps[178];
+        xrEnumerateEnvironmentTextureResolutionsBD = caps[179];
+        xrEnumerateEnvironmentTexturePixelFormatsBD = caps[180];
+        xrEnumerateEnvironmentTextureTransferTypesBD = caps[181];
+        xrCaptureSceneAsyncBD = caps[182];
+        xrCaptureSceneCompleteBD = caps[183];
+        xrEnumerateSpatialEntityComponentTypesBD = caps[184];
+        xrGetSpatialEntityUuidBD = caps[185];
+        xrGetSpatialEntityComponentDataBD = caps[186];
+        xrCreateSenseDataProviderBD = caps[187];
+        xrStartSenseDataProviderAsyncBD = caps[188];
+        xrStartSenseDataProviderCompleteBD = caps[189];
+        xrGetSenseDataProviderStateBD = caps[190];
+        xrQuerySenseDataAsyncBD = caps[191];
+        xrQuerySenseDataCompleteBD = caps[192];
+        xrDestroySenseDataSnapshotBD = caps[193];
+        xrGetQueriedSenseDataBD = caps[194];
+        xrStopSenseDataProviderBD = caps[195];
+        xrDestroySenseDataProviderBD = caps[196];
+        xrCreateSpatialEntityAnchorBD = caps[197];
+        xrDestroyAnchorBD = caps[198];
+        xrGetAnchorUuidBD = caps[199];
+        xrCreateAnchorSpaceBD = caps[200];
+        xrSetInputDeviceActiveEXT = caps[201];
+        xrSetInputDeviceStateBoolEXT = caps[202];
+        xrSetInputDeviceStateFloatEXT = caps[203];
+        xrSetInputDeviceStateVector2fEXT = caps[204];
+        xrSetInputDeviceLocationEXT = caps[205];
+        xrSetDebugUtilsObjectNameEXT = caps[206];
+        xrCreateDebugUtilsMessengerEXT = caps[207];
+        xrDestroyDebugUtilsMessengerEXT = caps[208];
+        xrSubmitDebugUtilsMessageEXT = caps[209];
+        xrSessionBeginDebugUtilsLabelRegionEXT = caps[210];
+        xrSessionEndDebugUtilsLabelRegionEXT = caps[211];
+        xrSessionInsertDebugUtilsLabelEXT = caps[212];
+        xrPollFutureEXT = caps[213];
+        xrCancelFutureEXT = caps[214];
+        xrCreateHandTrackerEXT = caps[215];
+        xrDestroyHandTrackerEXT = caps[216];
+        xrLocateHandJointsEXT = caps[217];
+        xrHapticParametricGetPropertiesEXT = caps[218];
+        xrEnumerateInteractionRenderModelIdsEXT = caps[219];
+        xrEnumerateRenderModelSubactionPathsEXT = caps[220];
+        xrGetRenderModelPoseTopLevelUserPathEXT = caps[221];
+        xrPerfSettingsSetPerformanceLevelEXT = caps[222];
+        xrCreatePlaneDetectorEXT = caps[223];
+        xrDestroyPlaneDetectorEXT = caps[224];
+        xrBeginPlaneDetectionEXT = caps[225];
+        xrGetPlaneDetectionStateEXT = caps[226];
+        xrGetPlaneDetectionsEXT = caps[227];
+        xrGetPlanePolygonBufferEXT = caps[228];
+        xrCreateRenderModelEXT = caps[229];
+        xrDestroyRenderModelEXT = caps[230];
+        xrGetRenderModelPropertiesEXT = caps[231];
+        xrCreateRenderModelSpaceEXT = caps[232];
+        xrCreateRenderModelAssetEXT = caps[233];
+        xrDestroyRenderModelAssetEXT = caps[234];
+        xrGetRenderModelAssetDataEXT = caps[235];
+        xrGetRenderModelAssetPropertiesEXT = caps[236];
+        xrGetRenderModelStateEXT = caps[237];
+        xrCreateSpatialAnchorEXT = caps[238];
+        xrCreateSpatialContainerEXT = caps[239];
+        xrDestroySpatialContainerEXT = caps[240];
+        xrCreateSpatialContainerSpaceEXT = caps[241];
+        xrRequestSpatialContainerVisibleEXT = caps[242];
+        xrRequestSpatialContainerBoundsModeEXT = caps[243];
+        xrGetSpatialContainerBoundsEXT = caps[244];
+        xrGetSpatialContainerStateEXT = caps[245];
+        xrEnumerateSupportedSpatialContainerGraphicsPresentationsEXT = caps[246];
+        xrBeginSpatialContainerRenderingEXT = caps[247];
+        xrEndSpatialContainerRenderingEXT = caps[248];
+        xrLocateSpatialContainerViewsEXT = caps[249];
+        xrEnumerateSpatialCapabilitiesEXT = caps[250];
+        xrEnumerateSpatialCapabilityComponentTypesEXT = caps[251];
+        xrEnumerateSpatialCapabilityFeaturesEXT = caps[252];
+        xrCreateSpatialContextAsyncEXT = caps[253];
+        xrCreateSpatialContextCompleteEXT = caps[254];
+        xrDestroySpatialContextEXT = caps[255];
+        xrCreateSpatialDiscoverySnapshotAsyncEXT = caps[256];
+        xrCreateSpatialDiscoverySnapshotCompleteEXT = caps[257];
+        xrQuerySpatialComponentDataEXT = caps[258];
+        xrDestroySpatialSnapshotEXT = caps[259];
+        xrCreateSpatialEntityFromIdEXT = caps[260];
+        xrDestroySpatialEntityEXT = caps[261];
+        xrCreateSpatialUpdateSnapshotEXT = caps[262];
+        xrGetSpatialBufferStringEXT = caps[263];
+        xrGetSpatialBufferUint8EXT = caps[264];
+        xrGetSpatialBufferUint16EXT = caps[265];
+        xrGetSpatialBufferUint32EXT = caps[266];
+        xrGetSpatialBufferFloatEXT = caps[267];
+        xrGetSpatialBufferVector2fEXT = caps[268];
+        xrGetSpatialBufferVector3fEXT = caps[269];
+        xrEnumerateSpatialReferenceImageFormatsEXT = caps[270];
+        xrCreateSpatialImageTrackingDatabaseAsyncEXT = caps[271];
+        xrCreateSpatialImageTrackingDatabaseCompleteEXT = caps[272];
+        xrDestroySpatialImageTrackingDatabaseEXT = caps[273];
+        xrEnumerateSpatialPersistenceScopesEXT = caps[274];
+        xrCreateSpatialPersistenceContextAsyncEXT = caps[275];
+        xrCreateSpatialPersistenceContextCompleteEXT = caps[276];
+        xrDestroySpatialPersistenceContextEXT = caps[277];
+        xrPersistSpatialEntityAsyncEXT = caps[278];
+        xrPersistSpatialEntityCompleteEXT = caps[279];
+        xrUnpersistSpatialEntityAsyncEXT = caps[280];
+        xrUnpersistSpatialEntityCompleteEXT = caps[281];
+        xrGetStationaryReferenceSpaceGenerationIdEXT = caps[282];
+        xrThermalGetTemperatureTrendEXT = caps[283];
+        xrCreateBodyTrackerFB = caps[284];
+        xrDestroyBodyTrackerFB = caps[285];
+        xrLocateBodyJointsFB = caps[286];
+        xrGetBodySkeletonFB = caps[287];
+        xrEnumerateColorSpacesFB = caps[288];
+        xrSetColorSpaceFB = caps[289];
+        xrEnumerateDisplayRefreshRatesFB = caps[290];
+        xrGetDisplayRefreshRateFB = caps[291];
+        xrRequestDisplayRefreshRateFB = caps[292];
+        xrCreateEyeTrackerFB = caps[293];
+        xrDestroyEyeTrackerFB = caps[294];
+        xrGetEyeGazesFB = caps[295];
+        xrCreateFaceTrackerFB = caps[296];
+        xrDestroyFaceTrackerFB = caps[297];
+        xrGetFaceExpressionWeightsFB = caps[298];
+        xrCreateFaceTracker2FB = caps[299];
+        xrDestroyFaceTracker2FB = caps[300];
+        xrGetFaceExpressionWeights2FB = caps[301];
+        xrCreateFoveationProfileFB = caps[302];
+        xrDestroyFoveationProfileFB = caps[303];
+        xrGetHandMeshFB = caps[304];
+        xrGetDeviceSampleRateFB = caps[305];
+        xrQuerySystemTrackedKeyboardFB = caps[306];
+        xrCreateKeyboardSpaceFB = caps[307];
+        xrCreatePassthroughFB = caps[308];
+        xrDestroyPassthroughFB = caps[309];
+        xrPassthroughStartFB = caps[310];
+        xrPassthroughPauseFB = caps[311];
+        xrCreatePassthroughLayerFB = caps[312];
+        xrDestroyPassthroughLayerFB = caps[313];
+        xrPassthroughLayerPauseFB = caps[314];
+        xrPassthroughLayerResumeFB = caps[315];
+        xrPassthroughLayerSetStyleFB = caps[316];
+        xrCreateGeometryInstanceFB = caps[317];
+        xrDestroyGeometryInstanceFB = caps[318];
+        xrGeometryInstanceSetTransformFB = caps[319];
+        xrPassthroughLayerSetKeyboardHandsIntensityFB = caps[320];
+        xrEnumerateRenderModelPathsFB = caps[321];
+        xrGetRenderModelPropertiesFB = caps[322];
+        xrLoadRenderModelFB = caps[323];
+        xrGetSpaceBoundingBox2DFB = caps[324];
+        xrGetSpaceBoundingBox3DFB = caps[325];
+        xrGetSpaceSemanticLabelsFB = caps[326];
+        xrGetSpaceBoundary2DFB = caps[327];
+        xrGetSpaceRoomLayoutFB = caps[328];
+        xrRequestSceneCaptureFB = caps[329];
+        xrCreateSpatialAnchorFB = caps[330];
+        xrGetSpaceUuidFB = caps[331];
+        xrEnumerateSpaceSupportedComponentsFB = caps[332];
+        xrSetSpaceComponentStatusFB = caps[333];
+        xrGetSpaceComponentStatusFB = caps[334];
+        xrGetSpaceContainerFB = caps[335];
+        xrQuerySpacesFB = caps[336];
+        xrRetrieveSpaceQueryResultsFB = caps[337];
+        xrShareSpacesFB = caps[338];
+        xrSaveSpaceFB = caps[339];
+        xrEraseSpaceFB = caps[340];
+        xrSaveSpaceListFB = caps[341];
+        xrCreateSpaceUserFB = caps[342];
+        xrGetSpaceUserIdFB = caps[343];
+        xrDestroySpaceUserFB = caps[344];
+        xrUpdateSwapchainFB = caps[345];
+        xrGetSwapchainStateFB = caps[346];
+        xrCreateTriangleMeshFB = caps[347];
+        xrDestroyTriangleMeshFB = caps[348];
+        xrTriangleMeshGetVertexBufferFB = caps[349];
+        xrTriangleMeshGetIndexBufferFB = caps[350];
+        xrTriangleMeshBeginUpdateFB = caps[351];
+        xrTriangleMeshEndUpdateFB = caps[352];
+        xrTriangleMeshBeginVertexBufferUpdateFB = caps[353];
+        xrTriangleMeshEndVertexBufferUpdateFB = caps[354];
+        xrCreateSpatialAnchorHTC = caps[355];
+        xrGetSpatialAnchorNameHTC = caps[356];
+        xrCreateBodyTrackerHTC = caps[357];
+        xrDestroyBodyTrackerHTC = caps[358];
+        xrLocateBodyJointsHTC = caps[359];
+        xrGetBodySkeletonHTC = caps[360];
+        xrCreateFacialTrackerHTC = caps[361];
+        xrDestroyFacialTrackerHTC = caps[362];
+        xrGetFacialExpressionsHTC = caps[363];
+        xrApplyFoveationHTC = caps[364];
+        xrCreatePassthroughHTC = caps[365];
+        xrDestroyPassthroughHTC = caps[366];
+        xrEnumerateViveTrackerPathsHTCX = caps[367];
+        xrConvertTimespecTimeToTimeKHR = caps[368];
+        xrConvertTimeToTimespecTimeKHR = caps[369];
+        xrResultToString2KHR = caps[370];
+        xrStructureTypeToString2KHR = caps[371];
+        xrLocateSpacesKHR = caps[372];
+        xrGetOpenGLGraphicsRequirementsKHR = caps[373];
+        xrGetVisibilityMaskKHR = caps[374];
+        xrGetVulkanInstanceExtensionsKHR = caps[375];
+        xrGetVulkanDeviceExtensionsKHR = caps[376];
+        xrGetVulkanGraphicsDeviceKHR = caps[377];
+        xrGetVulkanGraphicsRequirementsKHR = caps[378];
+        xrCreateVulkanInstanceKHR = caps[379];
+        xrCreateVulkanDeviceKHR = caps[380];
+        xrGetVulkanGraphicsDevice2KHR = caps[381];
+        xrGetVulkanGraphicsRequirements2KHR = caps[382];
+        xrConvertWin32PerformanceCounterToTimeKHR = caps[383];
+        xrConvertTimeToWin32PerformanceCounterKHR = caps[384];
+        xrSuggestBodyTrackingCalibrationOverrideMETA = caps[385];
+        xrResetBodyTrackingCalibrationMETA = caps[386];
+        xrRequestBodyTrackingFidelityMETA = caps[387];
+        xrRequestBoundaryVisibilityMETA = caps[388];
+        xrStartColocationDiscoveryMETA = caps[389];
+        xrStopColocationDiscoveryMETA = caps[390];
+        xrStartColocationAdvertisementMETA = caps[391];
+        xrStopColocationAdvertisementMETA = caps[392];
+        xrCreateEnvironmentDepthProviderMETA = caps[393];
+        xrDestroyEnvironmentDepthProviderMETA = caps[394];
+        xrStartEnvironmentDepthProviderMETA = caps[395];
+        xrStopEnvironmentDepthProviderMETA = caps[396];
+        xrCreateEnvironmentDepthSwapchainMETA = caps[397];
+        xrDestroyEnvironmentDepthSwapchainMETA = caps[398];
+        xrEnumerateEnvironmentDepthSwapchainImagesMETA = caps[399];
+        xrGetEnvironmentDepthSwapchainStateMETA = caps[400];
+        xrAcquireEnvironmentDepthImageMETA = caps[401];
+        xrSetEnvironmentDepthHandRemovalMETA = caps[402];
+        xrCreateEnvironmentRaycasterAsyncMETA = caps[403];
+        xrCreateEnvironmentRaycasterCompleteMETA = caps[404];
+        xrDestroyEnvironmentRaycasterMETA = caps[405];
+        xrPerformEnvironmentRaycastMETA = caps[406];
+        xrGetFoveationEyeTrackedStateMETA = caps[407];
+        xrSetHandTrackingFrequencyHintMETA = caps[408];
+        xrCreatePassthroughColorLutMETA = caps[409];
+        xrDestroyPassthroughColorLutMETA = caps[410];
+        xrUpdatePassthroughColorLutMETA = caps[411];
+        xrGetPassthroughPreferencesMETA = caps[412];
+        xrEnumeratePerformanceMetricsCounterPathsMETA = caps[413];
+        xrSetPerformanceMetricsStateMETA = caps[414];
+        xrGetPerformanceMetricsStateMETA = caps[415];
+        xrQueryPerformanceMetricsCounterMETA = caps[416];
+        xrGetRecommendedLayerResolutionMETA = caps[417];
+        xrResumeSimultaneousHandsAndControllersTrackingMETA = caps[418];
+        xrPauseSimultaneousHandsAndControllersTrackingMETA = caps[419];
+        xrDiscoverSpacesMETA = caps[420];
+        xrRetrieveSpaceDiscoveryResultsMETA = caps[421];
+        xrGetSpaceTriangleMeshMETA = caps[422];
+        xrSaveSpacesMETA = caps[423];
+        xrEraseSpacesMETA = caps[424];
+        xrGetSpaceRoomMeshMETA = caps[425];
+        xrGetSpaceRoomMeshFaceIndicesMETA = caps[426];
+        xrShareSpacesMETA = caps[427];
+        xrSetTilePropertiesHintMETA = caps[428];
+        xrCreateVirtualKeyboardMETA = caps[429];
+        xrDestroyVirtualKeyboardMETA = caps[430];
+        xrCreateVirtualKeyboardSpaceMETA = caps[431];
+        xrSuggestVirtualKeyboardLocationMETA = caps[432];
+        xrGetVirtualKeyboardScaleMETA = caps[433];
+        xrSetVirtualKeyboardModelVisibilityMETA = caps[434];
+        xrGetVirtualKeyboardModelAnimationStatesMETA = caps[435];
+        xrGetVirtualKeyboardDirtyTexturesMETA = caps[436];
+        xrGetVirtualKeyboardTextureDataMETA = caps[437];
+        xrSendVirtualKeyboardInputMETA = caps[438];
+        xrChangeVirtualKeyboardTextContextMETA = caps[439];
+        xrCreateSpaceFromCoordinateFrameUIDML = caps[440];
+        xrCreateFacialExpressionClientML = caps[441];
+        xrDestroyFacialExpressionClientML = caps[442];
+        xrGetFacialExpressionBlendShapePropertiesML = caps[443];
+        xrEnableLocalizationEventsML = caps[444];
+        xrQueryLocalizationMapsML = caps[445];
+        xrRequestMapLocalizationML = caps[446];
+        xrImportLocalizationMapML = caps[447];
+        xrCreateExportedLocalizationMapML = caps[448];
+        xrDestroyExportedLocalizationMapML = caps[449];
+        xrGetExportedLocalizationMapDataML = caps[450];
+        xrCreateMarkerDetectorML = caps[451];
+        xrDestroyMarkerDetectorML = caps[452];
+        xrSnapshotMarkerDetectorML = caps[453];
+        xrGetMarkerDetectorStateML = caps[454];
+        xrGetMarkersML = caps[455];
+        xrGetMarkerReprojectionErrorML = caps[456];
+        xrGetMarkerLengthML = caps[457];
+        xrGetMarkerNumberML = caps[458];
+        xrGetMarkerStringML = caps[459];
+        xrCreateMarkerSpaceML = caps[460];
+        xrCreateSpatialAnchorsAsyncML = caps[461];
+        xrCreateSpatialAnchorsCompleteML = caps[462];
+        xrGetSpatialAnchorStateML = caps[463];
+        xrCreateSpatialAnchorsStorageML = caps[464];
+        xrDestroySpatialAnchorsStorageML = caps[465];
+        xrQuerySpatialAnchorsAsyncML = caps[466];
+        xrQuerySpatialAnchorsCompleteML = caps[467];
+        xrPublishSpatialAnchorsAsyncML = caps[468];
+        xrPublishSpatialAnchorsCompleteML = caps[469];
+        xrDeleteSpatialAnchorsAsyncML = caps[470];
+        xrDeleteSpatialAnchorsCompleteML = caps[471];
+        xrUpdateSpatialAnchorsExpirationAsyncML = caps[472];
+        xrUpdateSpatialAnchorsExpirationCompleteML = caps[473];
+        xrSetSystemNotificationsML = caps[474];
+        xrEnableUserCalibrationEventsML = caps[475];
+        xrCreateWorldMeshDetectorML = caps[476];
+        xrDestroyWorldMeshDetectorML = caps[477];
+        xrRequestWorldMeshStateAsyncML = caps[478];
+        xrRequestWorldMeshStateCompleteML = caps[479];
+        xrGetWorldMeshBufferRecommendSizeML = caps[480];
+        xrAllocateWorldMeshBufferML = caps[481];
+        xrFreeWorldMeshBufferML = caps[482];
+        xrRequestWorldMeshAsyncML = caps[483];
+        xrRequestWorldMeshCompleteML = caps[484];
+        xrApplyForceFeedbackCurlMNDX = caps[485];
+        xrEnumerateReprojectionModesMSFT = caps[486];
+        xrGetControllerModelKeyMSFT = caps[487];
+        xrLoadControllerModelMSFT = caps[488];
+        xrGetControllerModelPropertiesMSFT = caps[489];
+        xrGetControllerModelStateMSFT = caps[490];
+        xrCreateHandMeshSpaceMSFT = caps[491];
+        xrUpdateHandMeshMSFT = caps[492];
+        xrCreateSpatialAnchorFromPerceptionAnchorMSFT = caps[493];
+        xrTryGetPerceptionAnchorFromSpatialAnchorMSFT = caps[494];
+        xrGetSceneMarkerRawDataMSFT = caps[495];
+        xrGetSceneMarkerDecodedStringMSFT = caps[496];
+        xrEnumerateSceneComputeFeaturesMSFT = caps[497];
+        xrCreateSceneObserverMSFT = caps[498];
+        xrDestroySceneObserverMSFT = caps[499];
+        xrCreateSceneMSFT = caps[500];
+        xrDestroySceneMSFT = caps[501];
+        xrComputeNewSceneMSFT = caps[502];
+        xrGetSceneComputeStateMSFT = caps[503];
+        xrGetSceneComponentsMSFT = caps[504];
+        xrLocateSceneComponentsMSFT = caps[505];
+        xrGetSceneMeshBuffersMSFT = caps[506];
+        xrDeserializeSceneMSFT = caps[507];
+        xrGetSerializedSceneFragmentDataMSFT = caps[508];
+        xrCreateSpatialAnchorMSFT = caps[509];
+        xrCreateSpatialAnchorSpaceMSFT = caps[510];
+        xrDestroySpatialAnchorMSFT = caps[511];
+        xrCreateSpatialAnchorStoreConnectionMSFT = caps[512];
+        xrDestroySpatialAnchorStoreConnectionMSFT = caps[513];
+        xrPersistSpatialAnchorMSFT = caps[514];
+        xrEnumeratePersistedSpatialAnchorNamesMSFT = caps[515];
+        xrCreateSpatialAnchorFromPersistedNameMSFT = caps[516];
+        xrUnpersistSpatialAnchorMSFT = caps[517];
+        xrClearSpatialAnchorStoreMSFT = caps[518];
+        xrCreateSpatialGraphNodeSpaceMSFT = caps[519];
+        xrTryCreateSpatialGraphStaticNodeBindingMSFT = caps[520];
+        xrDestroySpatialGraphNodeBindingMSFT = caps[521];
+        xrGetSpatialGraphNodeBindingPropertiesMSFT = caps[522];
+        xrGetAudioOutputDeviceGuidOculus = caps[523];
+        xrGetAudioInputDeviceGuidOculus = caps[524];
+        xrEnumerateExternalCamerasOCULUS = caps[525];
+        xrGetHandGestureQCOM = caps[526];
+        xrSetTrackingOptimizationSettingsHintQCOM = caps[527];
+        xrSetHdrMetadataSONY = caps[528];
+        xrEnumerateColorSpacesSONY = caps[529];
+        xrSetEnvironmentDepthEstimationVARJO = caps[530];
+        xrSetMarkerTrackingVARJO = caps[531];
+        xrSetMarkerTrackingTimeoutVARJO = caps[532];
+        xrSetMarkerTrackingPredictionVARJO = caps[533];
+        xrGetMarkerSizeVARJO = caps[534];
+        xrCreateMarkerSpaceVARJO = caps[535];
+        xrSetViewOffsetVARJO = caps[536];
     }
 
     private static boolean check_XR10(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
@@ -2466,13 +2580,28 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_BD_body_tracking_auxiliary_metrics");
     }
 
+    private static boolean check_BD_camera_image(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+        if (!ext.contains("XR_BD_camera_image")) {
+            return false;
+        }
+
+        return checkFunctions(provider, caps, new int[] {
+            127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142
+        },
+            "xrEnumerateAvailableCamerasBD", "xrEnumerateCameraPropertyTypesBD", "xrGetCameraPropertiesBD", "xrEnumerateCameraCapabilityTypesBD", 
+            "xrGetCameraSupportedCapabilitiesBD", "xrCreateCameraDeviceAsyncBD", "xrCreateCameraDeviceCompleteBD", "xrDestroyCameraDeviceBD", 
+            "xrCreateCameraCaptureSessionAsyncBD", "xrCreateCameraCaptureSessionCompleteBD", "xrDestroyCameraCaptureSessionBD", "xrBeginCameraCaptureBD", 
+            "xrEndCameraCaptureBD", "xrAcquireCameraImageBD", "xrGetCameraImageDataBD", "xrReleaseCameraImageBD"
+        ) || reportMissing("XR", "XR_BD_camera_image");
+    }
+
     private static boolean check_BD_facial_simulation(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_BD_facial_simulation")) {
             return false;
         }
 
         return checkFunctions(provider, caps, new int[] {
-            127, 128, 129, 130, 131, 132
+            143, 144, 145, 146, 147, 148
         },
             "xrEnumerateFacialSimulationModesBD", "xrCreateFaceTrackerBD", "xrDestroyFaceTrackerBD", "xrGetFacialSimulationDataBD", 
             "xrSetFacialSimulationModeBD", "xrGetFacialSimulationModeBD"
@@ -2485,7 +2614,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            133, 134, 135, 136, 137, 138
+            149, 150, 151, 152, 153, 154
         },
             "xrCreateSpatialAnchorAsyncBD", "xrCreateSpatialAnchorCompleteBD", "xrPersistSpatialAnchorAsyncBD", "xrPersistSpatialAnchorCompleteBD", 
             "xrUnpersistSpatialAnchorAsyncBD", "xrUnpersistSpatialAnchorCompleteBD"
@@ -2498,7 +2627,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            139, 140, 141, 142
+            155, 156, 157, 158
         },
             "xrShareSpatialAnchorAsyncBD", "xrShareSpatialAnchorCompleteBD", "xrDownloadSharedSpatialAnchorAsyncBD", "xrDownloadSharedSpatialAnchorCompleteBD"
         ) || reportMissing("XR", "XR_BD_spatial_anchor_sharing");
@@ -2510,7 +2639,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162
+            159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178
         },
             "xrEnumerateSupportedAudioSampleRateBD", "xrQueryFramesPerBufferRangeBD", "xrCreateSpatialAudioRendererBD", "xrDestroySpatialAudioRendererBD", 
             "xrCreateSoundObstacleMaterialBD", "xrUpdateSoundObstacleMaterialConfigBD", "xrDestroySoundObstacleMaterialBD", "xrCreateSoundObstacleBD", 
@@ -2520,13 +2649,25 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_BD_spatial_audio_rendering");
     }
 
+    private static boolean check_BD_spatial_light_estimation(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+        if (!ext.contains("XR_BD_spatial_light_estimation")) {
+            return false;
+        }
+
+        return checkFunctions(provider, caps, new int[] {
+            179, 180, 181
+        },
+            "xrEnumerateEnvironmentTextureResolutionsBD", "xrEnumerateEnvironmentTexturePixelFormatsBD", "xrEnumerateEnvironmentTextureTransferTypesBD"
+        ) || reportMissing("XR", "XR_BD_spatial_light_estimation");
+    }
+
     private static boolean check_BD_spatial_scene(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_BD_spatial_scene")) {
             return false;
         }
 
         return checkFunctions(provider, caps, new int[] {
-            163, 164
+            182, 183
         },
             "xrCaptureSceneAsyncBD", "xrCaptureSceneCompleteBD"
         ) || reportMissing("XR", "XR_BD_spatial_scene");
@@ -2538,7 +2679,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181
+            184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200
         },
             "xrEnumerateSpatialEntityComponentTypesBD", "xrGetSpatialEntityUuidBD", "xrGetSpatialEntityComponentDataBD", "xrCreateSenseDataProviderBD", 
             "xrStartSenseDataProviderAsyncBD", "xrStartSenseDataProviderCompleteBD", "xrGetSenseDataProviderStateBD", "xrQuerySenseDataAsyncBD", 
@@ -2553,7 +2694,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            182, 183, 184, 185, 186
+            201, 202, 203, 204, 205
         },
             "xrSetInputDeviceActiveEXT", "xrSetInputDeviceStateBoolEXT", "xrSetInputDeviceStateFloatEXT", "xrSetInputDeviceStateVector2fEXT", 
             "xrSetInputDeviceLocationEXT"
@@ -2566,7 +2707,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            187, 188, 189, 190, 191, 192, 193
+            206, 207, 208, 209, 210, 211, 212
         },
             "xrSetDebugUtilsObjectNameEXT", "xrCreateDebugUtilsMessengerEXT", "xrDestroyDebugUtilsMessengerEXT", "xrSubmitDebugUtilsMessageEXT", 
             "xrSessionBeginDebugUtilsLabelRegionEXT", "xrSessionEndDebugUtilsLabelRegionEXT", "xrSessionInsertDebugUtilsLabelEXT"
@@ -2579,7 +2720,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            194, 195
+            213, 214
         },
             "xrPollFutureEXT", "xrCancelFutureEXT"
         ) || reportMissing("XR", "XR_EXT_future");
@@ -2591,7 +2732,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            196, 197, 198
+            215, 216, 217
         },
             "xrCreateHandTrackerEXT", "xrDestroyHandTrackerEXT", "xrLocateHandJointsEXT"
         ) || reportMissing("XR", "XR_EXT_hand_tracking");
@@ -2603,7 +2744,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            199
+            218
         },
             "xrHapticParametricGetPropertiesEXT"
         ) || reportMissing("XR", "XR_EXT_haptic_parametric");
@@ -2615,7 +2756,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            200, 201, 202
+            219, 220, 221
         },
             "xrEnumerateInteractionRenderModelIdsEXT", "xrEnumerateRenderModelSubactionPathsEXT", "xrGetRenderModelPoseTopLevelUserPathEXT"
         ) || reportMissing("XR", "XR_EXT_interaction_render_model");
@@ -2627,7 +2768,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            203
+            222
         },
             "xrPerfSettingsSetPerformanceLevelEXT"
         ) || reportMissing("XR", "XR_EXT_performance_settings");
@@ -2639,7 +2780,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            204, 205, 206, 207, 208, 209
+            223, 224, 225, 226, 227, 228
         },
             "xrCreatePlaneDetectorEXT", "xrDestroyPlaneDetectorEXT", "xrBeginPlaneDetectionEXT", "xrGetPlaneDetectionStateEXT", "xrGetPlaneDetectionsEXT", 
             "xrGetPlanePolygonBufferEXT"
@@ -2652,7 +2793,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            210, 211, 212, 213, 214, 215, 216, 217, 218
+            229, 230, 231, 232, 233, 234, 235, 236, 237
         },
             "xrCreateRenderModelEXT", "xrDestroyRenderModelEXT", "xrGetRenderModelPropertiesEXT", "xrCreateRenderModelSpaceEXT", "xrCreateRenderModelAssetEXT", 
             "xrDestroyRenderModelAssetEXT", "xrGetRenderModelAssetDataEXT", "xrGetRenderModelAssetPropertiesEXT", "xrGetRenderModelStateEXT"
@@ -2665,10 +2806,36 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            219
+            238
         },
             "xrCreateSpatialAnchorEXT"
         ) || reportMissing("XR", "XR_EXT_spatial_anchor");
+    }
+
+    private static boolean check_EXT_spatial_container(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+        if (!ext.contains("XR_EXT_spatial_container")) {
+            return false;
+        }
+
+        return checkFunctions(provider, caps, new int[] {
+            239, 240, 241, 242, 243, 244, 245, 246
+        },
+            "xrCreateSpatialContainerEXT", "xrDestroySpatialContainerEXT", "xrCreateSpatialContainerSpaceEXT", "xrRequestSpatialContainerVisibleEXT", 
+            "xrRequestSpatialContainerBoundsModeEXT", "xrGetSpatialContainerBoundsEXT", "xrGetSpatialContainerStateEXT", 
+            "xrEnumerateSupportedSpatialContainerGraphicsPresentationsEXT"
+        ) || reportMissing("XR", "XR_EXT_spatial_container");
+    }
+
+    private static boolean check_EXT_spatial_container_self_rendering(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+        if (!ext.contains("XR_EXT_spatial_container_self_rendering")) {
+            return false;
+        }
+
+        return checkFunctions(provider, caps, new int[] {
+            247, 248, 249
+        },
+            "xrBeginSpatialContainerRenderingEXT", "xrEndSpatialContainerRenderingEXT", "xrLocateSpatialContainerViewsEXT"
+        ) || reportMissing("XR", "XR_EXT_spatial_container_self_rendering");
     }
 
     private static boolean check_EXT_spatial_entity(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
@@ -2677,7 +2844,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239
+            250, 251, 252, 253, 254, 255, 256, 257, 258, 259, 260, 261, 262, 263, 264, 265, 266, 267, 268, 269
         },
             "xrEnumerateSpatialCapabilitiesEXT", "xrEnumerateSpatialCapabilityComponentTypesEXT", "xrEnumerateSpatialCapabilityFeaturesEXT", 
             "xrCreateSpatialContextAsyncEXT", "xrCreateSpatialContextCompleteEXT", "xrDestroySpatialContextEXT", "xrCreateSpatialDiscoverySnapshotAsyncEXT", 
@@ -2688,13 +2855,26 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_EXT_spatial_entity");
     }
 
+    private static boolean check_EXT_spatial_image_tracking(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+        if (!ext.contains("XR_EXT_spatial_image_tracking")) {
+            return false;
+        }
+
+        return checkFunctions(provider, caps, new int[] {
+            270, 271, 272, 273
+        },
+            "xrEnumerateSpatialReferenceImageFormatsEXT", "xrCreateSpatialImageTrackingDatabaseAsyncEXT", "xrCreateSpatialImageTrackingDatabaseCompleteEXT", 
+            "xrDestroySpatialImageTrackingDatabaseEXT"
+        ) || reportMissing("XR", "XR_EXT_spatial_image_tracking");
+    }
+
     private static boolean check_EXT_spatial_persistence(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_EXT_spatial_persistence")) {
             return false;
         }
 
         return checkFunctions(provider, caps, new int[] {
-            240, 241, 242, 243
+            274, 275, 276, 277
         },
             "xrEnumerateSpatialPersistenceScopesEXT", "xrCreateSpatialPersistenceContextAsyncEXT", "xrCreateSpatialPersistenceContextCompleteEXT", 
             "xrDestroySpatialPersistenceContextEXT"
@@ -2707,7 +2887,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            244, 245, 246, 247
+            278, 279, 280, 281
         },
             "xrPersistSpatialEntityAsyncEXT", "xrPersistSpatialEntityCompleteEXT", "xrUnpersistSpatialEntityAsyncEXT", "xrUnpersistSpatialEntityCompleteEXT"
         ) || reportMissing("XR", "XR_EXT_spatial_persistence_operations");
@@ -2719,7 +2899,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            248
+            282
         },
             "xrGetStationaryReferenceSpaceGenerationIdEXT"
         ) || reportMissing("XR", "XR_EXT_stationary_reference_space");
@@ -2731,7 +2911,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            249
+            283
         },
             "xrThermalGetTemperatureTrendEXT"
         ) || reportMissing("XR", "XR_EXT_thermal_query");
@@ -2743,7 +2923,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            250, 251, 252, 253
+            284, 285, 286, 287
         },
             "xrCreateBodyTrackerFB", "xrDestroyBodyTrackerFB", "xrLocateBodyJointsFB", "xrGetBodySkeletonFB"
         ) || reportMissing("XR", "XR_FB_body_tracking");
@@ -2755,7 +2935,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            254, 255
+            288, 289
         },
             "xrEnumerateColorSpacesFB", "xrSetColorSpaceFB"
         ) || reportMissing("XR", "XR_FB_color_space");
@@ -2767,7 +2947,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            256, 257, 258
+            290, 291, 292
         },
             "xrEnumerateDisplayRefreshRatesFB", "xrGetDisplayRefreshRateFB", "xrRequestDisplayRefreshRateFB"
         ) || reportMissing("XR", "XR_FB_display_refresh_rate");
@@ -2779,7 +2959,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            259, 260, 261
+            293, 294, 295
         },
             "xrCreateEyeTrackerFB", "xrDestroyEyeTrackerFB", "xrGetEyeGazesFB"
         ) || reportMissing("XR", "XR_FB_eye_tracking_social");
@@ -2791,7 +2971,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            262, 263, 264
+            296, 297, 298
         },
             "xrCreateFaceTrackerFB", "xrDestroyFaceTrackerFB", "xrGetFaceExpressionWeightsFB"
         ) || reportMissing("XR", "XR_FB_face_tracking");
@@ -2803,7 +2983,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            265, 266, 267
+            299, 300, 301
         },
             "xrCreateFaceTracker2FB", "xrDestroyFaceTracker2FB", "xrGetFaceExpressionWeights2FB"
         ) || reportMissing("XR", "XR_FB_face_tracking2");
@@ -2815,7 +2995,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            268, 269
+            302, 303
         },
             "xrCreateFoveationProfileFB", "xrDestroyFoveationProfileFB"
         ) || reportMissing("XR", "XR_FB_foveation");
@@ -2827,7 +3007,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            270
+            304
         },
             "xrGetHandMeshFB"
         ) || reportMissing("XR", "XR_FB_hand_tracking_mesh");
@@ -2839,7 +3019,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            271
+            305
         },
             "xrGetDeviceSampleRateFB"
         ) || reportMissing("XR", "XR_FB_haptic_pcm");
@@ -2851,7 +3031,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            272, 273
+            306, 307
         },
             "xrQuerySystemTrackedKeyboardFB", "xrCreateKeyboardSpaceFB"
         ) || reportMissing("XR", "XR_FB_keyboard_tracking");
@@ -2863,7 +3043,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            274, 275, 276, 277, 278, 279, 280, 281, 282, 283, 284, 285
+            308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319
         },
             "xrCreatePassthroughFB", "xrDestroyPassthroughFB", "xrPassthroughStartFB", "xrPassthroughPauseFB", "xrCreatePassthroughLayerFB", 
             "xrDestroyPassthroughLayerFB", "xrPassthroughLayerPauseFB", "xrPassthroughLayerResumeFB", "xrPassthroughLayerSetStyleFB", 
@@ -2877,7 +3057,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            286
+            320
         },
             "xrPassthroughLayerSetKeyboardHandsIntensityFB"
         ) || reportMissing("XR", "XR_FB_passthrough_keyboard_hands");
@@ -2889,7 +3069,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            287, 288, 289
+            321, 322, 323
         },
             "xrEnumerateRenderModelPathsFB", "xrGetRenderModelPropertiesFB", "xrLoadRenderModelFB"
         ) || reportMissing("XR", "XR_FB_render_model");
@@ -2901,7 +3081,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            290, 291, 292, 293, 294
+            324, 325, 326, 327, 328
         },
             "xrGetSpaceBoundingBox2DFB", "xrGetSpaceBoundingBox3DFB", "xrGetSpaceSemanticLabelsFB", "xrGetSpaceBoundary2DFB", "xrGetSpaceRoomLayoutFB"
         ) || reportMissing("XR", "XR_FB_scene");
@@ -2913,7 +3093,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            295
+            329
         },
             "xrRequestSceneCaptureFB"
         ) || reportMissing("XR", "XR_FB_scene_capture");
@@ -2925,7 +3105,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            296, 297, 298, 299, 300
+            330, 331, 332, 333, 334
         },
             "xrCreateSpatialAnchorFB", "xrGetSpaceUuidFB", "xrEnumerateSpaceSupportedComponentsFB", "xrSetSpaceComponentStatusFB", 
             "xrGetSpaceComponentStatusFB"
@@ -2938,7 +3118,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            301
+            335
         },
             "xrGetSpaceContainerFB"
         ) || reportMissing("XR", "XR_FB_spatial_entity_container");
@@ -2950,7 +3130,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            302, 303
+            336, 337
         },
             "xrQuerySpacesFB", "xrRetrieveSpaceQueryResultsFB"
         ) || reportMissing("XR", "XR_FB_spatial_entity_query");
@@ -2962,7 +3142,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            304
+            338
         },
             "xrShareSpacesFB"
         ) || reportMissing("XR", "XR_FB_spatial_entity_sharing");
@@ -2974,7 +3154,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            305, 306
+            339, 340
         },
             "xrSaveSpaceFB", "xrEraseSpaceFB"
         ) || reportMissing("XR", "XR_FB_spatial_entity_storage");
@@ -2986,7 +3166,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            307
+            341
         },
             "xrSaveSpaceListFB"
         ) || reportMissing("XR", "XR_FB_spatial_entity_storage_batch");
@@ -2998,7 +3178,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            308, 309, 310
+            342, 343, 344
         },
             "xrCreateSpaceUserFB", "xrGetSpaceUserIdFB", "xrDestroySpaceUserFB"
         ) || reportMissing("XR", "XR_FB_spatial_entity_user");
@@ -3010,7 +3190,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            311, 312
+            345, 346
         },
             "xrUpdateSwapchainFB", "xrGetSwapchainStateFB"
         ) || reportMissing("XR", "XR_FB_swapchain_update_state");
@@ -3022,7 +3202,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            313, 314, 315, 316, 317, 318, 319, 320
+            347, 348, 349, 350, 351, 352, 353, 354
         },
             "xrCreateTriangleMeshFB", "xrDestroyTriangleMeshFB", "xrTriangleMeshGetVertexBufferFB", "xrTriangleMeshGetIndexBufferFB", 
             "xrTriangleMeshBeginUpdateFB", "xrTriangleMeshEndUpdateFB", "xrTriangleMeshBeginVertexBufferUpdateFB", "xrTriangleMeshEndVertexBufferUpdateFB"
@@ -3035,7 +3215,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            321, 322
+            355, 356
         },
             "xrCreateSpatialAnchorHTC", "xrGetSpatialAnchorNameHTC"
         ) || reportMissing("XR", "XR_HTC_anchor");
@@ -3047,7 +3227,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            323, 324, 325, 326
+            357, 358, 359, 360
         },
             "xrCreateBodyTrackerHTC", "xrDestroyBodyTrackerHTC", "xrLocateBodyJointsHTC", "xrGetBodySkeletonHTC"
         ) || reportMissing("XR", "XR_HTC_body_tracking");
@@ -3059,7 +3239,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            327, 328, 329
+            361, 362, 363
         },
             "xrCreateFacialTrackerHTC", "xrDestroyFacialTrackerHTC", "xrGetFacialExpressionsHTC"
         ) || reportMissing("XR", "XR_HTC_facial_tracking");
@@ -3071,7 +3251,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            330
+            364
         },
             "xrApplyFoveationHTC"
         ) || reportMissing("XR", "XR_HTC_foveation");
@@ -3083,7 +3263,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            331, 332
+            365, 366
         },
             "xrCreatePassthroughHTC", "xrDestroyPassthroughHTC"
         ) || reportMissing("XR", "XR_HTC_passthrough");
@@ -3095,7 +3275,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            333
+            367
         },
             "xrEnumerateViveTrackerPathsHTCX"
         ) || reportMissing("XR", "XR_HTCX_vive_tracker_interaction");
@@ -3107,10 +3287,22 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            334, 335
+            368, 369
         },
             "xrConvertTimespecTimeToTimeKHR", "xrConvertTimeToTimespecTimeKHR"
         ) || reportMissing("XR", "XR_KHR_convert_timespec_time");
+    }
+
+    private static boolean check_KHR_extended_result_name_lengths(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+        if (!ext.contains("XR_KHR_extended_result_name_lengths")) {
+            return false;
+        }
+
+        return checkFunctions(provider, caps, new int[] {
+            370
+        },
+            "xrResultToString2KHR"
+        ) || reportMissing("XR", "XR_KHR_extended_result_name_lengths");
     }
 
     private static boolean check_KHR_extended_struct_name_lengths(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
@@ -3119,7 +3311,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            336
+            371
         },
             "xrStructureTypeToString2KHR"
         ) || reportMissing("XR", "XR_KHR_extended_struct_name_lengths");
@@ -3131,7 +3323,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            337
+            372
         },
             "xrLocateSpacesKHR"
         ) || reportMissing("XR", "XR_KHR_locate_spaces");
@@ -3143,7 +3335,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            338
+            373
         },
             "xrGetOpenGLGraphicsRequirementsKHR"
         ) || reportMissing("XR", "XR_KHR_opengl_enable");
@@ -3155,7 +3347,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            339
+            374
         },
             "xrGetVisibilityMaskKHR"
         ) || reportMissing("XR", "XR_KHR_visibility_mask");
@@ -3167,7 +3359,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            340, 341, 342, 343
+            375, 376, 377, 378
         },
             "xrGetVulkanInstanceExtensionsKHR", "xrGetVulkanDeviceExtensionsKHR", "xrGetVulkanGraphicsDeviceKHR", "xrGetVulkanGraphicsRequirementsKHR"
         ) || reportMissing("XR", "XR_KHR_vulkan_enable");
@@ -3179,7 +3371,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            344, 345, 346, 347
+            379, 380, 381, 382
         },
             "xrCreateVulkanInstanceKHR", "xrCreateVulkanDeviceKHR", "xrGetVulkanGraphicsDevice2KHR", "xrGetVulkanGraphicsRequirements2KHR"
         ) || reportMissing("XR", "XR_KHR_vulkan_enable2");
@@ -3191,7 +3383,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            348, 349
+            383, 384
         },
             "xrConvertWin32PerformanceCounterToTimeKHR", "xrConvertTimeToWin32PerformanceCounterKHR"
         ) || reportMissing("XR", "XR_KHR_win32_convert_performance_counter_time");
@@ -3203,7 +3395,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            350, 351
+            385, 386
         },
             "xrSuggestBodyTrackingCalibrationOverrideMETA", "xrResetBodyTrackingCalibrationMETA"
         ) || reportMissing("XR", "XR_META_body_tracking_calibration");
@@ -3215,7 +3407,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            352
+            387
         },
             "xrRequestBodyTrackingFidelityMETA"
         ) || reportMissing("XR", "XR_META_body_tracking_fidelity");
@@ -3227,7 +3419,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            353
+            388
         },
             "xrRequestBoundaryVisibilityMETA"
         ) || reportMissing("XR", "XR_META_boundary_visibility");
@@ -3239,7 +3431,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            354, 355, 356, 357
+            389, 390, 391, 392
         },
             "xrStartColocationDiscoveryMETA", "xrStopColocationDiscoveryMETA", "xrStartColocationAdvertisementMETA", "xrStopColocationAdvertisementMETA"
         ) || reportMissing("XR", "XR_META_colocation_discovery");
@@ -3251,7 +3443,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            358, 359, 360, 361, 362, 363, 364, 365, 366, 367
+            393, 394, 395, 396, 397, 398, 399, 400, 401, 402
         },
             "xrCreateEnvironmentDepthProviderMETA", "xrDestroyEnvironmentDepthProviderMETA", "xrStartEnvironmentDepthProviderMETA", 
             "xrStopEnvironmentDepthProviderMETA", "xrCreateEnvironmentDepthSwapchainMETA", "xrDestroyEnvironmentDepthSwapchainMETA", 
@@ -3266,7 +3458,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            368, 369, 370, 371
+            403, 404, 405, 406
         },
             "xrCreateEnvironmentRaycasterAsyncMETA", "xrCreateEnvironmentRaycasterCompleteMETA", "xrDestroyEnvironmentRaycasterMETA", 
             "xrPerformEnvironmentRaycastMETA"
@@ -3279,7 +3471,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            372
+            407
         },
             "xrGetFoveationEyeTrackedStateMETA"
         ) || reportMissing("XR", "XR_META_foveation_eye_tracked");
@@ -3291,7 +3483,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            373
+            408
         },
             "xrSetHandTrackingFrequencyHintMETA"
         ) || reportMissing("XR", "XR_META_hand_tracking_frequency_hint");
@@ -3303,7 +3495,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            374, 375, 376
+            409, 410, 411
         },
             "xrCreatePassthroughColorLutMETA", "xrDestroyPassthroughColorLutMETA", "xrUpdatePassthroughColorLutMETA"
         ) || reportMissing("XR", "XR_META_passthrough_color_lut");
@@ -3315,7 +3507,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            377
+            412
         },
             "xrGetPassthroughPreferencesMETA"
         ) || reportMissing("XR", "XR_META_passthrough_preferences");
@@ -3327,7 +3519,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            378, 379, 380, 381
+            413, 414, 415, 416
         },
             "xrEnumeratePerformanceMetricsCounterPathsMETA", "xrSetPerformanceMetricsStateMETA", "xrGetPerformanceMetricsStateMETA", 
             "xrQueryPerformanceMetricsCounterMETA"
@@ -3340,7 +3532,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            382
+            417
         },
             "xrGetRecommendedLayerResolutionMETA"
         ) || reportMissing("XR", "XR_META_recommended_layer_resolution");
@@ -3352,7 +3544,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            383, 384
+            418, 419
         },
             "xrResumeSimultaneousHandsAndControllersTrackingMETA", "xrPauseSimultaneousHandsAndControllersTrackingMETA"
         ) || reportMissing("XR", "XR_META_simultaneous_hands_and_controllers");
@@ -3364,7 +3556,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            385, 386
+            420, 421
         },
             "xrDiscoverSpacesMETA", "xrRetrieveSpaceDiscoveryResultsMETA"
         ) || reportMissing("XR", "XR_META_spatial_entity_discovery");
@@ -3376,7 +3568,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            387
+            422
         },
             "xrGetSpaceTriangleMeshMETA"
         ) || reportMissing("XR", "XR_META_spatial_entity_mesh");
@@ -3388,7 +3580,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            388, 389
+            423, 424
         },
             "xrSaveSpacesMETA", "xrEraseSpacesMETA"
         ) || reportMissing("XR", "XR_META_spatial_entity_persistence");
@@ -3400,7 +3592,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            390, 391
+            425, 426
         },
             "xrGetSpaceRoomMeshMETA", "xrGetSpaceRoomMeshFaceIndicesMETA"
         ) || reportMissing("XR", "XR_META_spatial_entity_room_mesh");
@@ -3412,7 +3604,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            392
+            427
         },
             "xrShareSpacesMETA"
         ) || reportMissing("XR", "XR_META_spatial_entity_sharing");
@@ -3424,7 +3616,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            393
+            428
         },
             "xrSetTilePropertiesHintMETA"
         ) || reportMissing("XR", "XR_META_tile_properties_hint");
@@ -3436,7 +3628,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            394, 395, 396, 397, 398, 399, 400, 401, 402, 403, 404
+            429, 430, 431, 432, 433, 434, 435, 436, 437, 438, 439
         },
             "xrCreateVirtualKeyboardMETA", "xrDestroyVirtualKeyboardMETA", "xrCreateVirtualKeyboardSpaceMETA", "xrSuggestVirtualKeyboardLocationMETA", 
             "xrGetVirtualKeyboardScaleMETA", "xrSetVirtualKeyboardModelVisibilityMETA", "xrGetVirtualKeyboardModelAnimationStatesMETA", 
@@ -3451,7 +3643,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            405
+            440
         },
             "xrCreateSpaceFromCoordinateFrameUIDML"
         ) || reportMissing("XR", "XR_ML_compat");
@@ -3463,7 +3655,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            406, 407, 408
+            441, 442, 443
         },
             "xrCreateFacialExpressionClientML", "xrDestroyFacialExpressionClientML", "xrGetFacialExpressionBlendShapePropertiesML"
         ) || reportMissing("XR", "XR_ML_facial_expression");
@@ -3475,7 +3667,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            409, 410, 411, 412, 413, 414, 415
+            444, 445, 446, 447, 448, 449, 450
         },
             "xrEnableLocalizationEventsML", "xrQueryLocalizationMapsML", "xrRequestMapLocalizationML", "xrImportLocalizationMapML", 
             "xrCreateExportedLocalizationMapML", "xrDestroyExportedLocalizationMapML", "xrGetExportedLocalizationMapDataML"
@@ -3488,7 +3680,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            416, 417, 418, 419, 420, 421, 422, 423, 424, 425
+            451, 452, 453, 454, 455, 456, 457, 458, 459, 460
         },
             "xrCreateMarkerDetectorML", "xrDestroyMarkerDetectorML", "xrSnapshotMarkerDetectorML", "xrGetMarkerDetectorStateML", "xrGetMarkersML", 
             "xrGetMarkerReprojectionErrorML", "xrGetMarkerLengthML", "xrGetMarkerNumberML", "xrGetMarkerStringML", "xrCreateMarkerSpaceML"
@@ -3501,7 +3693,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            426, 427, 428
+            461, 462, 463
         },
             "xrCreateSpatialAnchorsAsyncML", "xrCreateSpatialAnchorsCompleteML", "xrGetSpatialAnchorStateML"
         ) || reportMissing("XR", "XR_ML_spatial_anchors");
@@ -3513,7 +3705,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            429, 430, 431, 432, 433, 434, 435, 436, 437, 438
+            464, 465, 466, 467, 468, 469, 470, 471, 472, 473
         },
             "xrCreateSpatialAnchorsStorageML", "xrDestroySpatialAnchorsStorageML", "xrQuerySpatialAnchorsAsyncML", "xrQuerySpatialAnchorsCompleteML", 
             "xrPublishSpatialAnchorsAsyncML", "xrPublishSpatialAnchorsCompleteML", "xrDeleteSpatialAnchorsAsyncML", "xrDeleteSpatialAnchorsCompleteML", 
@@ -3527,7 +3719,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            439
+            474
         },
             "xrSetSystemNotificationsML"
         ) || reportMissing("XR", "XR_ML_system_notifications");
@@ -3539,7 +3731,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            440
+            475
         },
             "xrEnableUserCalibrationEventsML"
         ) || reportMissing("XR", "XR_ML_user_calibration");
@@ -3551,7 +3743,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            441, 442, 443, 444, 445, 446, 447, 448, 449
+            476, 477, 478, 479, 480, 481, 482, 483, 484
         },
             "xrCreateWorldMeshDetectorML", "xrDestroyWorldMeshDetectorML", "xrRequestWorldMeshStateAsyncML", "xrRequestWorldMeshStateCompleteML", 
             "xrGetWorldMeshBufferRecommendSizeML", "xrAllocateWorldMeshBufferML", "xrFreeWorldMeshBufferML", "xrRequestWorldMeshAsyncML", 
@@ -3565,7 +3757,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            450
+            485
         },
             "xrApplyForceFeedbackCurlMNDX"
         ) || reportMissing("XR", "XR_MNDX_force_feedback_curl");
@@ -3577,7 +3769,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            451
+            486
         },
             "xrEnumerateReprojectionModesMSFT"
         ) || reportMissing("XR", "XR_MSFT_composition_layer_reprojection");
@@ -3589,7 +3781,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            452, 453, 454, 455
+            487, 488, 489, 490
         },
             "xrGetControllerModelKeyMSFT", "xrLoadControllerModelMSFT", "xrGetControllerModelPropertiesMSFT", "xrGetControllerModelStateMSFT"
         ) || reportMissing("XR", "XR_MSFT_controller_model");
@@ -3601,7 +3793,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            456, 457
+            491, 492
         },
             "xrCreateHandMeshSpaceMSFT", "xrUpdateHandMeshMSFT"
         ) || reportMissing("XR", "XR_MSFT_hand_tracking_mesh");
@@ -3613,7 +3805,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            458, 459
+            493, 494
         },
             "xrCreateSpatialAnchorFromPerceptionAnchorMSFT", "xrTryGetPerceptionAnchorFromSpatialAnchorMSFT"
         ) || reportMissing("XR", "XR_MSFT_perception_anchor_interop");
@@ -3625,7 +3817,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            460, 461
+            495, 496
         },
             "xrGetSceneMarkerRawDataMSFT", "xrGetSceneMarkerDecodedStringMSFT"
         ) || reportMissing("XR", "XR_MSFT_scene_marker");
@@ -3637,7 +3829,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            462, 463, 464, 465, 466, 467, 468, 469, 470, 471
+            497, 498, 499, 500, 501, 502, 503, 504, 505, 506
         },
             "xrEnumerateSceneComputeFeaturesMSFT", "xrCreateSceneObserverMSFT", "xrDestroySceneObserverMSFT", "xrCreateSceneMSFT", "xrDestroySceneMSFT", 
             "xrComputeNewSceneMSFT", "xrGetSceneComputeStateMSFT", "xrGetSceneComponentsMSFT", "xrLocateSceneComponentsMSFT", "xrGetSceneMeshBuffersMSFT"
@@ -3650,7 +3842,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            472, 473
+            507, 508
         },
             "xrDeserializeSceneMSFT", "xrGetSerializedSceneFragmentDataMSFT"
         ) || reportMissing("XR", "XR_MSFT_scene_understanding_serialization");
@@ -3662,7 +3854,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            474, 475, 476
+            509, 510, 511
         },
             "xrCreateSpatialAnchorMSFT", "xrCreateSpatialAnchorSpaceMSFT", "xrDestroySpatialAnchorMSFT"
         ) || reportMissing("XR", "XR_MSFT_spatial_anchor");
@@ -3674,7 +3866,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            477, 478, 479, 480, 481, 482, 483
+            512, 513, 514, 515, 516, 517, 518
         },
             "xrCreateSpatialAnchorStoreConnectionMSFT", "xrDestroySpatialAnchorStoreConnectionMSFT", "xrPersistSpatialAnchorMSFT", 
             "xrEnumeratePersistedSpatialAnchorNamesMSFT", "xrCreateSpatialAnchorFromPersistedNameMSFT", "xrUnpersistSpatialAnchorMSFT", 
@@ -3688,7 +3880,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            484, 485, 486, 487
+            519, 520, 521, 522
         },
             "xrCreateSpatialGraphNodeSpaceMSFT", "xrTryCreateSpatialGraphStaticNodeBindingMSFT", "xrDestroySpatialGraphNodeBindingMSFT", 
             "xrGetSpatialGraphNodeBindingPropertiesMSFT"
@@ -3701,7 +3893,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            488, 489
+            523, 524
         },
             "xrGetAudioOutputDeviceGuidOculus", "xrGetAudioInputDeviceGuidOculus"
         ) || reportMissing("XR", "XR_OCULUS_audio_device_guid");
@@ -3713,7 +3905,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            490
+            525
         },
             "xrEnumerateExternalCamerasOCULUS"
         ) || reportMissing("XR", "XR_OCULUS_external_camera");
@@ -3725,7 +3917,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            491
+            526
         },
             "xrGetHandGestureQCOM"
         ) || reportMissing("XR", "XR_QCOM_hand_tracking_gesture");
@@ -3737,10 +3929,22 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            492
+            527
         },
             "xrSetTrackingOptimizationSettingsHintQCOM"
         ) || reportMissing("XR", "XR_QCOM_tracking_optimization_settings");
+    }
+
+    private static boolean check_SONY_hdr_metadata(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+        if (!ext.contains("XR_SONY_hdr_metadata")) {
+            return false;
+        }
+
+        return checkFunctions(provider, caps, new int[] {
+            528
+        },
+            "xrSetHdrMetadataSONY"
+        ) || reportMissing("XR", "XR_SONY_hdr_metadata");
     }
 
     private static boolean check_SONY_swapchain_color_space(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
@@ -3749,7 +3953,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            493
+            529
         },
             "xrEnumerateColorSpacesSONY"
         ) || reportMissing("XR", "XR_SONY_swapchain_color_space");
@@ -3761,7 +3965,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            494
+            530
         },
             "xrSetEnvironmentDepthEstimationVARJO"
         ) || reportMissing("XR", "XR_VARJO_environment_depth_estimation");
@@ -3773,7 +3977,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            495, 496, 497, 498, 499
+            531, 532, 533, 534, 535
         },
             "xrSetMarkerTrackingVARJO", "xrSetMarkerTrackingTimeoutVARJO", "xrSetMarkerTrackingPredictionVARJO", "xrGetMarkerSizeVARJO", 
             "xrCreateMarkerSpaceVARJO"
@@ -3786,7 +3990,7 @@ public class XRCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            500
+            536
         },
             "xrSetViewOffsetVARJO"
         ) || reportMissing("XR", "XR_VARJO_view_offset");

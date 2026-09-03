@@ -87,6 +87,8 @@ public class XrSpatialEntityComponentDataBaseHeaderBD extends Struct<XrSpatialEn
     public XrSpatialEntityComponentDataBaseHeaderBD next(XrSpatialEntityComponentDataBoundingBox3DBD value) { return this.next(value.next(this.next()).address()); }
     /** Prepends the specified {@link XrSpatialEntityComponentDataDynamicObjectBD} value to the {@code next} chain. */
     public XrSpatialEntityComponentDataBaseHeaderBD next(XrSpatialEntityComponentDataDynamicObjectBD value) { return this.next(value.next(this.next()).address()); }
+    /** Prepends the specified {@link XrSpatialEntityComponentDataLightEstimationBD} value to the {@code next} chain. */
+    public XrSpatialEntityComponentDataBaseHeaderBD next(XrSpatialEntityComponentDataLightEstimationBD value) { return this.next(value.next(this.next()).address()); }
     /** Prepends the specified {@link XrSpatialEntityComponentDataLocationBD} value to the {@code next} chain. */
     public XrSpatialEntityComponentDataBaseHeaderBD next(XrSpatialEntityComponentDataLocationBD value) { return this.next(value.next(this.next()).address()); }
     /** Prepends the specified {@link XrSpatialEntityComponentDataPlaneOrientationBD} value to the {@code next} chain. */
@@ -304,6 +306,8 @@ public class XrSpatialEntityComponentDataBaseHeaderBD extends Struct<XrSpatialEn
         public XrSpatialEntityComponentDataBaseHeaderBD.Buffer next(XrSpatialEntityComponentDataBoundingBox3DBD value) { return this.next(value.next(this.next()).address()); }
         /** Prepends the specified {@link XrSpatialEntityComponentDataDynamicObjectBD} value to the {@code next} chain. */
         public XrSpatialEntityComponentDataBaseHeaderBD.Buffer next(XrSpatialEntityComponentDataDynamicObjectBD value) { return this.next(value.next(this.next()).address()); }
+        /** Prepends the specified {@link XrSpatialEntityComponentDataLightEstimationBD} value to the {@code next} chain. */
+        public XrSpatialEntityComponentDataBaseHeaderBD.Buffer next(XrSpatialEntityComponentDataLightEstimationBD value) { return this.next(value.next(this.next()).address()); }
         /** Prepends the specified {@link XrSpatialEntityComponentDataLocationBD} value to the {@code next} chain. */
         public XrSpatialEntityComponentDataBaseHeaderBD.Buffer next(XrSpatialEntityComponentDataLocationBD value) { return this.next(value.next(this.next()).address()); }
         /** Prepends the specified {@link XrSpatialEntityComponentDataPlaneOrientationBD} value to the {@code next} chain. */

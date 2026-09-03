@@ -196,6 +196,8 @@ public class XrSystemProperties extends Struct<XrSystemProperties> implements Na
     public XrSystemProperties next(XrSystemKeyboardTrackingPropertiesFB value) { return this.next(value.next(this.next()).address()); }
     /** Prepends the specified {@link XrSystemLightEstimationPropertiesANDROID} value to the {@code next} chain. */
     public XrSystemProperties next(XrSystemLightEstimationPropertiesANDROID value) { return this.next(value.next(this.next()).address()); }
+    /** Prepends the specified {@link XrSystemLightEstimationPropertiesBD} value to the {@code next} chain. */
+    public XrSystemProperties next(XrSystemLightEstimationPropertiesBD value) { return this.next(value.next(this.next()).address()); }
     /** Prepends the specified {@link XrSystemMarkerTrackingPropertiesANDROID} value to the {@code next} chain. */
     public XrSystemProperties next(XrSystemMarkerTrackingPropertiesANDROID value) { return this.next(value.next(this.next()).address()); }
     /** Prepends the specified {@link XrSystemMarkerTrackingPropertiesVARJO} value to the {@code next} chain. */
@@ -238,6 +240,8 @@ public class XrSystemProperties extends Struct<XrSystemProperties> implements Na
     public XrSystemProperties next(XrSystemSpatialAnchorPropertiesBD value) { return this.next(value.next(this.next()).address()); }
     /** Prepends the specified {@link XrSystemSpatialAnchorSharingPropertiesBD} value to the {@code next} chain. */
     public XrSystemProperties next(XrSystemSpatialAnchorSharingPropertiesBD value) { return this.next(value.next(this.next()).address()); }
+    /** Prepends the specified {@link XrSystemSpatialContainerPropertiesEXT} value to the {@code next} chain. */
+    public XrSystemProperties next(XrSystemSpatialContainerPropertiesEXT value) { return this.next(value.next(this.next()).address()); }
     /** Prepends the specified {@link XrSystemSpatialEntityGroupSharingPropertiesMETA} value to the {@code next} chain. */
     public XrSystemProperties next(XrSystemSpatialEntityGroupSharingPropertiesMETA value) { return this.next(value.next(this.next()).address()); }
     /** Prepends the specified {@link XrSystemSpatialEntityPropertiesFB} value to the {@code next} chain. */
@@ -559,6 +563,8 @@ public class XrSystemProperties extends Struct<XrSystemProperties> implements Na
         public XrSystemProperties.Buffer next(XrSystemKeyboardTrackingPropertiesFB value) { return this.next(value.next(this.next()).address()); }
         /** Prepends the specified {@link XrSystemLightEstimationPropertiesANDROID} value to the {@code next} chain. */
         public XrSystemProperties.Buffer next(XrSystemLightEstimationPropertiesANDROID value) { return this.next(value.next(this.next()).address()); }
+        /** Prepends the specified {@link XrSystemLightEstimationPropertiesBD} value to the {@code next} chain. */
+        public XrSystemProperties.Buffer next(XrSystemLightEstimationPropertiesBD value) { return this.next(value.next(this.next()).address()); }
         /** Prepends the specified {@link XrSystemMarkerTrackingPropertiesANDROID} value to the {@code next} chain. */
         public XrSystemProperties.Buffer next(XrSystemMarkerTrackingPropertiesANDROID value) { return this.next(value.next(this.next()).address()); }
         /** Prepends the specified {@link XrSystemMarkerTrackingPropertiesVARJO} value to the {@code next} chain. */
@@ -601,6 +607,8 @@ public class XrSystemProperties extends Struct<XrSystemProperties> implements Na
         public XrSystemProperties.Buffer next(XrSystemSpatialAnchorPropertiesBD value) { return this.next(value.next(this.next()).address()); }
         /** Prepends the specified {@link XrSystemSpatialAnchorSharingPropertiesBD} value to the {@code next} chain. */
         public XrSystemProperties.Buffer next(XrSystemSpatialAnchorSharingPropertiesBD value) { return this.next(value.next(this.next()).address()); }
+        /** Prepends the specified {@link XrSystemSpatialContainerPropertiesEXT} value to the {@code next} chain. */
+        public XrSystemProperties.Buffer next(XrSystemSpatialContainerPropertiesEXT value) { return this.next(value.next(this.next()).address()); }
         /** Prepends the specified {@link XrSystemSpatialEntityGroupSharingPropertiesMETA} value to the {@code next} chain. */
         public XrSystemProperties.Buffer next(XrSystemSpatialEntityGroupSharingPropertiesMETA value) { return this.next(value.next(this.next()).address()); }
         /** Prepends the specified {@link XrSystemSpatialEntityPropertiesFB} value to the {@code next} chain. */

@@ -48,6 +48,8 @@ fun templateCustomization() {
     generateDispatchableHandle(XrBodyTrackerBD, XrSession)
     generateDispatchableHandle(XrBodyTrackerFB, XrSession)
     generateDispatchableHandle(XrBodyTrackerHTC, XrSession)
+    generateDispatchableHandle(XrCameraCaptureSessionBD, XrCameraDeviceBD)
+    generateDispatchableHandle(XrCameraDeviceBD, XrInstance)
     generateDispatchableHandle(XrDebugUtilsMessengerEXT, XrInstance)
     generateDispatchableHandle(XrDeviceAnchorPersistenceANDROID, XrSession)
     generateDispatchableHandle(XrEnvironmentDepthProviderMETA, XrSession)
@@ -93,9 +95,11 @@ fun templateCustomization() {
     generateDispatchableHandle(XrSpatialAnchorStoreConnectionMSFT, XrSession)
     generateDispatchableHandle(XrSpatialAnchorsStorageML, XrSession)
     generateDispatchableHandle(XrSpatialAudioRendererBD, XrSession)
+    generateDispatchableHandle(XrSpatialContainerEXT, XrSession)
     generateDispatchableHandle(XrSpatialContextEXT, XrSession)
     generateDispatchableHandle(XrSpatialEntityEXT, XrSpatialContextEXT)
     generateDispatchableHandle(XrSpatialGraphNodeBindingMSFT, XrSession)
+    generateDispatchableHandle(XrSpatialImageTrackingDatabaseEXT, XrSession)
     generateDispatchableHandle(XrSpatialPersistenceContextEXT, XrSession)
     generateDispatchableHandle(XrSpatialSnapshotEXT, XrSpatialContextEXT)
     generateDispatchableHandle(XrSwapchain, XrSession)
@@ -107,7 +111,7 @@ fun templateCustomization() {
 
     XR10.apply {
         LongConstant(
-            "CURRENT_API_VERSION".."XR_MAKE_VERSION(1, 1, 62)"
+            "CURRENT_API_VERSION".."XR_MAKE_VERSION(1, 1, 63)"
         )
 
         LongConstant(

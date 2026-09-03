@@ -19,7 +19,7 @@ import static org.lwjgl.system.MemoryUtil.*;
 
 public class BDSpatialSensing {
 
-    public static final int XR_BD_spatial_sensing_SPEC_VERSION = 2;
+    public static final int XR_BD_spatial_sensing_SPEC_VERSION = 3;
 
     public static final String XR_BD_SPATIAL_SENSING_EXTENSION_NAME = "XR_BD_spatial_sensing";
 
@@ -92,7 +92,10 @@ public class BDSpatialSensing {
         XR_SEMANTIC_LABEL_AIR_CONDITIONER_BD = 21,
         XR_SEMANTIC_LABEL_LAMP_BD            = 22,
         XR_SEMANTIC_LABEL_WALL_ART_BD        = 23,
-        XR_SEMANTIC_LABEL_STAIRWAY_BD        = 24;
+        XR_SEMANTIC_LABEL_STAIRWAY_BD        = 24,
+        XR_SEMANTIC_LABEL_KEYBOARD_BD        = 25,
+        XR_SEMANTIC_LABEL_MOUSE_BD           = 26,
+        XR_SEMANTIC_LABEL_LAPTOP_BD          = 27;
 
     public static final int
         XR_SENSE_DATA_PROVIDER_STATE_INITIALIZED_BD = 0,

@@ -119,6 +119,8 @@ public class XrFrameEndInfo extends Struct<XrFrameEndInfo> implements NativeReso
     public XrFrameEndInfo next(XrLocalDimmingFrameEndInfoMETA value) { return this.next(value.next(this.next()).address()); }
     /** Prepends the specified {@link XrSecondaryViewConfigurationFrameEndInfoMSFT} value to the {@code next} chain. */
     public XrFrameEndInfo next(XrSecondaryViewConfigurationFrameEndInfoMSFT value) { return this.next(value.next(this.next()).address()); }
+    /** Prepends the specified {@link XrSpatialContainerLayerFrameEndInfoEXT} value to the {@code next} chain. */
+    public XrFrameEndInfo next(XrSpatialContainerLayerFrameEndInfoEXT value) { return this.next(value.next(this.next()).address()); }
     /** Sets the specified value to the {@code displayTime} field. */
     public XrFrameEndInfo displayTime(@NativeType("XrTime") long value) { ndisplayTime(address(), value); return this; }
     /** Sets the specified value to the {@code environmentBlendMode} field. */
@@ -372,6 +374,8 @@ public class XrFrameEndInfo extends Struct<XrFrameEndInfo> implements NativeReso
         public XrFrameEndInfo.Buffer next(XrLocalDimmingFrameEndInfoMETA value) { return this.next(value.next(this.next()).address()); }
         /** Prepends the specified {@link XrSecondaryViewConfigurationFrameEndInfoMSFT} value to the {@code next} chain. */
         public XrFrameEndInfo.Buffer next(XrSecondaryViewConfigurationFrameEndInfoMSFT value) { return this.next(value.next(this.next()).address()); }
+        /** Prepends the specified {@link XrSpatialContainerLayerFrameEndInfoEXT} value to the {@code next} chain. */
+        public XrFrameEndInfo.Buffer next(XrSpatialContainerLayerFrameEndInfoEXT value) { return this.next(value.next(this.next()).address()); }
         /** Sets the specified value to the {@code displayTime} field. */
         public XrFrameEndInfo.Buffer displayTime(@NativeType("XrTime") long value) { XrFrameEndInfo.ndisplayTime(address(), value); return this; }
         /** Sets the specified value to the {@code environmentBlendMode} field. */

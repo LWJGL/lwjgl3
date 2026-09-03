@@ -131,6 +131,8 @@ public class XrSpatialComponentDataQueryResultEXT extends Struct<XrSpatialCompon
     public XrSpatialComponentDataQueryResultEXT next(XrSpatialComponentBounded2DListEXT value) { return this.next(value.next(this.next()).address()); }
     /** Prepends the specified {@link XrSpatialComponentBounded3DListEXT} value to the {@code next} chain. */
     public XrSpatialComponentDataQueryResultEXT next(XrSpatialComponentBounded3DListEXT value) { return this.next(value.next(this.next()).address()); }
+    /** Prepends the specified {@link XrSpatialComponentImage2DListEXT} value to the {@code next} chain. */
+    public XrSpatialComponentDataQueryResultEXT next(XrSpatialComponentImage2DListEXT value) { return this.next(value.next(this.next()).address()); }
     /** Prepends the specified {@link XrSpatialComponentMarkerListEXT} value to the {@code next} chain. */
     public XrSpatialComponentDataQueryResultEXT next(XrSpatialComponentMarkerListEXT value) { return this.next(value.next(this.next()).address()); }
     /** Prepends the specified {@link XrSpatialComponentMesh2DListEXT} value to the {@code next} chain. */
@@ -426,6 +428,8 @@ public class XrSpatialComponentDataQueryResultEXT extends Struct<XrSpatialCompon
         public XrSpatialComponentDataQueryResultEXT.Buffer next(XrSpatialComponentBounded2DListEXT value) { return this.next(value.next(this.next()).address()); }
         /** Prepends the specified {@link XrSpatialComponentBounded3DListEXT} value to the {@code next} chain. */
         public XrSpatialComponentDataQueryResultEXT.Buffer next(XrSpatialComponentBounded3DListEXT value) { return this.next(value.next(this.next()).address()); }
+        /** Prepends the specified {@link XrSpatialComponentImage2DListEXT} value to the {@code next} chain. */
+        public XrSpatialComponentDataQueryResultEXT.Buffer next(XrSpatialComponentImage2DListEXT value) { return this.next(value.next(this.next()).address()); }
         /** Prepends the specified {@link XrSpatialComponentMarkerListEXT} value to the {@code next} chain. */
         public XrSpatialComponentDataQueryResultEXT.Buffer next(XrSpatialComponentMarkerListEXT value) { return this.next(value.next(this.next()).address()); }
         /** Prepends the specified {@link XrSpatialComponentMesh2DListEXT} value to the {@code next} chain. */

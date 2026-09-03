@@ -115,6 +115,8 @@ public class XrSessionCreateInfo extends Struct<XrSessionCreateInfo> implements 
     public XrSessionCreateInfo next(XrHolographicWindowAttachmentMSFT value) { return this.next(value.next(this.next()).address()); }
     /** Prepends the specified {@link XrSessionCreateInfoOverlayEXTX} value to the {@code next} chain. */
     public XrSessionCreateInfo next(XrSessionCreateInfoOverlayEXTX value) { return this.next(value.next(this.next()).address()); }
+    /** Prepends the specified {@link XrSessionCreateInfoSpatialContainersEXT} value to the {@code next} chain. */
+    public XrSessionCreateInfo next(XrSessionCreateInfoSpatialContainersEXT value) { return this.next(value.next(this.next()).address()); }
     /** Sets the specified value to the {@code createFlags} field. */
     public XrSessionCreateInfo createFlags(@NativeType("XrSessionCreateFlags") long value) { ncreateFlags(address(), value); return this; }
     /** Sets the specified value to the {@code systemId} field. */
@@ -356,6 +358,8 @@ public class XrSessionCreateInfo extends Struct<XrSessionCreateInfo> implements 
         public XrSessionCreateInfo.Buffer next(XrHolographicWindowAttachmentMSFT value) { return this.next(value.next(this.next()).address()); }
         /** Prepends the specified {@link XrSessionCreateInfoOverlayEXTX} value to the {@code next} chain. */
         public XrSessionCreateInfo.Buffer next(XrSessionCreateInfoOverlayEXTX value) { return this.next(value.next(this.next()).address()); }
+        /** Prepends the specified {@link XrSessionCreateInfoSpatialContainersEXT} value to the {@code next} chain. */
+        public XrSessionCreateInfo.Buffer next(XrSessionCreateInfoSpatialContainersEXT value) { return this.next(value.next(this.next()).address()); }
         /** Sets the specified value to the {@code createFlags} field. */
         public XrSessionCreateInfo.Buffer createFlags(@NativeType("XrSessionCreateFlags") long value) { XrSessionCreateInfo.ncreateFlags(address(), value); return this; }
         /** Sets the specified value to the {@code systemId} field. */

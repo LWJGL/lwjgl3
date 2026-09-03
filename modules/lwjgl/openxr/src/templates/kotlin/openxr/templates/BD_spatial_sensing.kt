@@ -10,7 +10,7 @@ import openxr.*
 
 val BD_spatial_sensing = "BDSpatialSensing".nativeClassXR("BD_spatial_sensing", type = "instance", postfix = "BD") {
     IntConstant(
-        "BD_spatial_sensing_SPEC_VERSION".."2"
+        "BD_spatial_sensing_SPEC_VERSION".."3"
     )
 
     StringConstant(
@@ -90,7 +90,10 @@ val BD_spatial_sensing = "BDSpatialSensing".nativeClassXR("BD_spatial_sensing", 
         "SEMANTIC_LABEL_AIR_CONDITIONER_BD".."21",
         "SEMANTIC_LABEL_LAMP_BD".."22",
         "SEMANTIC_LABEL_WALL_ART_BD".."23",
-        "SEMANTIC_LABEL_STAIRWAY_BD".."24"
+        "SEMANTIC_LABEL_STAIRWAY_BD".."24",
+        "SEMANTIC_LABEL_KEYBOARD_BD".."25",
+        "SEMANTIC_LABEL_MOUSE_BD".."26",
+        "SEMANTIC_LABEL_LAPTOP_BD".."27"
     )
 
     EnumConstant(

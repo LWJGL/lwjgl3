@@ -193,6 +193,11 @@ public class XrSpatialCapabilityConfigurationBaseHeaderEXT extends Struct<XrSpat
         return new XrSpatialCapabilityConfigurationBaseHeaderEXT(value.address(), __getContainer(value));
     }
 
+    /** Upcasts the specified {@code XrSpatialCapabilityConfigurationImageTrackingEXT} instance to {@code XrSpatialCapabilityConfigurationBaseHeaderEXT}. */
+    public static XrSpatialCapabilityConfigurationBaseHeaderEXT create(XrSpatialCapabilityConfigurationImageTrackingEXT value) {
+        return new XrSpatialCapabilityConfigurationBaseHeaderEXT(value.address(), __getContainer(value));
+    }
+
     /** Upcasts the specified {@code XrSpatialCapabilityConfigurationObjectTrackingANDROID} instance to {@code XrSpatialCapabilityConfigurationBaseHeaderEXT}. */
     public static XrSpatialCapabilityConfigurationBaseHeaderEXT create(XrSpatialCapabilityConfigurationObjectTrackingANDROID value) {
         return new XrSpatialCapabilityConfigurationBaseHeaderEXT(value.address(), __getContainer(value));
@@ -273,6 +278,11 @@ public class XrSpatialCapabilityConfigurationBaseHeaderEXT extends Struct<XrSpat
 
     /** Upcasts the specified {@code XrSpatialCapabilityConfigurationAnchorEXT.Buffer} instance to {@code XrSpatialCapabilityConfigurationBaseHeaderEXT.Buffer}. */
     public static XrSpatialCapabilityConfigurationBaseHeaderEXT.Buffer create(XrSpatialCapabilityConfigurationAnchorEXT.Buffer value) {
+        return new XrSpatialCapabilityConfigurationBaseHeaderEXT.Buffer(value.address(), __getContainer(value), -1, 0, value.remaining(), value.remaining());
+    }
+
+    /** Upcasts the specified {@code XrSpatialCapabilityConfigurationImageTrackingEXT.Buffer} instance to {@code XrSpatialCapabilityConfigurationBaseHeaderEXT.Buffer}. */
+    public static XrSpatialCapabilityConfigurationBaseHeaderEXT.Buffer create(XrSpatialCapabilityConfigurationImageTrackingEXT.Buffer value) {
         return new XrSpatialCapabilityConfigurationBaseHeaderEXT.Buffer(value.address(), __getContainer(value), -1, 0, value.remaining(), value.remaining());
     }
 
