@@ -19,8 +19,7 @@ import static org.lwjgl.system.ffm.BCDescriptors.*;
 abstract sealed class BCCall
     permits BCCallDown, BCCallUp {
 
-    protected static final boolean BITS32  = ValueLayout.ADDRESS.byteSize() == 4;
-    protected static final boolean CLONG32 = BITS32 || Platform.get() == Platform.WINDOWS;
+    static final boolean CLONG32 = Platform.get() == Platform.WINDOWS;
 
     protected final FFMConfig config;
 
@@ -85,8 +84,7 @@ abstract sealed class BCCall
         } else if (type == int.class) {
             return ValueLayout.JAVA_INT;
         } else if (type == long.class) {
-            return (BITS32 && element.isAnnotationPresent(FFMPointer.class)) ||
-                   (CLONG32 && element.isAnnotationPresent(FFMCLong.class))
+            return (CLONG32 && element.isAnnotationPresent(FFMCLong.class))
                 ? ValueLayout.JAVA_INT
                 : ValueLayout.JAVA_LONG;
         } else if (type == float.class) {
@@ -117,7 +115,7 @@ abstract sealed class BCCall
         FF_BINDER,
         /** Returns group by value */
         FF_BY_VALUE,
-        /** Needs a type conversion (nullable MemorySegment, string, i2b/b2i, raw pointer on 32-bit system) */
+        /** Needs a type conversion (nullable MemorySegment, string, i2b/b2i) */
         FF_TYPE_CONVERSION,
         /** Need to pass 2 leading NULL arguments */
         FF_JNI,

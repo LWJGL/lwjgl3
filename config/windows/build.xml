@@ -5,7 +5,6 @@
 <project name="native-windows" basedir="../.." xmlns:if="ant:if" xmlns:unless="ant:unless">
     <import file="../build-definitions.xml"/>
 
-    <property name="clang-target" value="i686" if:set="build.arch.x86"/>
     <property name="clang-target" value="amd64" if:set="build.arch.x64"/>
     <property name="clang-target" value="aarch64" if:set="build.arch.arm64"/>
 
@@ -91,35 +90,6 @@
             </or>
             </condition>
 
-            <!--
-                x86: Generate DEF file to drop __stdcall decorations from JavaCritical
-                functions. This is required because of a bug (wrong args_size) in
-                hotspot/src/share/vm/prims/nativeLookup.cpp#lookup_critical_entry.
-             -->
-            <local name="undecorate"/>
-            <condition property="undecorate" value="true">
-                <and>
-                    <not><isset property="lib-uptodate"/></not>
-                    <equals arg1="${build.arch}" arg2="x86"/>
-                </and>
-            </condition>
-            <concat destfile="${bin.native}/build/${name}.def" if:set="undecorate">
-                <header filtering="no">LIBRARY    ${name}.dll
-EXPORTS
-</header>
-                <!-- For each source file -->
-                <source/>
-                <fileset dir="." includes="${src.generated}/*" if:true="@{simple}"/>
-                <filterchain>
-                    <!-- For each line with a JNICALL -->
-                    <linecontainsregexp>
-                        <regexp pattern="JNICALL\s+JavaCritical_\p{javaJavaIdentifierPart}+?[(]"/>
-                    </linecontainsregexp>
-                    <!-- Append the function name -->
-                    <replaceregex pattern="^.*?JNICALL\s+(.+?)[(].+$" replace="    \1"/>
-                </filterchain>
-            </concat>
-
             <mkdir dir="${lib.arch}" unless:set="lib-uptodate"/>
             <beforeLink unless:set="lib-uptodate"/>
 
@@ -138,7 +108,6 @@ EXPORTS
                 <arg value="/DLL"/>
                 <arg value="/INCREMENTAL:NO"/>
                 <arg value="/LTCG"/>
-                <arg value="/DEF:${bin.native}\build\${name}.def" if:set="undecorate"/>
 
                 <linkargs/>
             </apply>
@@ -174,10 +143,8 @@ EXPORTS
             <compileargs>
                 <arg value="/I${src.main}\libffi"/>
                 <arg value="/I${src.main}\libffi\aarch64" if:set="build.arch.arm64"/>
-                <arg value="/I${src.main}\libffi\arm" if:set="build.arch.arm32"/>
-                <arg value="/I${src.main}\libffi\x86" if:set="build.arch.x64|x86"/>
+                <arg value="/I${src.main}\libffi\x86" if:set="build.arch.x64"/>
                 <!-- for libffi/x86/ffitarget.h -->
-                <arg value="/DX86_WIN32" if:set="build.arch.x86"/>
                 <arg value="/DX86_WIN64" if:set="build.arch.x64"/>
             </compileargs>
             <source>
@@ -207,13 +174,8 @@ EXPORTS
         <!-- LMDB -->
         <build module="lmdb" simple="true" if:true="${binding.lmdb}">
             <beforeCompile>
-                <local name="VL32"/>
-                <condition property="VL32">
-                    <equals arg1="${build.arch}" arg2="x86"/>
-                </condition>
                 <compile flags="/W0">
                     <arg value="/I${src.main}"/>
-                    <arg value="/DMDB_VL32=1" if:set="VL32"/>
                     <fileset dir="." includes="${src.main}/*.c"/>
                 </compile>
             </beforeCompile>
@@ -298,10 +260,7 @@ EXPORTS
 
         <!-- Remotery -->
         <sequential if:true="${binding.remotery}">
-            <local name="remotery.useClang"/>
-            <!--<condition property="remotery.useClang" value="false" else="true"><isset property="build.arch.x86"/></condition>-->
-            <property name="remotery.useClang" value="false"/>
-            <build module="remotery" useClang="${remotery.useClang}">
+            <build module="remotery">
                 <compileargs>
                     <arg value="/I${src.main}"/>
                     <arg value="/I${module.lwjgl}\vulkan\src\main\c"/>
@@ -429,7 +388,7 @@ EXPORTS
                 <update-dependency module="harfbuzz" artifact="harfbuzz-vector.dll"/>
             <update-dependency module="hwloc" artifact="hwloc.dll"/>
             <update-dependency module="jemalloc" artifact="jemalloc.dll"/>
-            <update-dependency module="ktx" artifact="ktx.dll" unless:set="build.arch.x86"/>
+            <update-dependency module="ktx" artifact="ktx.dll"/>
             <update-dependency module="mimalloc" artifact="mimalloc.dll"/>
             <update-dependency module="openal" artifact="OpenAL.dll"/>
             <update-dependency module="openxr" artifact="openxr-loader.dll"/>

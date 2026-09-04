@@ -12,10 +12,18 @@ val MemoryAccessJNI = "MemoryAccessJNI".nativeClass(Module.CORE) {
         "<stdint.h>"
     )
 
+    customMethod("""
+    static {
+        if (getPointerSize() != 8) {
+            throw new IllegalStateException("LWJGL supports 64-bit architectures only");
+        }
+    }
+    """)
+
     access = Access.INTERNAL
     Code(
         nativeCall = "${t}return (jint)sizeof(void *);"
-    )..int(
+    )..private..int(
         "getPointerSize",
         void()
     )

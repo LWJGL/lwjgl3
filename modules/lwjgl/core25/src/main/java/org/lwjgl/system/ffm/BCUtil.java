@@ -207,14 +207,6 @@ final class BCUtil {
         );
     }
 
-    static <T extends CodeBuilder> T buildPointer32to64(T cb) {
-        cb
-            .i2l()
-            .loadConstant(0xFFFF_FFFFL)
-            .land();
-        return cb;
-    }
-
     static <T extends CodeBuilder> T buildGetString(T cb, FFMCharset.Type charsetType) {
         cb.lconst_0();
         buildCharsetInstance(cb, charsetType)

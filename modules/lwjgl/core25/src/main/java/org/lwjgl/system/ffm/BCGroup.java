@@ -186,11 +186,7 @@ final class BCGroup {
                                     case AddressLayout _ -> member.buildGetter(cb, thisClass, ValueLayout.ADDRESS, "getAddress", MTD_long_long);
                                     case ValueLayout.OfInt _ -> {
                                         member.buildGetter(cb, thisClass, ValueLayout.JAVA_INT, "getInt", MTD_int_long);
-                                        if (method.isAnnotationPresent(FFMPointer.class)) {
-                                            buildPointer32to64(cb);
-                                        } else {
-                                            cb.i2l();
-                                        }
+                                        cb.i2l();
                                     }
                                     case ValueLayout.OfLong _ -> member.buildGetter(cb, thisClass, ValueLayout.JAVA_LONG, "getLong", MTD_long_long);
                                     default -> throw methodException("Unsupported long getter layout: " + memberLayout, method);

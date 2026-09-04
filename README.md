@@ -40,6 +40,8 @@ configuration options.
 
 ### Getting Started
 
+As of version `3.5.0`, LWJGL no longer supports 32-bit architectures.
+
 As of version `3.4.0` and JDK 25, LWJGL supports the FFM API and is fully functional when running with `--sun-misc-unsafe-memory-access=deny`. See the [FFM documentation](https://github.com/LWJGL/lwjgl3/blob/master/doc/FFM.md) for details.
 
 As of version `3.1.0`, LWJGL is distributed as a set of modules. Only the
@@ -73,13 +75,11 @@ following platforms/architectures:
 - FreeBSD x64
 - Linux x64
 - Linux arm64 (ARMv8/AArch64)
-- Linux arm32 (ARMv7/armhf)
 - Linux ppc64le
 - Linux riscv64
 - macOS x64
 - macOS arm64
 - Windows x64
-- Windows x86
 - Windows arm64
 
 Example code:

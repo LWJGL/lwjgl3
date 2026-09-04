@@ -124,9 +124,6 @@ final class BCCallDown extends BCCall {
                     featureFlags |= FF_CHECK.mask; // requires null check
                 }
                 if (type == long.class) {
-                    if (BITS32) {
-                        featureFlags |= FF_TYPE_CONVERSION.mask;
-                    }
                     if (parameter.isAnnotationPresent(FFMCLong.class)) {
                         throw new IllegalStateException("Cannot use both FFMCLong and FFMPointer");
                     }
@@ -184,10 +181,7 @@ final class BCCallDown extends BCCall {
                     featureFlags |= FF_TYPE_CONVERSION.mask;
                 }
             } else if (type == long.class) {
-                if (
-                    (BITS32 && method.isAnnotationPresent(FFMPointer.class)) ||
-                    (CLONG32 && method.isAnnotationPresent(FFMCLong.class))
-                ) {
+                if (CLONG32 && method.isAnnotationPresent(FFMCLong.class)) {
                     featureFlags |= FF_TYPE_CONVERSION.mask;
                 }
             }
@@ -471,10 +465,7 @@ final class BCCallDown extends BCCall {
                                     );
                             } else if (type == long.class) {
                                 bcb.lload(slot);
-                                if (
-                                    (BITS32 && parameter.isAnnotationPresent(FFMPointer.class)) ||
-                                    (CLONG32 && parameter.isAnnotationPresent(FFMCLong.class))
-                                ) {
+                                if (CLONG32 && parameter.isAnnotationPresent(FFMCLong.class)) {
                                     bcb.l2i();
                                 }
                             } else if (needsBinder(type)) {
@@ -535,9 +526,7 @@ final class BCCallDown extends BCCall {
                                     bcb.ifThenElse(Opcode.IFEQ, CodeBuilder::iconst_0, CodeBuilder::iconst_1);
                                 }
                             } else if (type == long.class) {
-                                if (BITS32 && method.isAnnotationPresent(FFMPointer.class)) {
-                                    buildPointer32to64(bcb);
-                                } else if (CLONG32 && method.isAnnotationPresent(FFMCLong.class)) {
+                                if (CLONG32 && method.isAnnotationPresent(FFMCLong.class)) {
                                     bcb.i2l();
                                 }
                             } else if (needsBinder(type)) {

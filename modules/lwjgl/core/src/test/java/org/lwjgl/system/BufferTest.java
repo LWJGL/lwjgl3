@@ -53,10 +53,6 @@ public class BufferTest {
         int size = 0x3FFFFFFF + 1;
 
         long a = nmemAlloc((long)size * Short.BYTES);
-        if (a == NULL) {
-            throw new SkipException("Large buffer allocation failed (32-bit JVM)");
-        }
-
         try {
             ShortBuffer buffer = memShortBuffer(a, size);
 

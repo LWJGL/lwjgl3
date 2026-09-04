@@ -80,7 +80,7 @@ final class IntegerMappings {
         @Override public boolean signed() { return false; }
     }
 
-    private static final boolean CLONG32 = ValueLayout.ADDRESS.byteSize() == 4 || Platform.get() == Platform.WINDOWS;
+    private static final boolean CLONG32 = Platform.get() == Platform.WINDOWS;
     static Mapping.CLong createCLong(String name, boolean signed) {
         if (CLONG32) {
             var layout = ValueLayout.JAVA_INT.withName(name);

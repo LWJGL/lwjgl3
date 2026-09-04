@@ -37,17 +37,21 @@ This script is included in /build.xml and /config/update-dependencies.xml.
 
         By default, os.arch of the JVM that runs ANT is used, but this can be overridden for cross-compiling to another architecture.
 
-        Valid values: x64, x86, arm64, arm32
+        Valid values: arm64, ppc64le, riscv64, x64
     -->
     <property name="build.arch" value="${env.LWJGL_BUILD_ARCH}" if:set="env.LWJGL_BUILD_ARCH"/>
 
-    <local name="is64Bit"/>
-    <condition property="is64Bit" value="true" else="false">
-        <or>
-            <contains string="${os.arch}" substring="64"/>
-            <contains string="${os.arch}" substring="armv8"/>
-        </or>
-    </condition>
+    <fail message="LWJGL supports 64-bit architectures only.">
+        <condition>
+            <not>
+                <or>
+                    <contains string="${os.arch}" substring="64"/>
+                    <contains string="${os.arch}" substring="armv8"/>
+                </or>
+            </not>
+        </condition>
+    </fail>
+
     <condition property="build.arch.arm" value="true">
         <or>
             <contains string="${build.arch}" substring="arm"/>
@@ -67,25 +71,22 @@ This script is included in /build.xml and /config/update-dependencies.xml.
             <contains string="${os.arch}"    substring="riscv"/>
         </or>
     </condition>
-    <condition property="build.arch.x64|x86" value="true">
+
+    <!-- Normalize os.arch -->
+    <condition property="build.arch" value="arm64"      unless:set="build.arch"><isset property="build.arch.arm"/></condition>
+    <condition property="build.arch" value="ppc64le"    unless:set="build.arch"><isset property="build.arch.ppc"/></condition>
+    <condition property="build.arch" value="riscv64"    unless:set="build.arch"><isset property="build.arch.riscv"/></condition>
+    <condition property="build.arch" value="x64"        unless:set="build.arch">
         <and>
             <not><isset property="build.arch.arm"/></not>
             <not><isset property="build.arch.ppc"/></not>
             <not><isset property="build.arch.riscv"/></not>
         </and>
     </condition>
+    <property name="build.arch" value="${os.arch}" unless:set="build.arch"/>
 
-    <!-- Normalize os.arch -->
-    <condition property="build.arch" value="arm64"      unless:set="build.arch"><and><isset property="build.arch.arm"/>    <istrue  value="${is64Bit}"/></and></condition>
-    <condition property="build.arch" value="arm32"      unless:set="build.arch"><and><isset property="build.arch.arm"/>    <isfalse value="${is64Bit}"/></and></condition>
-    <condition property="build.arch" value="ppc64le"    unless:set="build.arch"><and><isset property="build.arch.ppc"/>    <istrue  value="${is64Bit}"/></and></condition>
-    <condition property="build.arch" value="riscv64"    unless:set="build.arch"><and><isset property="build.arch.riscv"/>  <istrue  value="${is64Bit}"/></and></condition>
-    <condition property="build.arch" value="x64"        unless:set="build.arch"><and><isset property="build.arch.x64|x86"/><istrue  value="${is64Bit}"/></and></condition>
-    <condition property="build.arch" value="x86"        unless:set="build.arch"><and><isset property="build.arch.x64|x86"/><isfalse value="${is64Bit}"/></and></condition>
-    <property      name="build.arch" value="${os.arch}" unless:set="build.arch"/>
-
-    <fail message="Invalid or unsupported build architecture: ${build.arch}. Supported: x64, x86, arm64, arm32, ppc64le, riscv64">
-        <condition><not><matches string="${build.arch}" pattern="^(x64|x86|arm64|arm32|ppc64le|riscv64)$"/></not></condition>
+    <fail message="Invalid or unsupported build architecture: ${build.arch}. Supported: arm64, ppc64le, riscv64, x64">
+        <condition><not><matches string="${build.arch}" pattern="^(arm64|ppc64le|riscv64|x64)$"/></not></condition>
     </fail>
 
     <property name="build.arch.${build.arch}" value="true"/>

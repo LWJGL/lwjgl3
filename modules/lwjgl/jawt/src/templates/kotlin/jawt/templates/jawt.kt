@@ -43,7 +43,7 @@ ENABLE_WARNINGS()
         "LOCK_SURFACE_CHANGED"..0x00000008
     )
 
-    NativeName("Pointer.BITS64 || Platform.get() != Platform.WINDOWS ? \"JAWT_GetAWT\" : \"_JAWT_GetAWT@8\"")..jboolean(
+    NativeName("JAWT_GetAWT")..jboolean(
         "GetAWT",
 
         JNI_ENV,

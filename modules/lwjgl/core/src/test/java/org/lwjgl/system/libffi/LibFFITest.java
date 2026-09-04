@@ -92,11 +92,7 @@ public class LibFFITest {
     private static long getMemPutIntAddress() {
         SharedLibrary lib = Library.loadNative(MemoryUtil.class, "org.lwjgl", Library.JNI_LIBRARY_NAME, true);
 
-        long putInt = lib.getFunctionAddress(
-            Platform.get() == Platform.WINDOWS && Pointer.BITS32
-                ? "_Java_org_lwjgl_system_MemoryAccessJNI_nputInt@20" // __stdcall (Win32)
-                : "Java_org_lwjgl_system_MemoryAccessJNI_nputInt"
-        );
+        long putInt = lib.getFunctionAddress("Java_org_lwjgl_system_MemoryAccessJNI_nputInt");
 
         assertTrue(putInt != NULL);
 

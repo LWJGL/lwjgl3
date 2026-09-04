@@ -64,23 +64,21 @@ public enum Platform {
 
     /** The architectures supported by LWJGL. */
     public enum Architecture {
-        X64(true),
-        X86(false),
-        ARM64(true),
-        ARM32(false),
-        PPC64LE(true),
-        RISCV64(true);
+        X64,
+        ARM64,
+        PPC64LE,
+        RISCV64;
 
         static final Architecture current;
 
-        final boolean is64Bit;
-
         static {
-            String  osArch  = System.getProperty("os.arch");
-            boolean is64Bit = osArch.contains("64") || osArch.startsWith("armv8");
+            String osArch = System.getProperty("os.arch");
+            if (!(osArch.contains("64") || osArch.startsWith("armv8"))) {
+                throw new IllegalStateException("LWJGL supports 64-bit architectures only");
+            }
 
             if (osArch.startsWith("arm") || osArch.startsWith("aarch")) {
-                current = is64Bit ? Architecture.ARM64 : Architecture.ARM32;
+                current = Architecture.ARM64;
             } else if (osArch.startsWith("ppc")) {
                 if (!"ppc64le".equals(osArch)) {
                     throw new UnsupportedOperationException("Only PowerPC 64 LE is supported.");
@@ -92,20 +90,18 @@ public enum Platform {
                 }
                 current = Architecture.RISCV64;
             } else {
-                current = is64Bit ? Architecture.X64 : Architecture.X86;
+                current = Architecture.X64;
             }
         }
 
-        Architecture(boolean is64Bit) {
-            this.is64Bit = is64Bit;
-        }
-
+        @SuppressWarnings("MethodMayBeStatic")
         public boolean is32Bit() {
-            return !is64Bit;
+            return false;
         }
 
+        @SuppressWarnings("MethodMayBeStatic")
         public boolean is64Bit() {
-            return is64Bit;
+            return true;
         }
     }
 
@@ -149,7 +145,7 @@ public enum Platform {
         bundledLibraryNameMapper = getMapper(
             Configuration.BUNDLED_LIBRARY_NAME_MAPPER.get("default"),
             name -> name,
-            name -> Architecture.current.is64Bit ? name : name + "32"
+            name -> name
         );
         bundledLibraryPathMapper = getMapper(
             Configuration.BUNDLED_LIBRARY_PATH_MAPPER.get("default"),

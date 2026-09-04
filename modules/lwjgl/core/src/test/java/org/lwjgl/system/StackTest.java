@@ -60,6 +60,7 @@ public class StackTest {
             buffer.putInt(i * 4, i);
         }
 
+        @SuppressWarnings("resource")
         MemoryStack stack = MemoryStack.create(buffer);
 
         try (MemoryStack frame = stack.push()) {
@@ -97,7 +98,7 @@ public class StackTest {
     }
 
     public void testSOE() {
-        if (Platform.getArchitecture() == Platform.Architecture.ARM64 || Platform.getArchitecture() == Platform.Architecture.ARM32) {
+        if (Platform.getArchitecture() == Platform.Architecture.ARM64) {
             throw new SkipException("This test crashes the JVM on ARM architectures.");
         }
 
@@ -110,6 +111,7 @@ public class StackTest {
         });
     }
 
+    @SuppressWarnings("InfiniteRecursion")
     private static void recursivePush(MemoryStack stack) {
         recursivePush(stack.push());
     }

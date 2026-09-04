@@ -1009,7 +1009,7 @@ val User32 = "User32".nativeClass(Module.CORE_WINDOWS, nativeSubPath = "windows"
         HWND("hWnd")
     )
 
-    NativeName("Pointer.BITS64 ? \"SetWindowLongPtrW\" : \"SetWindowLongW\"")..LONG_PTR(
+    NativeName("SetWindowLongPtrW")..LONG_PTR(
         "SetWindowLongPtr",
 
         CaptureCallState.GetLastError.param,
@@ -1018,7 +1018,7 @@ val User32 = "User32".nativeClass(Module.CORE_WINDOWS, nativeSubPath = "windows"
         LONG_PTR("dwNewLong")
     )
 
-    NativeName("Pointer.BITS64 ? \"GetWindowLongPtrW\" : \"GetWindowLongW\"")..LONG_PTR(
+    NativeName("GetWindowLongPtrW")..LONG_PTR(
         "GetWindowLongPtr",
 
         CaptureCallState.GetLastError.param,
@@ -1033,7 +1033,7 @@ val User32 = "User32".nativeClass(Module.CORE_WINDOWS, nativeSubPath = "windows"
         return nGetWindowLongPtr(NULL, hWnd, nIndex);
     }""")
 
-    NativeName("Pointer.BITS64 ? \"SetClassLongPtrW\" : \"SetClassLongW\"")..LONG_PTR(
+    NativeName("SetClassLongPtrW")..LONG_PTR(
         "SetClassLongPtr",
 
         CaptureCallState.GetLastError.param,
@@ -1042,7 +1042,7 @@ val User32 = "User32".nativeClass(Module.CORE_WINDOWS, nativeSubPath = "windows"
         LONG_PTR("dwNewLong")
     )
 
-    NativeName("Pointer.BITS64 ? \"GetClassLongPtrW\" : \"GetClassLongW\"")..LONG_PTR(
+    NativeName("GetClassLongPtrW")..LONG_PTR(
         "GetClassLongPtr",
 
         CaptureCallState.GetLastError.param,

@@ -13,32 +13,29 @@ import static org.lwjgl.system.MemoryUtil.*;
 /**
  * Pointer interface.
  *
- * <p>LWJGL can run on both 32bit and 64bit architectures. Since LWJGL applications deal with native memory directly, this interface provides necessary
- * information about the underlying architecture of the running JVM process.</p>
- *
  * <p>When interacting with native functions, pointer values are mapped to Java {@code long}. LWJGL automatically converts long values to the correct pointer
  * addresses when used in native code. Native functions sometimes require arrays of pointer values; the {@link PointerBuffer} class may be used for that
  * purpose. It has an API similar to a {@link java.nio.LongBuffer} but handles pointer casts automatically.</p>
  */
 public interface Pointer {
 
-    /** The pointer size in bytes. Will be 4 on a 32bit JVM and 8 on a 64bit one. */
-    int POINTER_SIZE = MemoryAccessJNI.getPointerSize();
+    /** The pointer size in bytes. Will always be 8. */
+    int POINTER_SIZE = 8;
 
-    /** The pointer size power-of-two. Will be 2 on a 32bit JVM and 3 on a 64bit one. */
-    int POINTER_SHIFT = POINTER_SIZE == 8 ? 3 : 2;
+    /** The pointer size power-of-two. Will always be 3. */
+    int POINTER_SHIFT = 3;
 
     /** The value of {@code sizeof(long)} for the current platform. */
-    int CLONG_SIZE = POINTER_SIZE == 8 && Platform.get() == Platform.WINDOWS ? 4 : POINTER_SIZE;
+    int CLONG_SIZE = Platform.get() == Platform.WINDOWS ? 4 : POINTER_SIZE;
 
     /** The value of {@code sizeof(long)} as a power-of-two. */
     int CLONG_SHIFT = CLONG_SIZE == 8 ? 3 : 2;
 
-    /** Will be true on a 32bit JVM. */
-    boolean BITS32 = POINTER_SIZE * 8 == 32;
+    /** Will always be false. */
+    boolean BITS32 = false;
 
-    /** Will be true on a 64bit JVM. */
-    boolean BITS64 = POINTER_SIZE * 8 == 64;
+    /** Will always be true. */
+    boolean BITS64 = true;
 
     /**
      * Returns the raw pointer address as a {@code long} value.

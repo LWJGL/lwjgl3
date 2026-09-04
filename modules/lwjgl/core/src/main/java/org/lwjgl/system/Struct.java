@@ -106,9 +106,6 @@ public abstract class Struct<SELF extends Struct<SELF>> extends Pointer.Default 
             if (elements < 0) {
                 throw new IllegalArgumentException("Invalid number of elements");
             }
-            if (BITS32 && 0xFFFF_FFFFL < bytes) {
-                throw new IllegalArgumentException("The request allocation is too large");
-            }
         }
         return bytes;
     }

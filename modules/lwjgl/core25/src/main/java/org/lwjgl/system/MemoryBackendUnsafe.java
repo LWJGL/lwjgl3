@@ -17,7 +17,6 @@ import static java.nio.charset.StandardCharsets.*;
 import static org.lwjgl.system.APIUtil.*;
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.Pointer.*;
 import static org.lwjgl.system.jni.JNINativeInterface.*;
 
 @NullMarked
@@ -127,8 +126,8 @@ class MemoryBackendUnsafe implements MemoryBackend {
     @Override public long getCLong(long ptr)                               { return UNSAFE.getLong(null, ptr); }
     @Override public long getCLongUnaligned(long ptr)                      { return UNSAFE.getLongUnaligned(null, ptr); }
 
-    @Override public long getAddress(long ptr)                             { return UNSAFE.getLong(null, ptr); }
-    @Override public long getAddressUnaligned(long ptr)                    { return UNSAFE.getLongUnaligned(null, ptr); }
+    @Override public final long getAddress(long ptr)                       { return UNSAFE.getLong(null, ptr); }
+    @Override public final long getAddressUnaligned(long ptr)              { return UNSAFE.getLongUnaligned(null, ptr); }
 
     @Override public final void putBoolean(long ptr, boolean value)        { UNSAFE.putBoolean(null, ptr, value); }
 
@@ -155,8 +154,8 @@ class MemoryBackendUnsafe implements MemoryBackend {
     @Override public void putCLong(long ptr, long value)                   { UNSAFE.putLong(null, ptr, value); }
     @Override public void putCLongUnaligned(long ptr, long value)          { UNSAFE.putLongUnaligned(null, ptr, value); }
 
-    @Override public void putAddress(long ptr, long value)                 { UNSAFE.putLong(null, ptr, value); }
-    @Override public void putAddressUnaligned(long ptr, long value)        { UNSAFE.putLongUnaligned(null, ptr, value); }
+    @Override public final void putAddress(long ptr, long value)           { UNSAFE.putLong(null, ptr, value); }
+    @Override public final void putAddressUnaligned(long ptr, long value)  { UNSAFE.putLongUnaligned(null, ptr, value); }
 
     @Override public final long getAddress0(Buffer buffer)                 { return UNSAFE.getLong(buffer, ADDRESS); }
     @Override public final long getAddress0(ByteBuffer buffer)             { return UNSAFE.getLong(buffer, ADDRESS); }
@@ -874,7 +873,7 @@ class MemoryBackendUnsafe implements MemoryBackend {
     private static final int MAGIC_POSITION = 0x00FACADE;
 
     private static long getAddressOffset() {
-        var MAGIC_ADDRESS = 0xDEADBEEF8BADF00DL & (BITS32 ? 0xFFFF_FFFFL : 0xFFFF_FFFF_FFFF_FFFFL);
+        var MAGIC_ADDRESS = 0xDEADBEEF8BADF00DL;
 
         var bb = Objects.requireNonNull(NewDirectByteBuffer(MAGIC_ADDRESS, 0));
 
@@ -935,26 +934,12 @@ class MemoryBackendUnsafe implements MemoryBackend {
     // ----------------------------------------------
     // ----------------------------------------------
 
-    static final class P64CL32 extends MemoryBackendUnsafe {
+    static final class CL32 extends MemoryBackendUnsafe {
         @Override public long getCLong(long ptr)                      { return UNSAFE.getInt(null, ptr); }
         @Override public long getCLongUnaligned(long ptr)             { return UNSAFE.getIntUnaligned(null, ptr); }
 
         @Override public void putCLong(long ptr, long value)          { UNSAFE.putInt(null, ptr, (int)value); }
         @Override public void putCLongUnaligned(long ptr, long value) { UNSAFE.putIntUnaligned(null, ptr, (int)value); }
-    }
-
-    static final class P32 extends MemoryBackendUnsafe {
-        @Override public long getCLong(long ptr)                        { return UNSAFE.getInt(null, ptr); }
-        @Override public long getCLongUnaligned(long ptr)               { return UNSAFE.getIntUnaligned(null, ptr); }
-
-        @Override public long getAddress(long ptr)                      { return UNSAFE.getInt(null, ptr) & 0xFFFF_FFFFL; }
-        @Override public long getAddressUnaligned(long ptr)             { return UNSAFE.getIntUnaligned(null, ptr) & 0xFFFF_FFFFL; }
-
-        @Override public void putCLong(long ptr, long value)            { UNSAFE.putInt(null, ptr, (int)value); }
-        @Override public void putCLongUnaligned(long ptr, long value)   { UNSAFE.putIntUnaligned(null, ptr, (int)value); }
-
-        @Override public void putAddress(long ptr, long value)          { UNSAFE.putInt(null, ptr, (int)value); }
-        @Override public void putAddressUnaligned(long ptr, long value) { UNSAFE.putIntUnaligned(null, ptr, (int)value); }
     }
 
 }

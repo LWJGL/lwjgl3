@@ -16,7 +16,6 @@ import static java.nio.charset.StandardCharsets.*;
 import static org.lwjgl.system.APIUtil.*;
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.Pointer.*;
 import static org.lwjgl.system.jni.JNINativeInterface.*;
 import static org.lwjgl.system.libc.LibCString.*;
 
@@ -88,7 +87,6 @@ class MemoryBackendUnsafeLegacy implements MemoryBackend {
         }
 
         switch (Platform.getArchitecture()) {
-            case ARM32:
             case RISCV64:
                 UNALIGNED_ACCESS = false;
                 break;
@@ -156,8 +154,8 @@ class MemoryBackendUnsafeLegacy implements MemoryBackend {
     @Override public long getCLong(long ptr)                        { return UNSAFE.getLong(null, ptr); }
     @Override public long getCLongUnaligned(long ptr)               { return getLongUnaligned(ptr); }
 
-    @Override public long getAddress(long ptr)                      { return UNSAFE.getLong(null, ptr); }
-    @Override public long getAddressUnaligned(long ptr)             { return getLongUnaligned(ptr); }
+    @Override public final long getAddress(long ptr)                { return UNSAFE.getLong(null, ptr); }
+    @Override public final long getAddressUnaligned(long ptr)       { return getLongUnaligned(ptr); }
 
     @Override public final void putBoolean(long ptr, boolean value) { UNSAFE.putBoolean(null, ptr, value); }
 
@@ -208,8 +206,8 @@ class MemoryBackendUnsafeLegacy implements MemoryBackend {
     @Override public void putCLong(long ptr, long value)                   { UNSAFE.putLong(null, ptr, value); }
     @Override public void putCLongUnaligned(long ptr, long value)          { putLongUnaligned(ptr, value); }
 
-    @Override public void putAddress(long ptr, long value)                 { UNSAFE.putLong(null, ptr, value); }
-    @Override public void putAddressUnaligned(long ptr, long value)        { putLongUnaligned(ptr, value); }
+    @Override public final void putAddress(long ptr, long value)           { UNSAFE.putLong(null, ptr, value); }
+    @Override public final void putAddressUnaligned(long ptr, long value)  { putLongUnaligned(ptr, value); }
 
     @Override public final long getAddress0(Buffer buffer)                 { return UNSAFE.getLong(buffer, ADDRESS); }
     @Override public final long getAddress0(ByteBuffer buffer)             { return UNSAFE.getLong(buffer, ADDRESS); }
@@ -529,16 +527,9 @@ class MemoryBackendUnsafeLegacy implements MemoryBackend {
          */
         if (bytes < 256L) {
             int p = (int)ptr;
-            if (BITS64) {
-                if ((p & 7) == 0) {
-                    memset64(ptr, value, bytes);
-                    return;
-                }
-            } else {
-                if ((p & 3) == 0) {
-                    memset32(p, value, bytes);
-                    return;
-                }
+            if ((p & 7) == 0) {
+                memset64(ptr, value, bytes);
+                return;
             }
         }
         nmemset(ptr, value, bytes);
@@ -571,33 +562,10 @@ class MemoryBackendUnsafeLegacy implements MemoryBackend {
             UNSAFE.putByte(null, ptr + offset, (byte)l);
         }
     }
-    private static final int FILL_PATTERN_32 = Integer.divideUnsigned(-1, 255);
-    private static void memset32(int ptr, int value, long bytes) {
-        int limit = (int)bytes & 0xFF;
-
-        int i = (value & 0xFF) * FILL_PATTERN_32;
-
-        int offset = 0;
-
-        // Aligned body
-        for (int aligned = limit & ~3; offset < aligned; offset += 4) {
-            UNSAFE.putInt(null, Integer.toUnsignedLong(ptr + offset), i);
-        }
-
-        // Unaligned tail
-        if (offset < (limit & ~1)) {
-            UNSAFE.putShort(null, Integer.toUnsignedLong(ptr + offset), (short)i);
-            offset += 2;
-        }
-
-        if (offset < limit) {
-            UNSAFE.putByte(null, Integer.toUnsignedLong(ptr + offset), (byte)i);
-        }
-    }
 
     @Override public void memcpy(long src, long dst, long bytes) {
         // A custom Java loop is fastest at small sizes, approximately up to 160 bytes.
-        if (BITS64 && bytes <= 160L && ((src | dst) & 7L) == 0L) {
+        if (bytes <= 160L && ((src | dst) & 7L) == 0L) {
             // both src and dst are aligned to 8 bytes
             memcpyAligned64(src, dst, bytes);
             return;
@@ -942,7 +910,7 @@ class MemoryBackendUnsafeLegacy implements MemoryBackend {
     private static final int MAGIC_POSITION = 0x00FACADE;
 
     private static long getAddressOffset() {
-        long MAGIC_ADDRESS = 0xDEADBEEF8BADF00DL & (BITS32 ? 0xFFFF_FFFFL : 0xFFFF_FFFF_FFFF_FFFFL);
+        long MAGIC_ADDRESS = 0xDEADBEEF8BADF00DL;
 
         ByteBuffer bb = Objects.requireNonNull(NewDirectByteBuffer(MAGIC_ADDRESS, 0));
 
@@ -1003,26 +971,12 @@ class MemoryBackendUnsafeLegacy implements MemoryBackend {
     // ----------------------------------------------
     // ----------------------------------------------
 
-    static final class P64CL32 extends MemoryBackendUnsafeLegacy {
+    static final class CL32 extends MemoryBackendUnsafeLegacy {
         @Override public long getCLong(long ptr)                      { return UNSAFE.getInt(null, ptr); }
         @Override public long getCLongUnaligned(long ptr)             { return getIntUnaligned(ptr); }
 
         @Override public void putCLong(long ptr, long value)          { UNSAFE.putInt(null, ptr, (int)value); }
         @Override public void putCLongUnaligned(long ptr, long value) { putIntUnaligned(ptr, (int)value); }
-    }
-
-    static final class P32 extends MemoryBackendUnsafeLegacy {
-        @Override public long getCLong(long ptr)                        { return UNSAFE.getInt(null, ptr); }
-        @Override public long getCLongUnaligned(long ptr)               { return getIntUnaligned(ptr); }
-
-        @Override public long getAddress(long ptr)                      { return UNSAFE.getInt(null, ptr) & 0xFFFF_FFFFL; }
-        @Override public long getAddressUnaligned(long ptr)             { return getIntUnaligned(ptr) & 0xFFFF_FFFFL; }
-
-        @Override public void putCLong(long ptr, long value)            { UNSAFE.putInt(null, ptr, (int)value); }
-        @Override public void putCLongUnaligned(long ptr, long value)   { putIntUnaligned(ptr, (int)value); }
-
-        @Override public void putAddress(long ptr, long value)          { UNSAFE.putInt(null, ptr, (int)value); }
-        @Override public void putAddressUnaligned(long ptr, long value) { putIntUnaligned(ptr, (int)value); }
     }
 
     private static final int SHIFT_B2S_0 = NATIVE_ORDER == ByteOrder.BIG_ENDIAN ? 8 : 0;

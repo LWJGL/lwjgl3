@@ -65,26 +65,12 @@ class MemoryBackendFFM27 extends MemoryBackendFFM26 {
     // ----------------------------------------------
     // ----------------------------------------------
 
-    static final class P64CL32 extends MemoryBackendFFM27 {
+    static final class CL32 extends MemoryBackendFFM27 {
         @Override public long getCLong(long ptr)                      { return VIRTUAL_MEMORY.get(JAVA_INT, ptr); }
         @Override public long getCLongUnaligned(long ptr)             { return VIRTUAL_MEMORY.get(ValueLayout.JAVA_INT_UNALIGNED, ptr); }
 
         @Override public void putCLong(long ptr, long value)          { VIRTUAL_MEMORY.set(JAVA_INT, ptr, (int)value); }
         @Override public void putCLongUnaligned(long ptr, long value) { VIRTUAL_MEMORY.set(ValueLayout.JAVA_INT_UNALIGNED, ptr, (int)value); }
-    }
-
-    static final class P32 extends MemoryBackendFFM27 {
-        @Override public long getCLong(long ptr)                        { return VIRTUAL_MEMORY.get(JAVA_INT, ptr); }
-        @Override public long getCLongUnaligned(long ptr)               { return VIRTUAL_MEMORY.get(ValueLayout.JAVA_INT_UNALIGNED, ptr); }
-
-        @Override public long getAddress(long ptr)                      { return VIRTUAL_MEMORY.get(JAVA_INT, ptr) & 0xFFFF_FFFFL; }
-        @Override public long getAddressUnaligned(long ptr)             { return VIRTUAL_MEMORY.get(ValueLayout.JAVA_INT_UNALIGNED, ptr) & 0xFFFF_FFFFL; }
-
-        @Override public void putCLong(long ptr, long value)            { VIRTUAL_MEMORY.set(JAVA_INT, ptr, (int)value); }
-        @Override public void putCLongUnaligned(long ptr, long value)   { VIRTUAL_MEMORY.set(ValueLayout.JAVA_INT_UNALIGNED, ptr, (int)value); }
-
-        @Override public void putAddress(long ptr, long value)          { VIRTUAL_MEMORY.set(JAVA_INT, ptr, (int)value); }
-        @Override public void putAddressUnaligned(long ptr, long value) { VIRTUAL_MEMORY.set(ValueLayout.JAVA_INT_UNALIGNED, ptr, (int)value); }
     }
 
 }

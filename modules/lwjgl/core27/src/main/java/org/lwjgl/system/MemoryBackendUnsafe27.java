@@ -33,26 +33,12 @@ class MemoryBackendUnsafe27 extends MemoryBackendUnsafe26 {
     // ----------------------------------------------
     // ----------------------------------------------
 
-    static final class P64CL32 extends MemoryBackendUnsafe27 {
+    static final class CL32 extends MemoryBackendUnsafe27 {
         @Override public long getCLong(long ptr)                      { return UNSAFE.getInt(null, ptr); }
         @Override public long getCLongUnaligned(long ptr)             { return UNSAFE.getIntUnaligned(null, ptr); }
 
         @Override public void putCLong(long ptr, long value)          { UNSAFE.putInt(null, ptr, (int)value); }
         @Override public void putCLongUnaligned(long ptr, long value) { UNSAFE.putIntUnaligned(null, ptr, (int)value); }
-    }
-
-    static final class P32 extends MemoryBackendUnsafe27 {
-        @Override public long getCLong(long ptr)                        { return UNSAFE.getInt(null, ptr); }
-        @Override public long getCLongUnaligned(long ptr)               { return UNSAFE.getIntUnaligned(null, ptr); }
-
-        @Override public long getAddress(long ptr)                      { return UNSAFE.getInt(null, ptr) & 0xFFFF_FFFFL; }
-        @Override public long getAddressUnaligned(long ptr)             { return UNSAFE.getIntUnaligned(null, ptr) & 0xFFFF_FFFFL; }
-
-        @Override public void putCLong(long ptr, long value)            { UNSAFE.putInt(null, ptr, (int)value); }
-        @Override public void putCLongUnaligned(long ptr, long value)   { UNSAFE.putIntUnaligned(null, ptr, (int)value); }
-
-        @Override public void putAddress(long ptr, long value)          { UNSAFE.putInt(null, ptr, (int)value); }
-        @Override public void putAddressUnaligned(long ptr, long value) { UNSAFE.putIntUnaligned(null, ptr, (int)value); }
     }
 
 }

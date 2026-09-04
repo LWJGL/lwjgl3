@@ -167,13 +167,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        ARCH: [arm32, arm64, ppc64le, riscv64]
+        ARCH: [arm64, ppc64le, riscv64]
         include:
-          - ARCH: arm32
-            RUNNER: ubuntu-22.04
-            CROSS_ARCH: armhf
-            TRIPLET: arm-linux-gnueabihf
-            GCC: 12
           - ARCH: arm64
             RUNNER: ubuntu-22.04
             CROSS_ARCH: arm64
@@ -239,7 +234,7 @@ jobs:
           Components: ${components}
           Architectures: ${native}
           Signed-By: ${keyring}
-          
+
           Types: deb
           URIs: http://security.ubuntu.com/ubuntu/
           Suites: ${suite}-security
@@ -450,12 +445,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        ARCH: [x86, x64, arm64]
+        ARCH: [x64, arm64]
         include:
-          - ARCH: x86
-            MSVC_ARCH: amd64_x86
-            #MSVC_ARCH: x86
-            #VCTOOLS: x86.x64
           - ARCH: x64
             MSVC_ARCH: amd64
             #VCTOOLS: x86.x64
@@ -490,15 +481,6 @@ jobs:
             25
             8
           check-latest: true
-        if: matrix.ARCH != 'x86'
-      - name: Setup Java x86
-        uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5.7.0
-        with:
-          distribution: 'zulu'
-          java-version: 8
-          architecture: x86
-          check-latest: true
-        if: matrix.ARCH == 'x86'
 #      - name: Install Visual Studio 2026 Build Tools
 #        shell: pwsh
 #        run: |

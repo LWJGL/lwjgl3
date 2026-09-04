@@ -137,8 +137,8 @@ public final class EGL {
     /**
      * Returns the {@link EGLCapabilities} instance for the EGL client library.
      *
-     * The capability flags in this instance are only set for the core EGL versions and client extensions. This may only happen if EGL 1.5 or the
-     * {@link EGLCapabilities#EGL_EXT_client_extensions} extension are supported. If not, all flags will be false and the version fields zero.
+     * <p>The capability flags in this instance are only set for the core EGL versions and client extensions. This may only happen if EGL 1.5 or the
+     * {@link EGLCapabilities#EGL_EXT_client_extensions} extension are supported. If not, all flags will be false and the version fields zero.</p>
      */
     public static EGLCapabilities getCapabilities() {
         return check(caps);

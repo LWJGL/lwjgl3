@@ -10,9 +10,6 @@ import lmdb.*
 val lmdb = "LMDB".nativeClass(Module.LMDB, prefix = "MDB", prefixMethod = "mdb_") {
     nativeDirective(
         """DISABLE_WARNINGS()
-#ifdef LWJGL_x86
-    #define MDB_VL32 1
-#endif
 #define MDB_DEVEL 2
 #include "lmdb.h"
 ENABLE_WARNINGS()""")

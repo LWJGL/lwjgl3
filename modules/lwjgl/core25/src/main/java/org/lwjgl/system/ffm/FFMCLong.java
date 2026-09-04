@@ -10,7 +10,7 @@ import java.lang.foreign.*;
 /**
  * Marks a {@code long} parameter or return value as a C {@code long}.
  *
- * <p>Such values will be treated as 64-bit values on LP64 platforms ({@link ValueLayout#JAVA_LONG}) and 32-bit values on LLP64/32-bit platforms
+ * <p>Such values will be treated as 64-bit values on LP64 platforms ({@link ValueLayout#JAVA_LONG}) and 32-bit values on LLP64 platforms
  * ({@link ValueLayout#JAVA_INT}).</p>
  */
 @Target({ElementType.METHOD, ElementType.PARAMETER})

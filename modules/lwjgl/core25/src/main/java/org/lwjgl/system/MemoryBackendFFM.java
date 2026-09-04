@@ -63,8 +63,8 @@ class MemoryBackendFFM implements MemoryBackend {
     @Override public long getCLong(long ptr)                               { return VIRTUAL_MEMORY.get(JAVA_LONG, ptr); }
     @Override public long getCLongUnaligned(long ptr)                      { return VIRTUAL_MEMORY.get(ValueLayout.JAVA_LONG_UNALIGNED, ptr); }
 
-    @Override public long getAddress(long ptr)                             { return VIRTUAL_MEMORY.get(JAVA_LONG, ptr); }
-    @Override public long getAddressUnaligned(long ptr)                    { return VIRTUAL_MEMORY.get(ValueLayout.JAVA_LONG_UNALIGNED, ptr); }
+    @Override public final long getAddress(long ptr)                       { return VIRTUAL_MEMORY.get(JAVA_LONG, ptr); }
+    @Override public final long getAddressUnaligned(long ptr)              { return VIRTUAL_MEMORY.get(ValueLayout.JAVA_LONG_UNALIGNED, ptr); }
 
     @Override public final void putBoolean(long ptr, boolean value)        { VIRTUAL_MEMORY.set(ValueLayout.JAVA_BOOLEAN, ptr, value); }
 
@@ -91,8 +91,8 @@ class MemoryBackendFFM implements MemoryBackend {
     @Override public void putCLong(long ptr, long value)                   { VIRTUAL_MEMORY.set(JAVA_LONG, ptr, value); }
     @Override public void putCLongUnaligned(long ptr, long value)          { VIRTUAL_MEMORY.set(ValueLayout.JAVA_LONG_UNALIGNED, ptr, value); }
 
-    @Override public void putAddress(long ptr, long value)                 { VIRTUAL_MEMORY.set(JAVA_LONG, ptr, value); }
-    @Override public void putAddressUnaligned(long ptr, long value)        { VIRTUAL_MEMORY.set(ValueLayout.JAVA_LONG_UNALIGNED, ptr, value); }
+    @Override public final void putAddress(long ptr, long value)           { VIRTUAL_MEMORY.set(JAVA_LONG, ptr, value); }
+    @Override public final void putAddressUnaligned(long ptr, long value)  { VIRTUAL_MEMORY.set(ValueLayout.JAVA_LONG_UNALIGNED, ptr, value); }
 
     @Override public final long getAddress0(Buffer buffer) {
         var elementShift = switch (buffer) {
@@ -710,26 +710,12 @@ class MemoryBackendFFM implements MemoryBackend {
         }
     }
 
-    static final class P64CL32 extends MemoryBackendFFM {
+    static final class CL32 extends MemoryBackendFFM {
         @Override public long getCLong(long ptr)                      { return VIRTUAL_MEMORY.get(JAVA_INT, ptr); }
         @Override public long getCLongUnaligned(long ptr)             { return VIRTUAL_MEMORY.get(ValueLayout.JAVA_INT_UNALIGNED, ptr); }
 
         @Override public void putCLong(long ptr, long value)          { VIRTUAL_MEMORY.set(JAVA_INT, ptr, (int)value); }
         @Override public void putCLongUnaligned(long ptr, long value) { VIRTUAL_MEMORY.set(ValueLayout.JAVA_INT_UNALIGNED, ptr, (int)value); }
-    }
-
-    static final class P32 extends MemoryBackendFFM {
-        @Override public long getCLong(long ptr)                        { return VIRTUAL_MEMORY.get(JAVA_INT, ptr); }
-        @Override public long getCLongUnaligned(long ptr)               { return VIRTUAL_MEMORY.get(ValueLayout.JAVA_INT_UNALIGNED, ptr); }
-
-        @Override public long getAddress(long ptr)                      { return VIRTUAL_MEMORY.get(JAVA_INT, ptr) & 0xFFFF_FFFFL; }
-        @Override public long getAddressUnaligned(long ptr)             { return VIRTUAL_MEMORY.get(ValueLayout.JAVA_INT_UNALIGNED, ptr) & 0xFFFF_FFFFL; }
-
-        @Override public void putCLong(long ptr, long value)            { VIRTUAL_MEMORY.set(JAVA_INT, ptr, (int)value); }
-        @Override public void putCLongUnaligned(long ptr, long value)   { VIRTUAL_MEMORY.set(ValueLayout.JAVA_INT_UNALIGNED, ptr, (int)value); }
-
-        @Override public void putAddress(long ptr, long value)          { VIRTUAL_MEMORY.set(JAVA_INT, ptr, (int)value); }
-        @Override public void putAddressUnaligned(long ptr, long value) { VIRTUAL_MEMORY.set(ValueLayout.JAVA_INT_UNALIGNED, ptr, (int)value); }
     }
 
     /*private static final VarHandle VH_JAVA_BYTE;
@@ -791,22 +777,7 @@ class MemoryBackendFFM implements MemoryBackend {
 
             VH_CLONG_UNALIGNED = vh.withInvokeExactBehavior();
 
-            vh = createMemoryAccessVH(BITS64
-                ? (ValueLayout.JAVA_LONG_UNALIGNED)
-                : (ValueLayout.JAVA_INT_UNALIGNED), ofAddress, reinterpret);
-
-            if (BITS32) {
-                vh = MethodHandles.filterValue(vh,
-                    MethodHandles.explicitCastArguments(
-                        MethodHandles.identity(int.class),
-                        MethodType.methodType(int.class, long.class)
-                    ),
-                    lookup.findStatic(
-                        MemoryUtil.class, "castAddress32",
-                        MethodType.methodType(long.class, int.class)
-                    )
-                );
-            }
+            vh = createMemoryAccessVH(ValueLayout.JAVA_LONG_UNALIGNED, ofAddress, reinterpret);
 
             VH_ADDRESS_UNALIGNED = vh.withInvokeExactBehavior();
 
@@ -837,22 +808,7 @@ class MemoryBackendFFM implements MemoryBackend {
 
                 VH_CLONG = vh.withInvokeExactBehavior();
 
-                vh = createMemoryAccessVH(BITS64
-                    ? ValueLayout.JAVA_LONG
-                    : ValueLayout.JAVA_INT, ofAddress, reinterpret);
-
-                if (BITS32) {
-                    vh = MethodHandles.filterValue(vh,
-                        MethodHandles.explicitCastArguments(
-                            MethodHandles.identity(int.class),
-                            MethodType.methodType(int.class, long.class)
-                        ),
-                        lookup.findStatic(
-                            MemoryUtil.class, "castAddress32",
-                            MethodType.methodType(long.class, int.class)
-                        )
-                    );
-                }
+                vh = createMemoryAccessVH(ValueLayout.JAVA_LONG, ofAddress, reinterpret);
 
                 VH_ADDRESS = vh.withInvokeExactBehavior();
             } else {
@@ -881,10 +837,6 @@ class MemoryBackendFFM implements MemoryBackend {
         ));
 
         return vh;
-    }
-
-    private static long castAddress32(int ptr) {
-        return ptr & 0xFFFF_FFFFL;
     }*/
 
     /*public static boolean memGetBoolean(long ptr)           { return (byte)VH_JAVA_BYTE.get(ptr) != 0; }

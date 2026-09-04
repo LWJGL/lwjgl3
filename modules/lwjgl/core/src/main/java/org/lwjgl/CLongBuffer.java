@@ -16,8 +16,8 @@ import static org.lwjgl.system.MemoryUtil.*;
 /**
  * This class is a container for C {@code long} data. Its interface mirrors the {@link LongBuffer} API for convenience.
  *
- * <p>The size of the C {@code long} type depends on the platform and CPU architecture. On Windows it is always 32-bit. On other platforms, it is 32-bit on
- * 32-bit architectures and 64-bit on 64-bit architectures. Most APIs prefer portable sizes, so this class is rarely needed.</p>
+ * <p>The size of the C {@code long} type on Windows is 32-bit and on other platforms 64-bit. Most APIs prefer portable sizes, so this class is rarely
+ * needed.</p>
  */
 public class CLongBuffer extends CustomBuffer<CLongBuffer> implements Comparable<CLongBuffer> {
 

@@ -35,7 +35,7 @@ public class Configuration<T> {
      * <p>Supported values:</p>
      * <ul>
      * <li><em>default</em> - Maps {@code <libname>} to {@code <libname>}.</li>
-     * <li><em>legacy</em> - Maps {@code <libname>} to {@code is64bit(arch) ? <libname> : <libname>32}.</li>
+     * <li><em>legacy</em> - alias for <em>default</em>.</li>
      * <li><em>&lt;classpath&gt;</em> - A class that implements the {@link Function Function&lt;String, String&gt;} interface. It will be instantiated using reflection.</li>
      * </ul>
      *

@@ -505,24 +505,9 @@ public class PointerBuffer extends CustomBuffer<PointerBuffer> implements Compar
      * @throws IndexOutOfBoundsException If the preconditions on the {@code offset} and {@code length} parameters do not hold
      */
     public PointerBuffer get(long[] dst, int offset, int length) {
-        if (BITS64) {
-            memLongBuffer(address(), remaining()).get(dst, offset, length);
-            position(position() + length);
-        } else {
-            get32(dst, offset, length);
-        }
-
+        memLongBuffer(address(), remaining()).get(dst, offset, length);
+        position(position() + length);
         return this;
-    }
-
-    private void get32(long[] dst, int offset, int length) {
-        checkFromIndexSize(offset, length, dst.length);
-        if (remaining() < length) {
-            throw new BufferUnderflowException();
-        }
-        for (int i = offset, end = offset + length; i < end; i++) {
-            dst[i] = get();
-        }
     }
 
     /**
@@ -570,25 +555,9 @@ public class PointerBuffer extends CustomBuffer<PointerBuffer> implements Compar
      * @throws IndexOutOfBoundsException If the preconditions on the {@code offset} and {@code length} parameters do not hold
      */
     public PointerBuffer put(long[] src, int offset, int length) {
-        if (BITS64) {
-            memLongBuffer(address(), remaining()).put(src, offset, length);
-            position(position() + length);
-        } else {
-            put32(src, offset, length);
-        }
-
+        memLongBuffer(address(), remaining()).put(src, offset, length);
+        position(position() + length);
         return this;
-    }
-
-    private void put32(long[] src, int offset, int length) {
-        checkFromIndexSize(offset, length, src.length);
-        if (remaining() < length) {
-            throw new BufferOverflowException();
-        }
-        int end = offset + length;
-        for (int i = offset; i < end; i++) {
-            put(src[i]);
-        }
     }
 
     /**

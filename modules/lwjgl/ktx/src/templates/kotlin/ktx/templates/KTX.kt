@@ -999,7 +999,7 @@ val ktx = "KTX".nativeClass(Module.KTX, prefix = "KTX", binding = KTX_BINDING) {
     )
 
     ktx_error_code_e(
-        "Texture_LoadImageDAta",
+        "Texture_LoadImageData",
 
         ktxTexture.p("This"),
         ktx_uint8_t.p("pBuffer"),
@@ -1098,7 +1098,7 @@ val ktx = "KTX".nativeClass(Module.KTX, prefix = "KTX", binding = KTX_BINDING) {
 
     @NativeType("KTX_error_code")
     public static int ktxTexture_SetImageFromMemory(@NativeType("ktxTexture *") ktxTexture This, @NativeType("ktx_uint32_t") int level, @NativeType("ktx_uint32_t") int layer, @NativeType("ktx_uint32_t") int faceSlice, @NativeType("ktx_uint8_t const *") ByteBuffer src) {
-        return callPPPI(This.address(), level, layer, faceSlice, memAddress(src), src.remaining(), This.vtbl().SetImageFromMemory());
+        return callPPPI(This.address(), level, layer, faceSlice, memAddress(src), (long)src.remaining(), This.vtbl().SetImageFromMemory());
     }
 
     @NativeType("KTX_error_code")

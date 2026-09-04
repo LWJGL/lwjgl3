@@ -936,7 +936,7 @@
             <jvmarg value="-Dorg.lwjgl.util.DebugAllocator=true"/>
             <jvmarg value="--enable-native-access=ALL-UNNAMED" if:set="jdk25"/>
             <jvmarg value="-XstartOnFirstThread" if:set="platform.macos"/>
-            <jvmarg value="-Xss256k" if:set="build.arch.x64|x86"/> <!-- for StackTest::testSOE -->
+            <jvmarg value="-Xss256k" if:set="build.arch.x64"/> <!-- for StackTest::testSOE -->
             <jvmarg line="${jvmargs}" if:set="jvmargs"/>
 
             <xmlfileset dir="${config}">
@@ -1211,13 +1211,11 @@
         <element name="freebsd-content" optional="true"/>
         <element name="linux-content" optional="true"/>
         <element name="linux-arm64-content" optional="true"/>
-        <element name="linux-arm32-content" optional="true"/>
         <element name="linux-ppc64le-content" optional="true"/>
         <element name="linux-riscv64-content" optional="true"/>
         <element name="macos-content" optional="true"/>
         <element name="macos-arm64-content" optional="true"/>
         <element name="windows-content" optional="true"/>
-        <element name="windows-x86-content" optional="true"/>
         <element name="windows-arm64-content" optional="true"/>
         <sequential>
             <local name="auto-natives"/>
@@ -1244,9 +1242,6 @@
                 <get-release platform="linux" arch="arm64" file="lib@{native-library}.so" if:set="auto-natives"/>
                 <get-release platform="linux" arch="arm64" file="lib@{native-library}.so.git" if:set="git-revision"/>
 
-                <get-release platform="linux" arch="arm32" file="lib@{native-library}.so" if:set="auto-natives"/>
-                <get-release platform="linux" arch="arm32" file="lib@{native-library}.so.git" if:set="git-revision"/>
-
                 <get-release platform="linux" arch="ppc64le" file="lib@{native-library}.so" if:set="auto-natives"/>
                 <get-release platform="linux" arch="ppc64le" file="lib@{native-library}.so.git" if:set="git-revision"/>
 
@@ -1261,9 +1256,6 @@
 
                 <get-release platform="windows" arch="x64" file="@{native-library}.dll" if:set="auto-natives"/>
                 <get-release platform="windows" arch="x64" file="@{native-library}.dll.git" if:set="git-revision"/>
-
-                <get-release platform="windows" arch="x86" file="@{native-library}.dll" if:set="auto-natives"/>
-                <get-release platform="windows" arch="x86" file="@{native-library}.dll.git" if:set="git-revision"/>
 
                 <get-release platform="windows" arch="arm64" file="@{native-library}.dll" if:set="auto-natives"/>
                 <get-release platform="windows" arch="arm64" file="@{native-library}.dll.git" if:set="git-revision"/>
@@ -1320,9 +1312,6 @@
                     <natives-jar name="@{name}" title="@{title}" platform="linux-arm64" path="linux/arm64" type="so">
                         <linux-arm64-content/>
                     </natives-jar>
-                    <natives-jar name="@{name}" title="@{title}" platform="linux-arm32" path="linux/arm32" type="so">
-                        <linux-arm32-content/>
-                    </natives-jar>
                     <natives-jar name="@{name}" title="@{title}" platform="linux-ppc64le" path="linux/ppc64le" type="so">
                         <linux-ppc64le-content/>
                     </natives-jar>
@@ -1337,9 +1326,6 @@
                     </natives-jar>
                     <natives-jar name="@{name}" title="@{title}" platform="windows" path="windows/x64" type="dll">
                         <windows-content/>
-                    </natives-jar>
-                    <natives-jar name="@{name}" title="@{title}" platform="windows-x86" path="windows/x86" type="dll">
-                        <windows-x86-content/>
                     </natives-jar>
                     <natives-jar name="@{name}" title="@{title}" platform="windows-arm64" path="windows/arm64" type="dll">
                         <windows-arm64-content/>
@@ -1357,13 +1343,11 @@
         <element name="freebsd" optional="true"/>
         <element name="linux" optional="true"/>
         <element name="linux-arm64" optional="true"/>
-        <element name="linux-arm32" optional="true"/>
         <element name="linux-ppc64le" optional="true"/>
         <element name="linux-riscv64" optional="true"/>
         <element name="macos" optional="true"/>
         <element name="macos-arm64" optional="true"/>
         <element name="windows" optional="true"/>
-        <element name="windows-x86" optional="true"/>
         <element name="windows-arm64" optional="true"/>
         <sequential>
             <local name="module.name"/>
@@ -1387,13 +1371,11 @@
                 <freebsd-content><freebsd/></freebsd-content>
                 <linux-content><linux/></linux-content>
                 <linux-arm64-content><linux-arm64/></linux-arm64-content>
-                <linux-arm32-content><linux-arm32/></linux-arm32-content>
                 <linux-ppc64le-content><linux-ppc64le/></linux-ppc64le-content>
                 <linux-riscv64-content><linux-riscv64/></linux-riscv64-content>
                 <macos-content><macos/></macos-content>
                 <macos-arm64-content><macos-arm64/></macos-arm64-content>
                 <windows-content><windows/></windows-content>
-                <windows-x86-content><windows-x86/></windows-x86-content>
                 <windows-arm64-content><windows-arm64/></windows-arm64-content>
             </release-natives>
 
@@ -1637,10 +1619,6 @@
                 <get-release platform="linux" arch="arm64" file="libassimp.so.git"/>
                 <get-release platform="linux" arch="arm64" file="libdraco.so"/>
 
-                <get-release platform="linux" arch="arm32" file="libassimp.so"/>
-                <get-release platform="linux" arch="arm32" file="libassimp.so.git"/>
-                <get-release platform="linux" arch="arm32" file="libdraco.so"/>
-
                 <get-release platform="linux" arch="ppc64le" file="libassimp.so"/>
                 <get-release platform="linux" arch="ppc64le" file="libassimp.so.git"/>
                 <get-release platform="linux" arch="ppc64le" file="libdraco.so"/>
@@ -1660,10 +1638,6 @@
                 <get-release platform="windows" arch="x64" file="assimp.dll"/>
                 <get-release platform="windows" arch="x64" file="assimp.dll.git"/>
                 <get-release platform="windows" arch="x64" file="draco.dll"/>
-
-                <get-release platform="windows" arch="x86" file="assimp.dll"/>
-                <get-release platform="windows" arch="x86" file="assimp.dll.git"/>
-                <get-release platform="windows" arch="x86" file="draco.dll"/>
 
                 <get-release platform="windows" arch="arm64" file="assimp.dll"/>
                 <get-release platform="windows" arch="arm64" file="assimp.dll.git"/>
@@ -1695,9 +1669,6 @@
                 <get-release platform="linux" arch="arm64" file="libglfw.so"/>
                 <get-release platform="linux" arch="arm64" file="libglfw.so.git"/>
 
-                <get-release platform="linux" arch="arm32" file="libglfw.so"/>
-                <get-release platform="linux" arch="arm32" file="libglfw.so.git"/>
-
                 <get-release platform="linux" arch="ppc64le" file="libglfw.so"/>
                 <get-release platform="linux" arch="ppc64le" file="libglfw.so.git"/>
 
@@ -1716,9 +1687,6 @@
 
                 <get-release platform="windows" arch="x64" file="glfw.dll"/>
                 <get-release platform="windows" arch="x64" file="glfw.dll.git"/>
-
-                <get-release platform="windows" arch="x86" file="glfw.dll"/>
-                <get-release platform="windows" arch="x86" file="glfw.dll.git"/>
 
                 <get-release platform="windows" arch="arm64" file="glfw.dll"/>
                 <get-release platform="windows" arch="arm64" file="glfw.dll.git"/>
@@ -1745,12 +1713,6 @@
                 <get-release platform="linux" arch="arm64" file="libharfbuzz-raster.so"/>
                 <get-release platform="linux" arch="arm64" file="libharfbuzz-vector.so"/>
                 <get-release platform="linux" arch="arm64" file="libharfbuzz.so.git"/>
-
-                <get-release platform="linux" arch="arm32" file="libharfbuzz.so"/>
-                <get-release platform="linux" arch="arm32" file="libharfbuzz-gpu.so"/>
-                <get-release platform="linux" arch="arm32" file="libharfbuzz-raster.so"/>
-                <get-release platform="linux" arch="arm32" file="libharfbuzz-vector.so"/>
-                <get-release platform="linux" arch="arm32" file="libharfbuzz.so.git"/>
 
                 <get-release platform="linux" arch="ppc64le" file="libharfbuzz.so"/>
                 <get-release platform="linux" arch="ppc64le" file="libharfbuzz-gpu.so"/>
@@ -1782,12 +1744,6 @@
                 <get-release platform="windows" arch="x64" file="harfbuzz-vector.dll"/>
                 <get-release platform="windows" arch="x64" file="harfbuzz.dll.git"/>
 
-                <get-release platform="windows" arch="x86" file="harfbuzz.dll"/>
-                <get-release platform="windows" arch="x86" file="harfbuzz-gpu.dll"/>
-                <get-release platform="windows" arch="x86" file="harfbuzz-raster.dll"/>
-                <get-release platform="windows" arch="x86" file="harfbuzz-vector.dll"/>
-                <get-release platform="windows" arch="x86" file="harfbuzz.dll.git"/>
-
                 <get-release platform="windows" arch="arm64" file="harfbuzz.dll"/>
                 <get-release platform="windows" arch="arm64" file="harfbuzz-gpu.dll"/>
                 <get-release platform="windows" arch="arm64" file="harfbuzz-raster.dll"/>
@@ -1806,39 +1762,7 @@
         <release-module name="jemalloc" native-library="jemalloc" title="jemalloc" if:true="${binding.jemalloc}"/>
 
         <!-- KTX -->
-        <release-module name="ktx" title="KTX" if:true="${binding.ktx}">
-            <natives>
-                <get-release platform="freebsd" arch="x64" file="libktx.so"/>
-                <get-release platform="freebsd" arch="x64" file="libktx.so.git"/>
-
-                <get-release platform="linux" arch="x64" file="libktx.so"/>
-                <get-release platform="linux" arch="x64" file="libktx.so.git"/>
-
-                <get-release platform="linux" arch="arm64" file="libktx.so"/>
-                <get-release platform="linux" arch="arm64" file="libktx.so.git"/>
-
-                <get-release platform="linux" arch="arm32" file="libktx.so"/>
-                <get-release platform="linux" arch="arm32" file="libktx.so.git"/>
-
-                <get-release platform="linux" arch="ppc64le" file="libktx.so"/>
-                <get-release platform="linux" arch="ppc64le" file="libktx.so.git"/>
-
-                <get-release platform="linux" arch="riscv64" file="libktx.so"/>
-                <get-release platform="linux" arch="riscv64" file="libktx.so.git"/>
-
-                <get-release platform="macos" arch="x64" file="libktx.dylib"/>
-                <get-release platform="macos" arch="x64" file="libktx.dylib.git"/>
-
-                <get-release platform="macos" arch="arm64" file="libktx.dylib"/>
-                <get-release platform="macos" arch="arm64" file="libktx.dylib.git"/>
-
-                <get-release platform="windows" arch="x64" file="ktx.dll"/>
-                <get-release platform="windows" arch="x64" file="ktx.dll.git"/>
-
-                <get-release platform="windows" arch="arm64" file="ktx.dll"/>
-                <get-release platform="windows" arch="arm64" file="ktx.dll.git"/>
-            </natives>
-        </release-module>
+        <release-module name="ktx" native-library="ktx" title="KTX" if:true="${binding.ktx}"/>
 
         <!-- LLVM -->
         <release-module name="llvm" native-library="lwjgl_llvm" title="LLVM/Clang" if:true="${binding.llvm}"/>
@@ -1868,7 +1792,6 @@
 
                 <get-release platform="linux" arch="x64" file="liblwjgl_nfd_portal.so"/>
                 <get-release platform="linux" arch="arm64" file="liblwjgl_nfd_portal.so"/>
-                <get-release platform="linux" arch="arm32" file="liblwjgl_nfd_portal.so"/>
                 <get-release platform="linux" arch="ppc64le" file="liblwjgl_nfd_portal.so"/>
                 <get-release platform="linux" arch="riscv64" file="liblwjgl_nfd_portal.so"/>
             </natives>
@@ -1892,9 +1815,6 @@
                 <get-release platform="linux" arch="arm64" file="libopenal.so"/>
                 <get-release platform="linux" arch="arm64" file="libopenal.so.git"/>
 
-                <get-release platform="linux" arch="arm32" file="libopenal.so"/>
-                <get-release platform="linux" arch="arm32" file="libopenal.so.git"/>
-
                 <get-release platform="linux" arch="ppc64le" file="libopenal.so"/>
                 <get-release platform="linux" arch="ppc64le" file="libopenal.so.git"/>
 
@@ -1909,9 +1829,6 @@
 
                 <get-release platform="windows" arch="x64" file="OpenAL.dll"/>
                 <get-release platform="windows" arch="x64" file="OpenAL.dll.git"/>
-
-                <get-release platform="windows" arch="x86" file="OpenAL.dll"/>
-                <get-release platform="windows" arch="x86" file="OpenAL.dll.git"/>
 
                 <get-release platform="windows" arch="arm64" file="OpenAL.dll"/>
                 <get-release platform="windows" arch="arm64" file="OpenAL.dll.git"/>
@@ -1939,9 +1856,6 @@
                 <get-release platform="linux" arch="arm64" file="libopenxr_loader.so"/>
                 <get-release platform="linux" arch="arm64" file="libopenxr_loader.so.git"/>
 
-                <get-release platform="linux" arch="arm32" file="libopenxr_loader.so"/>
-                <get-release platform="linux" arch="arm32" file="libopenxr_loader.so.git"/>
-
                 <get-release platform="linux" arch="ppc64le" file="libopenxr_loader.so"/>
                 <get-release platform="linux" arch="ppc64le" file="libopenxr_loader.so.git"/>
 
@@ -1950,9 +1864,6 @@
 
                 <get-release platform="windows" arch="x64" file="openxr-loader.dll"/>
                 <get-release platform="windows" arch="x64" file="openxr-loader.dll.git"/>
-
-                <get-release platform="windows" arch="x86" file="openxr-loader.dll"/>
-                <get-release platform="windows" arch="x86" file="openxr-loader.dll.git"/>
 
                 <get-release platform="windows" arch="arm64" file="openxr-loader.dll"/>
                 <get-release platform="windows" arch="arm64" file="openxr-loader.dll.git"/>
@@ -1972,7 +1883,6 @@
 
                 <get-release platform="linux" arch="x64" file="liblwjgl_remotery.so"/>
                 <get-release platform="linux" arch="arm64" file="liblwjgl_remotery.so"/>
-                <get-release platform="linux" arch="arm32" file="liblwjgl_remotery.so"/>
                 <get-release platform="linux" arch="ppc64le" file="liblwjgl_remotery.so"/>
                 <get-release platform="linux" arch="riscv64" file="liblwjgl_remotery.so"/>
 
@@ -1980,7 +1890,6 @@
                 <get-release platform="macos" arch="arm64" file="liblwjgl_remotery.dylib"/>
 
                 <get-release platform="windows" arch="x64" file="lwjgl_remotery.dll"/>
-                <get-release platform="windows" arch="x86" file="lwjgl_remotery.dll"/>
             </natives>
         </release-module>
 

@@ -102,10 +102,8 @@ public final class MemoryUtil {
     static String getMemoryBackendSuffix() {
         String suffix = "";
 
-        if (POINTER_SIZE == 4) {
-            suffix = "$P32";
-        } else if (CLONG_SIZE == 4) {
-            suffix = "$P64CL32";
+        if (CLONG_SIZE == 4) {
+            suffix = "$CL32";
         }
 
         return suffix;
@@ -308,7 +306,7 @@ public final class MemoryUtil {
     }
 
     private static long getAllocationSize(int elements, int elementShift) {
-        return apiCheckAllocation(elements, Integer.toUnsignedLong(elements) << elementShift, BITS64 ? Long.MAX_VALUE : 0xFFFF_FFFFL);
+        return apiCheckAllocation(elements, Integer.toUnsignedLong(elements) << elementShift, Long.MAX_VALUE);
     }
 
     /**
