@@ -43,7 +43,7 @@ public final class ALC {
 
     private static @Nullable ALCCapabilities router;
 
-    private static final ThreadLocal<ALCCapabilities> capabilitiesTLS = new ThreadLocal<>();
+    private static final ThreadLocal<@Nullable ALCCapabilities> capabilitiesTLS = new ThreadLocal<>();
 
     private static @Nullable ICD icd;
 
