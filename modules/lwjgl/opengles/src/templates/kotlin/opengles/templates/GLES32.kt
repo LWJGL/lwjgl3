@@ -138,7 +138,7 @@ val GLES32 = "GLES32".nativeClassGLES("GLES32", postfix = "") {
         GLenum("type"),
         GLenum("severity"),
         AutoSize("ids")..GLsizei("count"),
-        SingleValue("id")..GLuint.const.p("ids"),
+        SingleValue("id")..nullable..GLuint.const.p("ids"),
         GLboolean("enabled")
     )
 
