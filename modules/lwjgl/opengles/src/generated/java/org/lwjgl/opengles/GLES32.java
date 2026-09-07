@@ -153,6 +153,10 @@ public class GLES32 extends GLES31 {
     public static final int GL_PRIMITIVE_BOUNDING_BOX_ARB = 0x92BE;
 
     public static final int
+        GL_CONTEXT_FLAGS                  = 0x821E,
+        GL_CONTEXT_FLAG_ROBUST_ACCESS_BIT = 0x4;
+
+    public static final int
         GL_GUILTY_CONTEXT_RESET   = 0x8253,
         GL_INNOCENT_CONTEXT_RESET = 0x8254,
         GL_UNKNOWN_CONTEXT_RESET  = 0x8255;

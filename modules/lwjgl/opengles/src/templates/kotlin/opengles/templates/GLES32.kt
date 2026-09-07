@@ -430,6 +430,11 @@ val GLES32 = "GLES32".nativeClassGLES("GLES32", postfix = "") {
     // KHR_robustness
 
     IntConstant(
+        "CONTEXT_FLAGS"..0x821E,
+        "CONTEXT_FLAG_ROBUST_ACCESS_BIT"..0x00000004
+    )
+
+    IntConstant(
         "GUILTY_CONTEXT_RESET"..0x8253,
         "INNOCENT_CONTEXT_RESET"..0x8254,
         "UNKNOWN_CONTEXT_RESET"..0x8255
