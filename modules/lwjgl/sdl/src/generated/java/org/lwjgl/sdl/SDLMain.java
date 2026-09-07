@@ -30,8 +30,8 @@ public class SDLMain {
             SetMainReady          = apiGetFunctionAddress(SDL.getLibrary(), "SDL_SetMainReady"),
             RunApp                = apiGetFunctionAddress(SDL.getLibrary(), "SDL_RunApp"),
             EnterAppMainCallbacks = apiGetFunctionAddress(SDL.getLibrary(), "SDL_EnterAppMainCallbacks"),
-            SDL_RegisterApp       = apiGetFunctionAddressOptional(SDL.getLibrary(), "SDL_SDL_RegisterApp"),
-            SDL_UnregisterApp     = apiGetFunctionAddressOptional(SDL.getLibrary(), "SDL_SDL_UnregisterApp");
+            RegisterApp           = apiGetFunctionAddressOptional(SDL.getLibrary(), "SDL_RegisterApp"),
+            UnregisterApp         = apiGetFunctionAddressOptional(SDL.getLibrary(), "SDL_UnregisterApp");
 
     }
 
@@ -73,31 +73,31 @@ public class SDLMain {
         return nSDL_EnterAppMainCallbacks(remainingSafe(argv), memAddressSafe(argv), appinit.address(), appiter.address(), appevent.address(), appquit.address());
     }
 
-    // --- [ SDL_SDL_RegisterApp ] ---
+    // --- [ SDL_RegisterApp ] ---
 
-    /** {@code bool SDL_SDL_RegisterApp(char * name, Uint32 style, HINSTANCE hInst)} */
-    public static boolean nSDL_SDL_RegisterApp(long name, int style, long hInst) {
-        long __functionAddress = Functions.SDL_RegisterApp;
+    /** {@code bool SDL_RegisterApp(char * name, Uint32 style, HINSTANCE hInst)} */
+    public static boolean nSDL_RegisterApp(long name, int style, long hInst) {
+        long __functionAddress = Functions.RegisterApp;
         if (CHECKS) {
             check(__functionAddress);
         }
         return invokePPZ(name, style, hInst, __functionAddress);
     }
 
-    /** {@code bool SDL_SDL_RegisterApp(char * name, Uint32 style, HINSTANCE hInst)} */
+    /** {@code bool SDL_RegisterApp(char * name, Uint32 style, HINSTANCE hInst)} */
     @NativeType("bool")
-    public static boolean SDL_SDL_RegisterApp(@NativeType("char *") @Nullable ByteBuffer name, @NativeType("Uint32") int style, @NativeType("HINSTANCE") long hInst) {
+    public static boolean SDL_RegisterApp(@NativeType("char *") @Nullable ByteBuffer name, @NativeType("Uint32") int style, @NativeType("HINSTANCE") long hInst) {
         if (CHECKS) {
             checkNT1Safe(name);
         }
-        return nSDL_SDL_RegisterApp(memAddressSafe(name), style, hInst);
+        return nSDL_RegisterApp(memAddressSafe(name), style, hInst);
     }
 
-    // --- [ SDL_SDL_UnregisterApp ] ---
+    // --- [ SDL_UnregisterApp ] ---
 
-    /** {@code void SDL_SDL_UnregisterApp(void)} */
-    public static void SDL_SDL_UnregisterApp() {
-        long __functionAddress = Functions.SDL_UnregisterApp;
+    /** {@code void SDL_UnregisterApp(void)} */
+    public static void SDL_UnregisterApp() {
+        long __functionAddress = Functions.UnregisterApp;
         if (CHECKS) {
             check(__functionAddress);
         }
